@@ -41,7 +41,7 @@ data class ScheduleUiState(
     val copyDialogOpen: Boolean = false,
     val message: UiText? = null,
 ) {
-    val currency: String get() = field?.currency ?: "EUR"
+    val currency: String get() = this.field?.currency ?: "EUR"
     val upcomingExceptions: List<AvailabilityException>
         get() = schedule.exceptions.filter { !LocalDate.parse(it.date).isBefore(today) }.sortedBy { it.date }
 }

@@ -36,13 +36,18 @@ data class OwnerBookingDetailUiState(
     val notesChanged: Boolean get() = notesDraft.trim() != booking?.internalNotes.orEmpty()
 
     val canTogglePaid: Boolean
-        get() = booking?.status == BookingStatus.CONFIRMED && booking.paymentMethod == PaymentMethod.ON_SITE &&
-            booking.paymentStatus != PaymentStatus.REFUNDED
+        get() {
+            val b = booking ?: return false
+            return b.status == BookingStatus.CONFIRMED && b.paymentMethod == PaymentMethod.ON_SITE &&
+                b.paymentStatus != PaymentStatus.REFUNDED
+        }
 
     val canCancel: Boolean
-        get() = booking != null &&
-            (booking.status == BookingStatus.CONFIRMED || booking.status == BookingStatus.PENDING_PAYMENT) &&
-            runCatching { OffsetDateTime.parse(booking.endAt).toInstant().isAfter(Instant.now()) }.getOrDefault(false)
+        get() {
+            val b = booking ?: return false
+            val active = b.status == BookingStatus.CONFIRMED || b.status == BookingStatus.PENDING_PAYMENT
+            return active && runCatching { OffsetDateTime.parse(b.endAt).toInstant().isAfter(Instant.now()) }.getOrDefault(false)
+        }
 }
 
 @HiltViewModel

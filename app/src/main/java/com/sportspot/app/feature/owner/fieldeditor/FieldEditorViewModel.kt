@@ -64,7 +64,7 @@ data class FieldEditorUiState(
     val togglingActive: Boolean = false,
     val message: UiText? = null,
 ) {
-    val photos: List<FieldPhoto> get() = field?.photos.orEmpty()
+    val photos: List<FieldPhoto> get() = this.field?.photos.orEmpty()
     val canAddPhoto: Boolean get() = photos.size < MAX_PHOTOS
 
     companion object {

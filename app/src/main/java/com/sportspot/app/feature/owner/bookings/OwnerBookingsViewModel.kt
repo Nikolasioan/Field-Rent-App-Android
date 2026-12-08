@@ -91,7 +91,7 @@ class OwnerBookingsViewModel @Inject constructor(private val repository: OwnerRe
             repository.observeCompanies().collect { companies -> _state.update { it.copy(companies = companies) } }
         }
         viewModelScope.launch {
-            repository.selectedCompanyId.distinctUntilChanged().collect { id ->
+            repository.selectedCompanyId.collect { id ->
                 if (id == null) return@collect
                 val today = today()
                 _state.update {

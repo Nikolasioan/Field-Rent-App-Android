@@ -45,7 +45,7 @@ class OwnerDashboardViewModel @Inject constructor(private val repository: OwnerR
             repository.observeCompanies().collect { companies -> _state.update { it.copy(companies = companies) } }
         }
         viewModelScope.launch {
-            repository.selectedCompanyId.distinctUntilChanged().collect { id ->
+            repository.selectedCompanyId.collect { id ->
                 if (id != null) {
                     _state.update { it.copy(dashboard = null, today = emptyList(), loading = true) }
                     loadStats(id)
