@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -120,7 +121,7 @@ fun ProfileScreen(
                 SettingsRow(
                     icon = Icons.Outlined.Language,
                     title = stringResource(R.string.profile_language),
-                    subtitle = context.resources.configuration.locales[0].displayLanguage.replaceFirstChar { it.uppercase() },
+                    subtitle = LocalConfiguration.current.locales[0].displayLanguage.replaceFirstChar { it.uppercase() },
                     onClick = {
                         val intent = Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null))
                         runCatching { context.startActivity(intent) }
