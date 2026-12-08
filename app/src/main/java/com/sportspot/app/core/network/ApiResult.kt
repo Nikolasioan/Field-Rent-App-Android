@@ -1,0 +1,104 @@
+package com.sportspot.app.core.network
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+import retrofit2.HttpException
+import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
+
+/** Error as returned by the API: {"error": {"code", "message", "details"}}. */
+sealed interface AppError {
+    /** The server rejected the request with a readable message. */
+    data class Api(
+        val status: Int,
+        val code: String,
+        override val message: String,
+        val fieldErrors: Map<String, String> = emptyMap(),
+    ) : AppError
+
+    data object Network : AppError {
+        override val message: String? = null
+    }
+
+    data object Unauthorized : AppError {
+        override val message: String? = null
+    }
+
+    data class Unknown(val cause: Throwable) : AppError {
+        override val message: String? = null
+    }
+
+    val message: String?
+}
+
+sealed interface ApiResult<out T> {
+    data class Success<T>(val data: T) : ApiResult<T>
+    data class Failure(val error: AppError) : ApiResult<Nothing>
+}
+
+inline fun <T, R> ApiResult<T>.map(transform: (T) -> R): ApiResult<R> = when (this) {
+    is ApiResult.Success -> ApiResult.Success(transform(data))
+    is ApiResult.Failure -> this
+}
+
+inline fun <T> ApiResult<T>.onSuccess(block: (T) -> Unit): ApiResult<T> {
+    if (this is ApiResult.Success) block(data)
+    return this
+}
+
+inline fun <T> ApiResult<T>.onFailure(block: (AppError) -> Unit): ApiResult<T> {
+    if (this is ApiResult.Failure) block(error)
+    return this
+}
+
+fun <T> ApiResult<T>.getOrNull(): T? = (this as? ApiResult.Success)?.data
+
+@Serializable
+private data class ErrorEnvelope(val error: ErrorBody)
+
+@Serializable
+private data class ErrorBody(
+    val code: String,
+    val message: String,
+    val details: kotlinx.serialization.json.JsonElement? = null,
+)
+
+@Serializable
+private data class FieldError(val field: String, val message: String)
+
+private val errorJson = Json { ignoreUnknownKeys = true }
+
+/** Runs an API call and converts every failure into a typed [AppError]. Never throws (except cancellation). */
+suspend fun <T> apiCall(block: suspend () -> T): ApiResult<T> = try {
+    ApiResult.Success(block())
+} catch (e: CancellationException) {
+    throw e
+} catch (e: HttpException) {
+    ApiResult.Failure(parseHttpError(e))
+} catch (e: IOException) {
+    ApiResult.Failure(AppError.Network)
+} catch (e: Exception) {
+    ApiResult.Failure(AppError.Unknown(e))
+}
+
+private fun parseHttpError(e: HttpException): AppError {
+    if (e.code() == 401) {
+        val body = runCatching { e.response()?.errorBody()?.string() }.getOrNull()
+        val parsed = body?.let { runCatching { errorJson.decodeFromString(ErrorEnvelope.serializer(), it) }.getOrNull() }
+        // Wrong password on login is a 401 too, but with a specific, displayable message.
+        return if (parsed != null && parsed.error.code == "invalid_credentials") {
+            AppError.Api(401, parsed.error.code, parsed.error.message)
+        } else {
+            AppError.Unauthorized
+        }
+    }
+    val body = runCatching { e.response()?.errorBody()?.string() }.getOrNull()
+    val envelope = body?.let { runCatching { errorJson.decodeFromString(ErrorEnvelope.serializer(), it) }.getOrNull() }
+        ?: return AppError.Api(e.code(), "http_${e.code()}", "")
+    val fieldErrors = runCatching {
+        envelope.error.details?.let { errorJson.decodeFromJsonElement(ListSerializer(FieldError.serializer()), it) }
+            ?.associate { it.field.substringAfterLast('.') to it.message }
+    }.getOrNull().orEmpty()
+    return AppError.Api(e.code(), envelope.error.code, envelope.error.message, fieldErrors)
+}

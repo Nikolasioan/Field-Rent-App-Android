@@ -1,0 +1,171 @@
+package com.sportspot.app.feature.explore
+
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.MyLocation
+import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.components.chip.SelectableChip
+import com.sportspot.app.core.designsystem.components.company.CompanyCard
+import com.sportspot.app.core.designsystem.components.state.EmptyState
+import com.sportspot.app.core.designsystem.components.state.ErrorState
+import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.theme.Spacing
+import com.sportspot.app.core.ui.OnNearEnd
+import com.sportspot.app.feature.explore.components.SearchField
+import com.sportspot.app.feature.explore.components.SortMenu
+import com.sportspot.app.feature.explore.components.SportFilterRow
+
+@Composable
+fun ExploreScreen(
+    onCompanyClick: (String) -> Unit,
+    onSignInRequired: () -> Unit,
+    viewModel: ExploreViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    val locationUnavailable = stringResource(R.string.explore_location_unavailable)
+    val listState = rememberLazyListState()
+
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+        if (grants.values.any { it }) viewModel.setNearMe(true)
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.events.collect { event ->
+            when (event) {
+                ExploreEvent.SignInRequired -> onSignInRequired()
+                ExploreEvent.LocationUnavailable -> snackbar.showSnackbar(locationUnavailable)
+            }
+        }
+    }
+    listState.OnNearEnd { viewModel.loadMore() }
+
+    Box(Modifier.fillMaxSize()) {
+        PullToRefreshBox(
+            isRefreshing = state.list.isRefreshing,
+            onRefresh = viewModel::refresh,
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+            ) {
+                item(key = "header") {
+                    Column(Modifier.statusBarsPadding().padding(top = Spacing.lg)) {
+                        Column(Modifier.padding(horizontal = Spacing.screen)) {
+                            Text(
+                                state.userName?.let { stringResource(R.string.explore_greeting_named, it) }
+                                    ?: stringResource(R.string.explore_greeting),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(stringResource(R.string.explore_title), style = MaterialTheme.typography.headlineMedium)
+                            Spacer(Modifier.height(Spacing.lg))
+                            SearchField(state.filter.query, viewModel::onQueryChange)
+                        }
+                        Spacer(Modifier.height(Spacing.md))
+                        SportFilterRow(selected = state.filter.sport, onSelect = viewModel::onSportSelected)
+                        Row(
+                            Modifier.fillMaxWidth().padding(horizontal = Spacing.screen),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            SelectableChip(
+                                label = stringResource(R.string.explore_near_me),
+                                selected = state.nearMe,
+                                icon = Icons.Outlined.MyLocation,
+                                onClick = {
+                                    if (state.nearMe) {
+                                        viewModel.setNearMe(false)
+                                    } else {
+                                        permissionLauncher.launch(
+                                            arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION),
+                                        )
+                                    }
+                                },
+                            )
+                            if (state.locating) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                            Spacer(Modifier.weight(1f))
+                            SortMenu(state.filter.sort, distanceAvailable = state.nearMe, onSelect = viewModel::onSortSelected)
+                        }
+                        if (state.list.page > 0 && state.list.items.isNotEmpty()) {
+                            Text(
+                                androidx.compose.ui.res.pluralStringResource(
+                                    R.plurals.explore_results,
+                                    state.list.items.size,
+                                    state.list.items.size,
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = Spacing.screen),
+                            )
+                        }
+                    }
+                }
+                when {
+                    state.list.isInitialLoading -> item { LoadingState(Modifier.height(320.dp)) }
+                    state.list.error != null && state.list.items.isEmpty() -> item {
+                        ErrorState(state.list.error!!, onRetry = viewModel::refresh)
+                    }
+                    state.list.isEmpty -> item {
+                        EmptyState(
+                            icon = Icons.Outlined.SearchOff,
+                            title = stringResource(R.string.explore_empty_title),
+                            message = stringResource(R.string.explore_empty_message),
+                        )
+                    }
+                    else -> {
+                        items(state.list.items, key = { it.id }) { company ->
+                            CompanyCard(
+                                company = company,
+                                onClick = { onCompanyClick(company.id) },
+                                onToggleFavorite = { viewModel.toggleFavorite(company) },
+                                modifier = Modifier.padding(horizontal = Spacing.screen).animateItem(),
+                            )
+                        }
+                        if (state.list.isLoading) {
+                            item { Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { CircularProgressIndicator() } }
+                        }
+                    }
+                }
+            }
+        }
+        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+    }
+}

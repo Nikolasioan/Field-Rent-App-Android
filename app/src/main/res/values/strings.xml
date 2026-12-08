@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SportSpot</string>
+
+    <!-- Common actions -->
+    <string name="action_add">Add</string>
+    <string name="action_book">Book</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_create_account">Create account</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_find_venue">Find a venue</string>
+    <string name="action_ok">OK</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_save">Save</string>
+    <string name="action_see_all">See all</string>
+    <string name="action_sign_in">Sign in</string>
+    <string name="action_sign_out">Sign out</string>
+
+    <!-- Tabs -->
+    <string name="tab_explore">Explore</string>
+    <string name="tab_bookings">Bookings</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_profile">Profile</string>
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_venues">Venues</string>
+
+    <!-- Accessibility -->
+    <string name="cd_add_favorite">Add to favorites</string>
+    <string name="cd_remove_favorite">Remove from favorites</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_hide_password">Hide password</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="cd_rate_stars">Rate %1$d stars</string>
+    <string name="cd_rating">Rated %1$s out of 5</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_sort">Sort</string>
+
+    <!-- Errors -->
+    <string name="error_generic_title">Something went wrong</string>
+    <string name="error_generic_message">Please try again in a moment.</string>
+    <string name="error_offline_title">You\'re offline</string>
+    <string name="error_offline_message">Check your internet connection and try again.</string>
+    <string name="error_session_expired">Your session has expired. Please sign in again.</string>
+
+    <!-- Validation -->
+    <string name="validation_required">Required</string>
+    <string name="validation_email">Enter a valid email address</string>
+    <string name="validation_email_taken">An account with this email already exists</string>
+    <string name="validation_password_length">Use at least 8 characters</string>
+    <string name="validation_password_mix">Use both letters and numbers</string>
+    <string name="validation_password_match">Passwords don\'t match</string>
+    <string name="validation_password_same">Choose a password different from your current one</string>
+    <string name="validation_phone">Enter a valid phone number</string>
+    <string name="validation_code">Enter the 6-digit code</string>
+    <string name="validation_url">Enter a full web address starting with https://</string>
+    <string name="validation_latitude">Latitude must be between -90 and 90</string>
+    <string name="validation_longitude">Longitude must be between -180 and 180</string>
+    <string name="validation_payment_method">Accept at least one way to pay</string>
+    <string name="validation_price">Enter a valid price, e.g. 40 or 37.50</string>
+    <string name="validation_players">Enter a number from 1 to 11</string>
+    <string name="validation_fix_errors">Please fix the highlighted fields</string>
+
+    <!-- Form fields -->
+    <string name="field_email">Email</string>
+    <string name="field_email_optional">Email (optional)</string>
+    <string name="field_password">Password</string>
+    <string name="field_current_password">Current password</string>
+    <string name="field_new_password">New password</string>
+    <string name="field_confirm_password">Confirm new password</string>
+    <string name="field_full_name">Full name</string>
+    <string name="field_phone">Phone</string>
+    <string name="field_phone_optional">Phone (optional)</string>
+    <string name="field_code">6-digit code</string>
+    <string name="password_rules">At least 8 characters, with letters and numbers</string>
+
+    <!-- Auth -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to book fields and manage your games.</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_no_account">New here?</string>
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">Book in seconds, or put your venue online.</string>
+    <string name="register_type_player">I want to play</string>
+    <string name="register_type_player_hint">Find and book fields</string>
+    <string name="register_type_owner">I own a venue</string>
+    <string name="register_type_owner_hint">Take bookings online</string>
+    <string name="register_phone_hint">Shared only with the venues you book, so they can reach you.</string>
+    <string name="forgot_title">Reset your password</string>
+    <string name="forgot_subtitle">Enter your account email and we\'ll send you a 6-digit code.</string>
+    <string name="forgot_send_code">Send code</string>
+    <string name="reset_title">Check your email</string>
+    <string name="reset_subtitle">If an account exists for %1$s, we sent it a code. Enter it below with your new password.</string>
+    <string name="reset_action">Set new password</string>
+    <string name="reset_resend">Send a new code</string>
+    <string name="reset_done_title">Password updated</string>
+    <string name="reset_done_message">You can now sign in with your new password.</string>
+    <string name="signin_prompt_title">Sign in to continue</string>
+
+    <!-- Sports, surfaces, amenities -->
+    <string name="sport_all">All</string>
+    <string name="sport_football">Football</string>
+    <string name="sport_basketball">Basketball</string>
+    <string name="sport_tennis">Tennis</string>
+    <string name="sport_padel">Padel</string>
+    <string name="sport_volleyball">Volleyball</string>
+    <string name="surface_natural_grass">Natural grass</string>
+    <string name="surface_artificial_turf">Artificial turf</string>
+    <string name="surface_clay">Clay</string>
+    <string name="surface_hard">Hard court</string>
+    <string name="surface_parquet">Parquet</string>
+    <string name="surface_sand">Sand</string>
+    <string name="surface_synthetic">Synthetic</string>
+    <string name="surface_other">Other</string>
+    <string name="amenity_parking">Parking</string>
+    <string name="amenity_showers">Showers</string>
+    <string name="amenity_changing_rooms">Changing rooms</string>
+    <string name="amenity_lockers">Lockers</string>
+    <string name="amenity_cafe">Café</string>
+    <string name="amenity_equipment_rental">Equipment rental</string>
+    <string name="amenity_wifi">Wi-Fi</string>
+    <string name="amenity_accessible">Wheelchair access</string>
+    <string name="amenity_first_aid">First aid</string>
+
+    <!-- Explore -->
+    <string name="explore_title">Explore</string>
+    <string name="explore_greeting">Ready to play?</string>
+    <string name="explore_greeting_named">Hi %1$s, ready to play?</string>
+    <string name="explore_search_hint">Search venues or cities</string>
+    <string name="explore_near_me">Near me</string>
+    <string name="explore_location_unavailable">Couldn\'t get your location. Check that location is on.</string>
+    <string name="explore_empty_title">No venues found</string>
+    <string name="explore_empty_message">Try another sport, a different search or clearing filters.</string>
+    <plurals name="explore_results">
+        <item quantity="one">%1$d venue</item>
+        <item quantity="other">%1$d venues</item>
+    </plurals>
+    <string name="sort_recommended">Recommended</string>
+    <string name="sort_distance">Nearest</string>
+    <string name="sort_rating">Top rated</string>
+    <string name="sort_price">Lowest price</string>
+    <string name="price_from">from %1$s</string>
+    <string name="price_per_slot">per slot</string>
+    <string name="rating_new">New</string>
+
+    <!-- Venue page -->
+    <string name="company_about">About</string>
+    <string name="company_amenities">Amenities</string>
+    <string name="company_booking_info">Booking info</string>
+    <string name="company_fields">Fields</string>
+    <string name="company_no_fields">This venue has no bookable fields right now.</string>
+    <string name="company_reviews">Reviews</string>
+    <string name="company_no_reviews">No reviews yet. Play here and be the first!</string>
+    <string name="share_company">%1$s\n%2$s, %3$s\nBook it on SportSpot</string>
+    <string name="contact_call">Call</string>
+    <string name="contact_directions">Directions</string>
+    <string name="contact_email">Email</string>
+    <string name="contact_website">Website</string>
+    <string name="field_indoor">Indoor</string>
+    <string name="field_outdoor">Outdoor</string>
+    <string name="field_lights">Floodlights</string>
+    <string name="field_players_per_side">%1$dv%2$d</string>
+    <string name="policy_cancel_anytime">Free cancellation until the game starts</string>
+    <plurals name="policy_cancel_hours">
+        <item quantity="one">Free cancellation up to %1$d hour before</item>
+        <item quantity="other">Free cancellation up to %1$d hours before</item>
+    </plurals>
+    <string name="policy_pay_online">Pay securely by card in the app</string>
+    <string name="policy_pay_on_site">Pay at the venue</string>
+
+    <!-- Slot picker -->
+    <string name="slots_pick_day">Pick a day</string>
+    <string name="slots_duration">Duration</string>
+    <string name="slot_duration">Duration</string>
+    <string name="slot_available">available</string>
+    <string name="slot_booked">booked</string>
+    <string name="slot_past">past</string>
+    <string name="slots_closed">Closed on this day</string>
+    <string name="slots_closed_title">Closed on this day</string>
+    <string name="slots_none_title">No times on this day</string>
+    <string name="slots_none_message">Try another day.</string>
+    <string name="slots_fully_booked">Fully booked. Try another day.</string>
+    <string name="slots_timezone_hint">Times are local to the venue (%1$s)</string>
+
+    <!-- Checkout -->
+    <string name="checkout_title">Confirm booking</string>
+    <string name="checkout_payment_method">How would you like to pay?</string>
+    <string name="method_online">Pay now by card</string>
+    <string name="method_online_hint">Secure payment with Stripe. Your slot is confirmed instantly.</string>
+    <string name="method_on_site">Pay at the venue</string>
+    <string name="method_on_site_hint">Pay in cash or card when you arrive.</string>
+    <string name="checkout_no_methods">This venue isn\'t accepting bookings right now.</string>
+    <string name="checkout_contact">Your contact</string>
+    <string name="checkout_phone_hint">The venue will use it if something changes.</string>
+    <string name="checkout_notes">Note for the venue (optional)</string>
+    <string name="checkout_total">Total</string>
+    <string name="checkout_confirm">Confirm booking</string>
+    <string name="checkout_pay">Pay %1$s</string>
+    <string name="checkout_complete_payment">Complete payment</string>
+    <string name="checkout_payment_canceled">Payment cancelled. Your slot is held for a few more minutes.</string>
+    <string name="checkout_payment_failed">The payment didn\'t go through. Please try again.</string>
+
+    <!-- Bookings -->
+    <string name="bookings_title">My bookings</string>
+    <string name="bookings_upcoming">Upcoming</string>
+    <string name="bookings_past">Past</string>
+    <string name="bookings_cancelled">Cancelled</string>
+    <string name="bookings_signin_message">Sign in to see and manage your bookings.</string>
+    <string name="bookings_empty_upcoming_title">No upcoming games</string>
+    <string name="bookings_empty_upcoming_message">Find a field near you and book your next game.</string>
+    <string name="bookings_empty_past_title">No past games yet</string>
+    <string name="bookings_empty_past_message">Games you\'ve played will show up here.</string>
+    <string name="bookings_empty_cancelled_title">Nothing cancelled</string>
+    <string name="bookings_empty_cancelled_message">Cancelled bookings will show up here.</string>
+    <string name="booking_title">Booking</string>
+    <string name="booking_success_title">You\'re booked!</string>
+    <string name="booking_success_message">See you on the field. We\'ve emailed you the details.</string>
+    <string name="booking_confirming_payment">Confirming your payment…</string>
+    <string name="booking_hold_until">Slot held until %1$s</string>
+    <string name="booking_reference">Booking ref. %1$s</string>
+    <string name="booking_your_notes">Your note</string>
+    <string name="booking_write_review">Rate this venue</string>
+    <string name="booking_book_again">Book again</string>
+    <string name="booking_cancel">Cancel booking</string>
+    <string name="booking_cancel_title">Cancel this booking?</string>
+    <string name="booking_cancel_message">The slot will be released for other players.</string>
+    <string name="booking_cancel_refund_note">Your payment will be refunded to your card within 5–10 days.</string>
+    <string name="booking_cancel_reason_label">Reason (optional)</string>
+    <string name="booking_cancel_confirm">Cancel booking</string>
+    <string name="booking_cancel_until">Free cancellation until %1$s</string>
+    <string name="booking_cancel_closed">The free cancellation period has passed. Call the venue if your plans change.</string>
+    <string name="booking_cancel_reason">Reason: %1$s</string>
+    <string name="booking_cancelled_by_venue">Cancelled by the venue: %1$s</string>
+    <string name="booking_cancelled_message">Booking cancelled</string>
+    <string name="status_pending_payment">Awaiting payment</string>
+    <string name="status_confirmed">Confirmed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_expired">Expired</string>
+    <string name="payment_paid">Paid</string>
+    <string name="payment_paid_online">Paid online</string>
+    <string name="payment_unpaid">Unpaid</string>
+    <string name="payment_pay_at_venue">Pay at venue</string>
+    <string name="payment_refunded">Refunded</string>
+
+    <!-- Reviews -->
+    <string name="reviews_title">Reviews</string>
+    <string name="reviews_empty_title">No reviews yet</string>
+    <string name="reviews_empty_message">Reviews from players who played here will appear here.</string>
+    <string name="reviews_none_yet">No reviews yet</string>
+    <plurals name="reviews_count">
+        <item quantity="one">%1$d review</item>
+        <item quantity="other">%1$d reviews</item>
+    </plurals>
+    <plurals name="reviews_count_short">
+        <item quantity="one">(%1$d)</item>
+        <item quantity="other">(%1$d)</item>
+    </plurals>
+    <string name="review_sort_newest">Newest</string>
+    <string name="review_sort_highest">Highest</string>
+    <string name="review_sort_lowest">Lowest</string>
+    <string name="review_you">%1$s (you)</string>
+    <string name="review_after_playing">You can review a venue after you\'ve played there.</string>
+    <string name="review_write_title">Rate your experience</string>
+    <string name="review_edit_title">Edit your review</string>
+    <string name="review_comment_label">Tell others about it (optional)</string>
+    <string name="review_publish">Publish</string>
+    <string name="review_saved">Thanks for your review!</string>
+    <string name="review_delete">Delete review</string>
+    <string name="review_deleted">Review deleted</string>
+    <string name="review_owner_reply">Reply from the venue</string>
+    <string name="review_reply">Reply</string>
+    <string name="review_edit_reply">Edit reply</string>
+    <string name="review_reply_title">Reply publicly</string>
+    <string name="review_reply_label">Your reply</string>
+    <string name="review_reply_publish">Publish reply</string>
+    <string name="review_reply_saved">Reply published</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_signin_message">Sign in to save the venues you love.</string>
+    <string name="favorites_empty_title">No favorites yet</string>
+    <string name="favorites_empty_message">Tap the heart on a venue to find it here quickly.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_guest_title">You\'re browsing as a guest</string>
+    <string name="profile_guest_message">Sign in to book fields, save favorites and review venues.</string>
+    <string name="profile_badge_owner">Venue owner</string>
+    <string name="profile_section_account">Account</string>
+    <string name="profile_section_app">App</string>
+    <string name="profile_section_business">For venues</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_no_phone">No phone number added</string>
+    <string name="profile_email_locked">Your email can\'t be changed.</string>
+    <string name="profile_change_password">Change password</string>
+    <string name="change_password_hint">For your security you\'ll be signed out on all devices after changing it.</string>
+    <string name="profile_language">Language</string>
+    <string name="profile_support">Help &amp; support</string>
+    <string name="profile_support_subject">SportSpot support</string>
+    <string name="profile_register_venue">List your venue</string>
+    <string name="profile_register_venue_hint">Create an owner account and take bookings online</string>
+    <string name="profile_delete_account">Delete account</string>
+    <string name="profile_delete_title">Delete your account?</string>
+    <string name="profile_delete_message">Your upcoming bookings will be cancelled and your personal data removed. This can\'t be undone. Enter your password to confirm.</string>
+    <string name="profile_delete_confirm">Delete forever</string>
+    <string name="profile_version">Version %1$s</string>
+
+    <!-- Owner: general -->
+    <string name="owner_dashboard_title">Dashboard</string>
+    <string name="owner_bookings_title">Bookings</string>
+    <string name="owner_venues_title">My venues</string>
+    <string name="owner_switch_venue">Switch venue</string>
+    <string name="owner_no_venue_title">Add your first venue</string>
+    <string name="owner_no_venue_message">Set up your venue, its fields and opening hours, and start taking bookings.</string>
+    <string name="owner_add_venue">Add venue</string>
+    <string name="owner_add_field">Add field</string>
+    <string name="owner_status_live">Live</string>
+    <string name="owner_status_hidden">Hidden</string>
+    <string name="owner_schedule">Opening hours</string>
+    <string name="owner_field_from_price">%1$s per slot</string>
+    <string name="owner_image_invalid">That image can\'t be used. Pick a JPEG, PNG or WebP under 8 MB.</string>
+
+    <!-- Owner: dashboard -->
+    <string name="owner_today">Today</string>
+    <string name="owner_today_empty">No bookings today yet.</string>
+    <string name="owner_stat_today">Today</string>
+    <string name="owner_stat_week">Next 7 days</string>
+    <string name="owner_stat_revenue">Revenue this month</string>
+    <plurals name="owner_stat_bookings_month">
+        <item quantity="one">%1$d booking</item>
+        <item quantity="other">%1$d bookings</item>
+    </plurals>
+    <string name="owner_stat_occupancy">Occupancy</string>
+    <string name="owner_stat_occupancy_caption">next 7 days</string>
+    <string name="owner_stat_rating">Rating</string>
+    <string name="owner_stat_cancellations">Cancellations</string>
+    <string name="owner_stat_this_month">this month</string>
+    <string name="owner_alert_hidden_title">Your venue is hidden</string>
+    <string name="owner_alert_hidden_message">Players can\'t find or book it until you make it visible.</string>
+    <string name="owner_alert_hidden_action">Venue settings</string>
+    <string name="owner_alert_no_fields_title">Add your first field</string>
+    <string name="owner_alert_no_fields_message">Players book fields, so add at least one with its opening hours.</string>
+    <string name="owner_alert_payments_title">Finish setting up card payments</string>
+    <string name="owner_alert_payments_message">Connect a Stripe account so players can pay online and you get paid out.</string>
+    <string name="owner_alert_payments_action">Set up payouts</string>
+
+    <!-- Owner: bookings -->
+    <string name="owner_all_fields">All fields</string>
+    <string name="owner_show_cancelled">Cancelled</string>
+    <string name="owner_bookings_empty_title">No bookings</string>
+    <string name="owner_bookings_empty_message">Nothing booked for %1$s.</string>
+    <plurals name="owner_bookings_count">
+        <item quantity="one">%1$d booking</item>
+        <item quantity="other">%1$d bookings</item>
+    </plurals>
+    <string name="owner_new_booking">New booking</string>
+    <string name="owner_customer_name">Customer name</string>
+    <string name="owner_booking_notes">Notes (optional)</string>
+    <string name="owner_mark_paid">Already paid</string>
+    <string name="owner_mark_paid_hint">Turn on if the customer has paid you</string>
+    <string name="owner_pick_slot">Pick a time</string>
+    <string name="owner_create_booking">Book · %1$s</string>
+    <string name="owner_manual_booking_hint">For phone and walk-in bookings. The slot is blocked for players right away.</string>
+    <string name="owner_booking_created">Booked for %1$s</string>
+    <string name="owner_customer">Customer</string>
+    <string name="owner_customer_registered">Registered SportSpot player</string>
+    <string name="owner_customer_notes">Customer\'s note</string>
+    <string name="owner_booked_by_venue">Added by your venue</string>
+    <string name="owner_booked_in_app">Booked in the app</string>
+    <string name="owner_internal_notes">Internal notes</string>
+    <string name="owner_internal_notes_hint">Only your team sees these</string>
+    <string name="owner_notes_saved">Notes saved</string>
+    <string name="owner_mark_paid_action">Mark %1$s as paid</string>
+    <string name="owner_mark_unpaid">Mark as unpaid</string>
+    <string name="owner_cancel_message">The customer will be notified by email.</string>
+    <string name="owner_cancel_refund_note">The card payment will be refunded in full.</string>
+    <string name="owner_cancel_reason_label">Reason</string>
+    <string name="owner_cancel_reason_hint">Required. The customer will see it.</string>
+    <string name="owner_cancelled_by_customer">Cancelled by the customer: %1$s</string>
+    <string name="owner_booking_cancelled">Booking cancelled</string>
+
+    <!-- Owner: venue editor -->
+    <string name="owner_new_venue">New venue</string>
+    <string name="owner_edit_venue">Edit venue</string>
+    <string name="owner_new_venue_hint">Start with the basics. You can add photos, fields and opening hours right after.</string>
+    <string name="owner_create_venue">Create venue</string>
+    <string name="owner_change_cover">Change cover photo</string>
+    <string name="owner_change_logo">Change logo</string>
+    <string name="owner_section_visibility">Visibility</string>
+    <string name="owner_visible_to_players">Visible to players</string>
+    <string name="owner_visible_on_hint">Players can find and book this venue.</string>
+    <string name="owner_visible_off_hint">Hidden from search. Existing bookings are kept.</string>
+    <string name="owner_section_details">Details</string>
+    <string name="owner_venue_name">Venue name</string>
+    <string name="owner_venue_description">Description</string>
+    <string name="owner_venue_description_hint">What makes your venue great? Parking, how to find you…</string>
+    <string name="owner_section_contact">Contact</string>
+    <string name="owner_section_contact_hint">Shown to players and on their booking confirmation.</string>
+    <string name="owner_website">Website (optional)</string>
+    <string name="owner_section_location">Location</string>
+    <string name="owner_section_location_hint">Coordinates power \"Near me\" search and directions.</string>
+    <string name="owner_address">Street address</string>
+    <string name="owner_city">City</string>
+    <string name="owner_postal_code">Postal code</string>
+    <string name="owner_latitude">Latitude</string>
+    <string name="owner_longitude">Longitude</string>
+    <string name="owner_use_current_location">Use my current location</string>
+    <string name="owner_section_amenities">Amenities</string>
+    <string name="owner_section_cancellation">Free cancellation</string>
+    <string name="owner_section_cancellation_hint">How long before the game players can still cancel themselves.</string>
+    <string name="owner_cancel_anytime">Until start</string>
+    <plurals name="hours_count">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <string name="owner_section_payments">Payments</string>
+    <string name="owner_section_payments_hint">Choose how players can pay you.</string>
+    <string name="owner_pay_on_site">Pay at the venue</string>
+    <string name="owner_pay_on_site_hint">Cash or card when they arrive</string>
+    <string name="owner_pay_online">Card payments in the app</string>
+    <string name="owner_pay_online_hint">Paid upfront, refunded automatically when cancelled in time</string>
+    <string name="owner_payouts_after_create">You can connect your payout account after creating the venue.</string>
+    <string name="owner_payouts_ready">Card payments are active</string>
+    <string name="owner_payouts_missing">Connect a Stripe account to receive payouts</string>
+    <string name="owner_payouts_incomplete">Stripe needs a few more details before you can accept cards</string>
+    <string name="owner_payouts_setup">Set up payouts with Stripe</string>
+    <string name="owner_payouts_continue">Continue Stripe setup</string>
+
+    <!-- Owner: field editor -->
+    <string name="owner_new_field">New field</string>
+    <string name="owner_edit_field">Edit field</string>
+    <string name="owner_create_field">Create field</string>
+    <string name="owner_section_photos">Photos</string>
+    <string name="owner_section_photos_hint">Up to 10. The first one is shown in search.</string>
+    <string name="owner_add_photo">Add photo</string>
+    <string name="owner_remove_photo">Remove photo</string>
+    <string name="owner_field_bookable">Bookable</string>
+    <string name="owner_field_bookable_on">Players can book this field.</string>
+    <string name="owner_field_bookable_off">Hidden from players. Existing bookings are kept.</string>
+    <string name="owner_field_name">Field name</string>
+    <string name="owner_field_name_hint">e.g. Court 1, Main pitch</string>
+    <string name="owner_field_sport">Sport</string>
+    <string name="owner_field_surface">Surface</string>
+    <string name="owner_field_indoor">Indoor</string>
+    <string name="owner_field_lighting">Floodlights</string>
+    <string name="owner_field_lighting_hint">Playable after dark</string>
+    <string name="owner_field_players">Players per side (optional)</string>
+    <string name="owner_field_players_hint">e.g. 5 for 5-a-side</string>
+    <string name="owner_field_description">Description (optional)</string>
+    <string name="owner_section_price">Price</string>
+    <string name="owner_section_price_hint">Default price per slot. You can set different prices per time window in opening hours.</string>
+    <string name="owner_field_price">Price per slot</string>
+
+    <!-- Owner: schedule -->
+    <string name="schedule_weekly_hours">Weekly hours</string>
+    <string name="schedule_empty_title">No opening hours yet</string>
+    <string name="schedule_empty_message">Add when this field can be booked, e.g. Mon–Fri 17:00 to midnight in 60-minute slots.</string>
+    <string name="schedule_add_hours">Add opening hours</string>
+    <string name="schedule_edit_hours">Edit opening hours</string>
+    <string name="schedule_delete_hours">Delete these hours</string>
+    <string name="schedule_days">Days</string>
+    <string name="schedule_preset_weekdays">Weekdays</string>
+    <string name="schedule_preset_weekend">Weekend</string>
+    <string name="schedule_preset_every_day">Every day</string>
+    <string name="schedule_hours">Hours</string>
+    <string name="schedule_opens">Opens</string>
+    <string name="schedule_closes">Closes</string>
+    <string name="schedule_midnight">midnight</string>
+    <string name="schedule_midnight_hint">00:00 means midnight</string>
+    <string name="schedule_slot_length">Slot length</string>
+    <string name="schedule_start_times">Start times</string>
+    <string name="schedule_back_to_back">Back to back</string>
+    <string name="schedule_every_minutes">Every %1$d min</string>
+    <plurals name="schedule_slots_per_day">
+        <item quantity="one">%1$d bookable slot per day</item>
+        <item quantity="other">%1$d bookable slots per day</item>
+    </plurals>
+    <string name="schedule_slots_back_to_back">%1$s slots</string>
+    <string name="schedule_slots_every">%1$s slots, starting every %2$s</string>
+    <string name="schedule_price_per_slot">Price per slot</string>
+    <string name="schedule_price_hint">Leave as is to use the field\'s default price. Charge more at peak times!</string>
+    <string name="schedule_validity">Valid</string>
+    <string name="schedule_valid_from_label">From</string>
+    <string name="schedule_valid_until_label">Until</string>
+    <string name="schedule_always">Now</string>
+    <string name="schedule_no_end">No end date</string>
+    <string name="schedule_valid_from">From %1$s</string>
+    <string name="schedule_valid_until">Until %1$s</string>
+    <string name="schedule_valid_between">%1$s – %2$s</string>
+    <string name="schedule_label">Label (optional)</string>
+    <string name="schedule_label_hint">e.g. Summer hours, Peak time</string>
+    <string name="schedule_active">Active</string>
+    <string name="schedule_active_hint">Pause to stop offering these hours without deleting them</string>
+    <string name="schedule_paused">Paused</string>
+    <string name="schedule_error_weekdays">Pick at least one day</string>
+    <string name="schedule_error_window">Closing time must be after opening time</string>
+    <string name="schedule_error_too_short">The opening window is shorter than one slot</string>
+    <string name="schedule_error_dates">The end date must be after the start date</string>
+    <string name="schedule_special_dates">Special dates</string>
+    <string name="schedule_special_dates_empty">Holidays or one-off hours. They override the weekly hours on that date.</string>
+    <string name="schedule_add_special_date">Add special date</string>
+    <string name="schedule_special_date_hint">Close for a holiday or open with different hours on one date. Existing bookings are not affected.</string>
+    <string name="schedule_date">Date</string>
+    <string name="schedule_closed_all_day">Closed all day</string>
+    <string name="schedule_closed_hint">Turn off to set custom hours instead</string>
+    <string name="schedule_note">Note (optional)</string>
+    <string name="schedule_note_hint">Shown to players, e.g. Christmas Day</string>
+    <string name="schedule_copy_title">Copy hours to other fields</string>
+    <string name="schedule_copy_message">The weekly hours of the selected fields will be replaced with these.</string>
+    <string name="schedule_copy_confirm">Copy</string>
+    <string name="schedule_copied">Hours copied to %1$d field(s)</string>
+</resources>

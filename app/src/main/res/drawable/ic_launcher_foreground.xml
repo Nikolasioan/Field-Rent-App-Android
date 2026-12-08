@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ball inside a location pin: "sport" + "spot". -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,26C42.4,26 33,35.4 33,47C33,62.8 54,84 54,84C54,84 75,62.8 75,47C75,35.4 65.6,26 54,26Z" />
+    <path
+        android:fillColor="#0E7C66"
+        android:pathData="M54,33.5A13.5,13.5 0,1 1,53.99 33.5Z" />
+    <path
+        android:fillColor="#C6F432"
+        android:pathData="M54,37A10,10 0,1 1,53.99 37ZM54,41.5L49.8,44.6L51.4,49.5L56.6,49.5L58.2,44.6Z" />
+</vector>
