@@ -30,13 +30,18 @@ data class CheckoutRoute(
     val priceCents: Int,
 )
 @Serializable data class BookingDetailRoute(val bookingId: String, val justBooked: Boolean = false)
-@Serializable data class ReviewsRoute(val companyId: String, val ownerMode: Boolean = false)
+/** [write] opens the review sheet straight away (from the "How was your game?" notification). */
+@Serializable data class ReviewsRoute(val companyId: String, val ownerMode: Boolean = false, val write: Boolean = false)
 
 // Profile
 @Serializable data object EditProfileRoute
 @Serializable data object ChangePasswordRoute
 @Serializable data object AccountSecurityRoute
 @Serializable data object ChangeEmailRoute
+
+// Notifications (both roles)
+@Serializable data object NotificationsRoute
+@Serializable data object NotificationSettingsRoute
 
 // Owner tabs
 @Serializable data object OwnerDashboardRoute

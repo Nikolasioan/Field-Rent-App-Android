@@ -29,6 +29,18 @@ manage their fields, opening hours and bookings in the same app.
 - Forgot password, change or add a password, change email, connect or disconnect Google and Facebook,
   signed-in devices with "sign out of all other devices", delete account.
 
+**Notifications**
+- Push notifications for the moments that matter: booking confirmed or cancelled, reminders the day
+  before and two hours before a game, a review prompt after playing, replies to your reviews; for
+  venues new bookings, cancellations, new reviews and payouts ready; for followed leagues and teams
+  new fixtures, match changes, results and match-day reminders; new sign-ins and security changes.
+- Professional delivery rules: quiet hours in the person's timezone, hourly and daily caps,
+  low-priority messages only in the daytime, bursts merged into one ("3 new results"), duplicates
+  suppressed, reminders withdrawn when a booking is cancelled, stale messages dropped.
+- An inbox with unread count, per-category settings matching the Android channels, Greek and English
+  text, and deep links to the right screen. See
+  the backend's `docs/NOTIFICATIONS_SETUP.md` for the Firebase keys.
+
 **Venue owners**
 - Several venues per owner, each with any number of fields of any sport.
 - Dashboard: today's bookings, next 7 days, revenue and bookings this month, occupancy,
@@ -105,6 +117,10 @@ The debug build talks to `http://10.0.2.2:8000/api/v1/`, which is your machine a
 Google and Facebook sign-in are optional: put `GOOGLE_WEB_CLIENT_ID`, `FACEBOOK_APP_ID` and
 `FACEBOOK_CLIENT_TOKEN` in `local.properties` (steps in the backend's `docs/ACCOUNTS_SETUP.md`).
 Without them the buttons are hidden and email sign-in works as usual.
+Push notifications and Play Integrity are optional too: save Firebase's `google-services.json` as
+`app/google-services.json` and put `CLOUD_PROJECT_NUMBER` in `local.properties` (steps in the
+backend's `docs/NOTIFICATIONS_SETUP.md`). Without them the app has no pushes (the in-app inbox still
+works) and requests no integrity tokens.
 
 Screenshot tests: `./gradlew testDebugUnitTest -Proborazzi.test.record=true` writes the auth pages on
 phone, dark mode, large Greek text and tablet to `app/build/outputs/roborazzi` (CI uploads them).
@@ -153,6 +169,14 @@ The API assumes every request may be hand-crafted (curl, scripts), not sent by t
   never reveal whether an email is registered.
 - **Abuse limits**: Redis rate limits per IP and per account on login, registration, reset, booking
   and reviews; caps on pending and upcoming bookings per player; idempotency keys on booking creation.
+- **Play Integrity**: sign-up, sign-in, password reset, booking, reviews and venue creation can
+  require a Play Integrity token bound to the exact request (method, path, body hash), proving the
+  call comes from the genuine app from Google Play on a genuine device. Tokens are single-use and
+  must be under 2 minutes old; `monitor` mode logs failures before `enforce` rejects them.
+- **Notifications**: push devices are tied to their sign-in session, so a signed-out or revoked
+  device stops receiving the account's notifications; tapping a notification only opens screens
+  through a non-exported activity, so other apps can't inject links; settings and inbox are
+  per-account (`404` for anyone else's notification).
 - **Payments**: Stripe webhooks are signature-verified and processed exactly once; card data never
   touches the API (PaymentSheet talks to Stripe directly).
 - **Uploads**: size-limited, decoded and re-encoded with Pillow (strips metadata and anything that
@@ -165,6 +189,4 @@ The API assumes every request may be hand-crafted (curl, scripts), not sent by t
 
 ## Possible next steps
 
-- Push notifications (Firebase Cloud Messaging) for booking reminders and venue alerts.
-- Play Integrity API attestation if you want to restrict the API to genuine installs of the app.
 - An admin web console for support and moderation.

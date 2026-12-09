@@ -8,6 +8,7 @@ import com.sportspot.app.core.navigation.ChangeEmailRoute
 import com.sportspot.app.core.navigation.ChangePasswordRoute
 import com.sportspot.app.core.navigation.EditProfileRoute
 import com.sportspot.app.core.navigation.LoginRoute
+import com.sportspot.app.core.navigation.NotificationSettingsRoute
 import com.sportspot.app.core.navigation.ProfileRoute
 import com.sportspot.app.core.navigation.RegisterRoute
 import com.sportspot.app.core.navigation.VerifyEmailRoute
@@ -25,6 +26,7 @@ fun NavGraphBuilder.accountGraph(navController: NavHostController) {
             onRegisterVenue = { navController.navigate(RegisterRoute(asOwner = true)) },
             onEditProfile = { navController.navigate(EditProfileRoute) },
             onAccountSecurity = { navController.navigate(AccountSecurityRoute) },
+            onNotifications = { navController.navigate(NotificationSettingsRoute) },
             onVerifyEmail = { navController.navigate(VerifyEmailRoute) },
         )
     }

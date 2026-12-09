@@ -70,6 +70,18 @@ interface LeagueApi {
     @POST("leagues/{id}/teams")
     suspend fun addTeam(@Path("id") leagueId: String, @Body body: TeamRequest): LeagueTeam
 
+    @PUT("leagues/{id}/follow")
+    suspend fun followLeague(@Path("id") id: String)
+
+    @DELETE("leagues/{id}/follow")
+    suspend fun unfollowLeague(@Path("id") id: String)
+
+    @PUT("league-teams/{id}/follow")
+    suspend fun followTeam(@Path("id") id: String)
+
+    @DELETE("league-teams/{id}/follow")
+    suspend fun unfollowTeam(@Path("id") id: String)
+
     @GET("league-teams/{id}")
     suspend fun team(@Path("id") id: String): TeamDetail
 

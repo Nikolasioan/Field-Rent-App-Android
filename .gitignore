@@ -15,3 +15,6 @@ keystore.properties
 .DS_Store
 .idea/
 *.iml
+
+# Firebase config (download from the Firebase console, see docs/NOTIFICATIONS_SETUP.md in the backend repo)
+app/google-services.json

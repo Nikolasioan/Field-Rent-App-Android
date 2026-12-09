@@ -5,4 +5,6 @@
     <color name="brand_volt">#C6F432</color>
     <color name="window_background">#F5F7F2</color>
     <color name="ic_launcher_background">#0A2F24</color>
+    <!-- Accent of notifications in the shade (Pitch; Turf in dark mode) -->
+    <color name="notification_accent">#0E7C66</color>
 </resources>

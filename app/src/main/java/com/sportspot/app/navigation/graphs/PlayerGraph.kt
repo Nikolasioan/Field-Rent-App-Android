@@ -11,6 +11,7 @@ import com.sportspot.app.core.navigation.ExploreRoute
 import com.sportspot.app.core.navigation.FavoritesRoute
 import com.sportspot.app.core.navigation.LoginRoute
 import com.sportspot.app.core.navigation.MyBookingsRoute
+import com.sportspot.app.core.navigation.NotificationsRoute
 import com.sportspot.app.core.navigation.ReviewsRoute
 import com.sportspot.app.core.navigation.SlotPickerRoute
 import com.sportspot.app.core.navigation.VerifyEmailRoute
@@ -32,6 +33,7 @@ fun NavGraphBuilder.playerGraph(navController: NavHostController, isSignedIn: ()
             onCompanyClick = { navController.navigate(CompanyRoute(it)) },
             onSignInRequired = { navController.navigate(LoginRoute) },
             onVerifyEmail = { navController.navigate(VerifyEmailRoute) },
+            onNotifications = { navController.navigate(NotificationsRoute) },
         )
     }
     composable<MyBookingsRoute> {

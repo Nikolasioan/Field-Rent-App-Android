@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.sportspot.app.core.navigation.CompanyEditorRoute
 import com.sportspot.app.core.navigation.FieldEditorRoute
+import com.sportspot.app.core.navigation.NotificationsRoute
 import com.sportspot.app.core.navigation.OwnerBookingDetailRoute
 import com.sportspot.app.core.navigation.OwnerBookingsRoute
 import com.sportspot.app.core.navigation.OwnerDashboardRoute
@@ -33,6 +34,7 @@ fun NavGraphBuilder.ownerGraph(navController: NavHostController) {
             onOpenBookings = { navController.navigateToTab(TopLevelDestination.OWNER_BOOKINGS) },
             onBookingClick = { navController.navigate(OwnerBookingDetailRoute(it)) },
             onReviews = { navController.navigate(ReviewsRoute(it, ownerMode = true)) },
+            onNotifications = { navController.navigate(NotificationsRoute) },
             onVerifyEmail = { navController.navigate(VerifyEmailRoute) },
         )
     }

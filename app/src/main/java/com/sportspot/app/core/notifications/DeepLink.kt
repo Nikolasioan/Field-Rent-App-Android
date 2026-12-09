@@ -1,0 +1,67 @@
+package com.sportspot.app.core.notifications
+
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** Where a notification takes you. Only these shapes are accepted; anything else opens the inbox. */
+sealed interface DeepLink {
+    data class Booking(val bookingId: String) : DeepLink
+    data class OwnerBooking(val bookingId: String) : DeepLink
+    data class Reviews(val companyId: String, val write: Boolean) : DeepLink
+    data class OwnerReviews(val companyId: String) : DeepLink
+    data class VenueEditor(val companyId: String) : DeepLink
+    data class League(val leagueId: String) : DeepLink
+    data class Match(val matchId: String) : DeepLink
+    data object Security : DeepLink
+    data object Inbox : DeepLink
+
+    /** Venue-owner screens: only opened when the signed-in account manages venues. */
+    val ownerOnly: Boolean get() = this is OwnerBooking || this is OwnerReviews || this is VenueEditor
+
+    companion object {
+        private const val SCHEME = "sportspot://"
+        private val ID = Regex("^[0-9a-fA-F-]{36}$")
+
+        fun parse(link: String?): DeepLink {
+            if (link == null || !link.startsWith(SCHEME)) return Inbox
+            val (path, query) = link.removePrefix(SCHEME).split('?', limit = 2).let { it[0] to it.getOrNull(1).orEmpty() }
+            val parts = path.trim('/').split('/')
+            fun id(index: Int): String? = parts.getOrNull(index)?.takeIf { ID.matches(it) }
+            val write = query.split('&').any { it == "write=1" }
+            return when {
+                parts.size == 2 && parts[0] == "bookings" -> id(1)?.let(::Booking)
+                parts.size == 3 && parts[0] == "owner" && parts[1] == "bookings" -> id(2)?.let(::OwnerBooking)
+                parts.size == 3 && parts[0] == "venues" && parts[2] == "reviews" -> id(1)?.let { Reviews(it, write) }
+                parts.size == 4 && parts[0] == "owner" && parts[1] == "venues" && parts[3] == "reviews" ->
+                    id(2)?.let(::OwnerReviews)
+                parts.size == 4 && parts[0] == "owner" && parts[1] == "venues" && parts[3] == "edit" ->
+                    id(2)?.let(::VenueEditor)
+                parts.size == 2 && parts[0] == "leagues" -> id(1)?.let(::League)
+                parts.size == 2 && parts[0] == "matches" -> id(1)?.let(::Match)
+                path == "account/security" -> Security
+                else -> null
+            } ?: Inbox
+        }
+    }
+}
+
+/**
+ * Hands a tapped notification's destination from [NotificationOpenActivity] to the navigation.
+ * In memory only: nothing outside the app can put a link here.
+ */
+@Singleton
+class DeepLinkBus @Inject constructor() {
+    private val _pending = MutableStateFlow<DeepLink?>(null)
+    val pending: StateFlow<DeepLink?> = _pending.asStateFlow()
+
+    fun open(link: DeepLink) {
+        _pending.value = link
+    }
+
+    fun consumed() {
+        _pending.value = null
+    }
+}

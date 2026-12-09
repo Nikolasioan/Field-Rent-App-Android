@@ -34,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.feature.notifications.bell.NotificationBell
 import com.sportspot.app.core.designsystem.components.banner.AlertBanner
 import com.sportspot.app.core.designsystem.components.booking.BookingCard
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
@@ -62,6 +63,7 @@ fun OwnerDashboardScreen(
     onBookingClick: (String) -> Unit,
     onReviews: (String) -> Unit,
     onVerifyEmail: () -> Unit,
+    onNotifications: () -> Unit,
     viewModel: OwnerDashboardViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -77,6 +79,7 @@ fun OwnerDashboardScreen(
                     onSelect = viewModel::select,
                 )
             },
+            actions = { NotificationBell(onClick = onNotifications) },
         )
         if (state.needsEmailVerification) {
             VerifyEmailBanner(
