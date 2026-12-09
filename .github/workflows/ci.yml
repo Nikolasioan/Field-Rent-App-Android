@@ -33,8 +33,6 @@ jobs:
             app/build/reports
             app/build/outputs/apk/debug/*.apk
           retention-days: 7
-      - name: TEMP dump screenshots
-        run: for f in app/build/outputs/roborazzi/{profile_,brand_sheet,login_,register_,verify_email_phone,forgot_password_request_phone}*.png; do echo "BEGIN $(basename $f)"; base64 -w 0 "$f"; echo; echo "END"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
