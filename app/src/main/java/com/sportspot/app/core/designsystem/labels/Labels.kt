@@ -1,7 +1,7 @@
 package com.sportspot.app.core.designsystem.labels
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Accessible
+import androidx.compose.material.icons.automirrored.outlined.Accessible
 import androidx.compose.material.icons.outlined.Checkroom
 import androidx.compose.material.icons.outlined.LocalCafe
 import androidx.compose.material.icons.outlined.LocalParking
@@ -55,7 +55,7 @@ val Amenity.icon: ImageVector
         Amenity.CAFE -> Icons.Outlined.LocalCafe
         Amenity.EQUIPMENT_RENTAL -> Icons.Outlined.SportsTennis
         Amenity.WIFI -> Icons.Outlined.Wifi
-        Amenity.ACCESSIBLE -> Icons.Outlined.Accessible
+        Amenity.ACCESSIBLE -> Icons.AutoMirrored.Outlined.Accessible
         Amenity.FIRST_AID -> Icons.Outlined.MedicalServices
     }
 
