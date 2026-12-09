@@ -46,7 +46,6 @@ import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.designsystem.theme.SuccessColor
 import com.sportspot.app.core.designsystem.theme.WarningColor
 import com.sportspot.app.feature.auth.components.availableProviders
-import com.sportspot.app.feature.auth.components.displayName
 import com.sportspot.app.feature.profile.components.SettingsGroup
 import com.sportspot.app.feature.profile.components.SettingsRow
 import com.sportspot.app.feature.profile.security.components.DeviceRow
@@ -183,8 +182,8 @@ fun AccountSecurityScreen(
 
     state.confirmUnlink?.let { provider ->
         ConfirmDialog(
-            title = stringResource(R.string.security_disconnect_title, provider.displayName()),
-            message = stringResource(R.string.security_disconnect_message, provider.displayName()),
+            title = stringResource(R.string.security_disconnect_title, provider.displayName),
+            message = stringResource(R.string.security_disconnect_message, provider.displayName),
             confirmLabel = stringResource(R.string.security_disconnect),
             onConfirm = viewModel::unlink,
             onDismiss = viewModel::dismissUnlink,

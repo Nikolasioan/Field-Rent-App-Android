@@ -13,14 +13,9 @@ val availableProviders: List<SocialProvider>
         if (SocialAuthConfig.facebookEnabled) add(SocialProvider.FACEBOOK)
     }
 
-fun SocialProvider.displayName(): String = when (this) {
-    SocialProvider.GOOGLE -> "Google"
-    SocialProvider.FACEBOOK -> "Facebook"
-}
-
 /** What to show when the provider's own flow didn't produce a token (null: nothing, e.g. cancelled). */
 fun SocialSignInResult.failureMessage(provider: SocialProvider): UiText? = when (this) {
     is SocialSignInResult.Success, SocialSignInResult.Cancelled -> null
     SocialSignInResult.NoAccount -> UiText.Res(R.string.social_error_no_account)
-    is SocialSignInResult.Failed -> UiText.Res(R.string.social_error_failed, listOf(provider.displayName()))
+    is SocialSignInResult.Failed -> UiText.Res(R.string.social_error_failed, listOf(provider.displayName))
 }

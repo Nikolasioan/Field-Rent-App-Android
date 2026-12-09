@@ -6,40 +6,45 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.sportspot.app.core.designsystem.theme.Lime
-import com.sportspot.app.core.designsystem.theme.Pitch
+import com.sportspot.app.core.designsystem.components.brand.BrandLockup
+import com.sportspot.app.core.designsystem.theme.Night
 import com.sportspot.app.core.designsystem.theme.Spacing
+import com.sportspot.app.core.designsystem.theme.Volt
 
-/** Logo tile, title and one-line explanation at the top of every sign-in page. */
+/**
+ * Title block shown on the brand panel of every sign-in page. Without an [icon] it shows the
+ * SportSpot logo (sign in, sign up); with one, the icon of the step (reset password, verify email).
+ */
 @Composable
 fun AuthHeader(
     title: String,
     subtitle: String,
     modifier: Modifier = Modifier,
-    icon: ImageVector = Icons.Filled.SportsSoccer,
+    icon: ImageVector? = null,
 ) {
     Column(modifier) {
-        Box(
-            Modifier.size(56.dp).background(Pitch, MaterialTheme.shapes.large),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, tint = Lime, modifier = Modifier.size(30.dp))
+        if (icon == null) {
+            BrandLockup(onDark = true, markSize = 30.dp)
+        } else {
+            Box(Modifier.size(52.dp).background(Volt, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = null, tint = Night, modifier = Modifier.size(28.dp))
+            }
         }
         Spacer(Modifier.height(Spacing.xl))
-        Text(title, style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
+        Text(title, style = MaterialTheme.typography.headlineLarge, color = Color.White, modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(Spacing.sm))
-        Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.78f))
     }
 }

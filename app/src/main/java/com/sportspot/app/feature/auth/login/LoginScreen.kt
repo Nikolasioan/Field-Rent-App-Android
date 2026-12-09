@@ -27,6 +27,7 @@ import com.sportspot.app.core.auth.rememberSocialSignIn
 import com.sportspot.app.core.data.SignInOutcome
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.divider.LabeledDivider
+import com.sportspot.app.core.designsystem.components.social.SocialButtonsLayout
 import com.sportspot.app.core.designsystem.components.social.SocialSignInButtons
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
 import com.sportspot.app.core.designsystem.theme.Spacing
@@ -79,8 +80,11 @@ fun LoginContent(
     onBack: (() -> Unit)?,
 ) {
     val focus = LocalFocusManager.current
-    AuthScaffold(onNavigate = onBack, navIcon = AuthNavIcon.CLOSE) {
-        AuthHeader(stringResource(R.string.login_title), stringResource(R.string.login_subtitle))
+    AuthScaffold(
+        onNavigate = onBack,
+        navIcon = AuthNavIcon.CLOSE,
+        header = { AuthHeader(stringResource(R.string.login_title), stringResource(R.string.login_subtitle)) },
+    ) {
 
         if (providers.isNotEmpty()) {
             SocialSignInButtons(
@@ -88,6 +92,7 @@ fun LoginContent(
                 onClick = { focus.clearFocus(); onSocial(it) },
                 loading = state.socialLoading,
                 enabled = !state.busy,
+                layout = SocialButtonsLayout.ROW,
             )
             LabeledDivider(stringResource(R.string.auth_or_email))
         }

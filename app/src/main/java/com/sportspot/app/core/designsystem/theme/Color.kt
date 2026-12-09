@@ -2,14 +2,16 @@ package com.sportspot.app.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Brand
-val Pitch = Color(0xFF0E7C66) // primary: pitch green
+// Brand palette ("night match under floodlights"). Usage rules: docs/brand/BRAND.md.
+val Night = Color(0xFF0A2F24) // brand surface: app icon, splash, hero panels
+val NightDeep = Color(0xFF051C15) // bottom of hero gradients
+val Pitch = Color(0xFF0E7C66) // primary actions on light surfaces
 val PitchDark = Color(0xFF00594A)
-val PitchLight = Color(0xFF7FD8BF)
-val Lime = Color(0xFFC6F432) // accent: ball / highlight
-val LimeDark = Color(0xFF9CC400)
+val Turf = Color(0xFF7FD8BF) // primary on dark surfaces
+val Volt = Color(0xFFC6F432) // accent: the ball, highlights, CTAs on Night
+val VoltDark = Color(0xFF9CC400)
 val Ink = Color(0xFF0F1A17)
-val Mist = Color(0xFFF4F7F5)
+val Chalk = Color(0xFFF5F7F2) // app background (warm off-white, like chalk lines)
 
 // Sports
 val FootballColor = Color(0xFF2E9E4F)

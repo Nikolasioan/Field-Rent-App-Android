@@ -5,6 +5,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,8 +21,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -35,6 +39,11 @@ private val ButtonHeight = 52.dp
 
 enum class SocialButtonIntent { SIGN_IN, SIGN_UP, CONNECT }
 
+/** STACKED: full-width "Continue with …" buttons. ROW: two compact buttons side by side (sign-in pages). */
+enum class SocialButtonsLayout { STACKED, ROW }
+
+private val MinRowButtonWidth = 148.dp
+
 /**
  * "Continue with Google / Facebook" buttons, following each provider's branding rules (logo
  * unchanged, white Google button with outline, Facebook blue). Only enabled providers are shown.
@@ -47,16 +56,32 @@ fun SocialSignInButtons(
     loading: SocialProvider? = null,
     enabled: Boolean = true,
     intent: SocialButtonIntent = SocialButtonIntent.SIGN_IN,
+    layout: SocialButtonsLayout = SocialButtonsLayout.STACKED,
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-        providers.forEach { provider ->
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        // Side by side only when each button still fits its provider name at the current text size.
+        val perButton = (maxWidth - Spacing.md * (providers.size - 1)) / providers.size.coerceAtLeast(1)
+        val row = layout == SocialButtonsLayout.ROW && providers.size > 1 &&
+            perButton / LocalDensity.current.fontScale >= MinRowButtonWidth
+        val button: @Composable (SocialProvider, Modifier) -> Unit = { provider, buttonModifier ->
+            val fullLabel = stringResource(label(provider, intent))
             SocialButton(
                 provider = provider,
-                label = stringResource(label(provider, intent)),
+                label = if (row) provider.displayName else fullLabel,
                 onClick = { onClick(provider) },
                 loading = loading == provider,
                 enabled = enabled && loading == null,
+                modifier = buttonModifier.semantics { contentDescription = fullLabel },
             )
+        }
+        if (row) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                providers.forEach { button(it, Modifier.weight(1f)) }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                providers.forEach { button(it, Modifier) }
+            }
         }
     }
 }

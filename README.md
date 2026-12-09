@@ -42,6 +42,10 @@ manage their fields, opening hours and bookings in the same app.
   window, payment methods, visibility) and field editor (photos, sport, surface, price, visibility).
 - Card payouts through Stripe Connect (Express onboarding opened from the app).
 
+## Brand
+
+Logo, colours, type, motif and the sources and licences of every asset: [docs/brand/BRAND.md](docs/brand/BRAND.md).
+
 ## Repository layout
 
 ```

@@ -60,16 +60,34 @@ fun ForgotPasswordContent(
     onBack: () -> Unit,
 ) {
     val focus = LocalFocusManager.current
-    AuthScaffold(onNavigate = if (state.step == ResetStep.DONE) null else onBack) {
+    AuthScaffold(
+        onNavigate = if (state.step == ResetStep.DONE) null else onBack,
+        header = {
+            AnimatedContent(targetState = state.step, label = "reset-header") { step ->
+                when (step) {
+                    ResetStep.REQUEST -> AuthHeader(
+                        stringResource(R.string.forgot_title),
+                        stringResource(R.string.forgot_subtitle),
+                        icon = Icons.Filled.LockReset,
+                    )
+                    ResetStep.RESET -> AuthHeader(
+                        stringResource(R.string.reset_title),
+                        stringResource(R.string.reset_subtitle, state.email),
+                        icon = Icons.Filled.MarkEmailRead,
+                    )
+                    ResetStep.DONE -> AuthHeader(
+                        stringResource(R.string.reset_done_title),
+                        stringResource(R.string.reset_done_message),
+                        icon = Icons.Filled.CheckCircle,
+                    )
+                }
+            }
+        },
+    ) {
         AnimatedContent(targetState = state.step, label = "reset-step") { step ->
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.lg)) {
                 when (step) {
                     ResetStep.REQUEST -> {
-                        AuthHeader(
-                            stringResource(R.string.forgot_title),
-                            stringResource(R.string.forgot_subtitle),
-                            icon = Icons.Filled.LockReset,
-                        )
                         AppTextField(
                             value = state.email,
                             onValueChange = onEmailChange,
@@ -89,11 +107,6 @@ fun ForgotPasswordContent(
                         )
                     }
                     ResetStep.RESET -> {
-                        AuthHeader(
-                            stringResource(R.string.reset_title),
-                            stringResource(R.string.reset_subtitle, state.email),
-                            icon = Icons.Filled.MarkEmailRead,
-                        )
                         CodeField(
                             value = state.code,
                             onValueChange = onCodeChange,
@@ -119,11 +132,6 @@ fun ForgotPasswordContent(
                         }
                     }
                     ResetStep.DONE -> {
-                        AuthHeader(
-                            stringResource(R.string.reset_done_title),
-                            stringResource(R.string.reset_done_message),
-                            icon = Icons.Filled.CheckCircle,
-                        )
                         PrimaryButton(stringResource(R.string.action_continue), onDone)
                     }
                 }
