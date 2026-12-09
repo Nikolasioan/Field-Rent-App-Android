@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
@@ -97,10 +98,12 @@ fun SocialButton(
                 CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = content)
             } else {
                 Row(Modifier.padding(horizontal = 28.dp)) {
+                    // Wraps rather than truncating the provider's name with large text.
                     Text(
                         label,
                         style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

@@ -1,10 +1,12 @@
 package com.sportspot.app.feature.auth.register
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
@@ -20,10 +22,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
@@ -93,28 +97,7 @@ fun RegisterContent(
     AuthScaffold(onNavigate = onBack) {
         AuthHeader(stringResource(R.string.register_title), stringResource(R.string.register_subtitle))
 
-        // Equal-height cards even when one description wraps to more lines.
-        Row(
-            Modifier.selectableGroup().height(IntrinsicSize.Min),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-        ) {
-            AccountTypeCard(
-                title = stringResource(R.string.register_type_player),
-                subtitle = stringResource(R.string.register_type_player_hint),
-                icon = Icons.Outlined.SportsSoccer,
-                selected = !state.isOwner,
-                onClick = { onOwnerChange(false) },
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
-            AccountTypeCard(
-                title = stringResource(R.string.register_type_owner),
-                subtitle = stringResource(R.string.register_type_owner_hint),
-                icon = Icons.Outlined.Storefront,
-                selected = state.isOwner,
-                onClick = { onOwnerChange(true) },
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
-        }
+        AccountTypeChoice(isOwner = state.isOwner, onOwnerChange = onOwnerChange)
 
         if (providers.isNotEmpty()) {
             SocialSignInButtons(
@@ -184,5 +167,47 @@ fun RegisterContent(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+/**
+ * Side by side, with equal heights, when there is room; stacked on narrow screens or with large
+ * text, so words never break mid-way.
+ */
+@Composable
+private fun AccountTypeChoice(isOwner: Boolean, onOwnerChange: (Boolean) -> Unit) {
+    BoxWithConstraints(Modifier.selectableGroup()) {
+        val stacked = maxWidth / LocalDensity.current.fontScale < 300.dp
+        val player: @Composable (Modifier) -> Unit = { modifier ->
+            AccountTypeCard(
+                title = stringResource(R.string.register_type_player),
+                subtitle = stringResource(R.string.register_type_player_hint),
+                icon = Icons.Outlined.SportsSoccer,
+                selected = !isOwner,
+                onClick = { onOwnerChange(false) },
+                modifier = modifier,
+            )
+        }
+        val owner: @Composable (Modifier) -> Unit = { modifier ->
+            AccountTypeCard(
+                title = stringResource(R.string.register_type_owner),
+                subtitle = stringResource(R.string.register_type_owner_hint),
+                icon = Icons.Outlined.Storefront,
+                selected = isOwner,
+                onClick = { onOwnerChange(true) },
+                modifier = modifier,
+            )
+        }
+        if (stacked) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                player(Modifier.fillMaxWidth())
+                owner(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                player(Modifier.weight(1f).fillMaxHeight())
+                owner(Modifier.weight(1f).fillMaxHeight())
+            }
+        }
     }
 }
