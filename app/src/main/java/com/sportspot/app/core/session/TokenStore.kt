@@ -19,13 +19,13 @@ private val Context.sessionDataStore by preferencesDataStore(name = "session")
 data class StoredSession(val accessToken: String, val refreshToken: String, val user: User)
 
 /**
- * Persists the session encrypted with [KeystoreCipher]. Keeps an in-memory copy so the OkHttp
+ * Persists the session encrypted with [SessionCipher] (the Android Keystore in the app). Keeps an in-memory copy so the OkHttp
  * interceptor can read the access token synchronously without touching disk on every request.
  */
 @Singleton
 class TokenStore @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val cipher: KeystoreCipher,
+    private val cipher: SessionCipher,
     private val json: Json,
 ) {
     @Volatile

@@ -35,8 +35,11 @@ data class SlotPickerUiState(
     val dates: List<LocalDate> = emptyList(),
     val availabilityByDate: Map<LocalDate, Int> = emptyMap(),
     val selectedDate: LocalDate = LocalDate.now(),
+    /** Slots of [selectedDate]; null while they load, so another day's slots are never shown under its header. */
     val day: DayAvailability? = null,
     val dayLoading: Boolean = false,
+    /** Loading [selectedDate] failed; the page stays usable and offers a retry. */
+    val dayError: AppError? = null,
     val selectedStart: String? = null,
     val slotCount: Int = 1,
     val error: AppError? = null,
@@ -109,26 +112,30 @@ class SlotPickerViewModel @Inject constructor(
     }
 
     fun selectDate(date: LocalDate) {
-        _state.update { it.copy(selectedDate = date, selectedStart = null, slotCount = 1) }
+        if (date == _state.value.selectedDate && _state.value.day != null) return
+        _state.update { it.copy(selectedDate = date, day = null, selectedStart = null, slotCount = 1) }
         refreshDay()
     }
+
+    fun retryDay() = refreshDay()
 
     private fun refreshDay() {
         val date = _state.value.selectedDate
         dayJob?.cancel()
         dayJob = viewModelScope.launch {
-            _state.update { it.copy(dayLoading = true) }
+            _state.update { it.copy(dayLoading = true, dayError = null) }
             when (val result = repository.availability(route.fieldId, date)) {
                 is ApiResult.Success -> _state.update { s ->
                     val stillAvailable = result.data.slots.any { it.startAt == s.selectedStart && it.status == SlotStatus.AVAILABLE }
                     s.copy(
                         day = result.data,
                         dayLoading = false,
+                        dayError = null,
                         selectedStart = if (stillAvailable) s.selectedStart else null,
                         availabilityByDate = s.availabilityByDate + (date to result.data.slots.count { it.status == SlotStatus.AVAILABLE }),
                     )
                 }
-                is ApiResult.Failure -> _state.update { it.copy(dayLoading = false, error = result.error) }
+                is ApiResult.Failure -> _state.update { it.copy(dayLoading = false, dayError = result.error) }
             }
         }
     }

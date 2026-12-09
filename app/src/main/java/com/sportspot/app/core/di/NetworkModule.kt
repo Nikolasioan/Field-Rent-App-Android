@@ -63,8 +63,8 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(client: OkHttpClient, json: Json): Retrofit = Retrofit.Builder()
-        .baseUrl(BuildConfig.API_BASE_URL)
+    fun provideRetrofit(client: OkHttpClient, json: Json, @ApiBaseUrl baseUrl: String): Retrofit = Retrofit.Builder()
+        .baseUrl(baseUrl)
         .client(client)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
@@ -73,8 +73,8 @@ object NetworkModule {
     @Provides
     @Singleton
     @Named("refresh")
-    fun provideRefreshRetrofit(json: Json): Retrofit = Retrofit.Builder()
-        .baseUrl(BuildConfig.API_BASE_URL)
+    fun provideRefreshRetrofit(json: Json, @ApiBaseUrl baseUrl: String): Retrofit = Retrofit.Builder()
+        .baseUrl(baseUrl)
         .client(baseClient().build())
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
