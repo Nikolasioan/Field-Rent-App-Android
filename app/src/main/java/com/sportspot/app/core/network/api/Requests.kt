@@ -64,6 +64,9 @@ data class CodeRequest(val code: String)
 @Serializable
 data class UpdateProfileRequest(val fullName: String?, val phone: String?)
 
+@Serializable
+data class PersonalizationRequest(val personalizationEnabled: Boolean)
+
 /** [currentPassword] is null when adding a first password to a Google/Facebook account. */
 @Serializable
 data class ChangePasswordRequest(val currentPassword: String?, val newPassword: String, val deviceName: String?)

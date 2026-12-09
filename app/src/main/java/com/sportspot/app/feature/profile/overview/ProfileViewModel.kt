@@ -26,8 +26,11 @@ data class ProfileUiState(
     val sendingDeleteCode: Boolean = false,
     val deleting: Boolean = false,
     val deleteError: UiText? = null,
+    /** The value being saved, shown right away so the switch responds instantly. */
+    val personalizationPending: Boolean? = null,
 ) {
     val deleteUsesCode: Boolean get() = user?.hasPassword == false
+    val personalizationEnabled: Boolean get() = personalizationPending ?: (user?.personalizationEnabled ?: true)
 }
 
 @HiltViewModel
@@ -53,6 +56,16 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             auth.logout()
             _state.update { it.copy(signingOut = false) }
+        }
+    }
+
+    fun setPersonalization(enabled: Boolean) {
+        if (_state.value.personalizationPending != null) return
+        _state.update { it.copy(personalizationPending = enabled) }
+        viewModelScope.launch {
+            // On failure the switch falls back to the saved value.
+            auth.setPersonalization(enabled)
+            _state.update { it.copy(personalizationPending = null) }
         }
     }
 

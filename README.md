@@ -13,7 +13,13 @@ manage their fields, opening hours and bookings in the same app.
 ## What it does
 
 **Players** (guests can browse without an account)
-- Explore venues: search, sport filter, "near me", sort by distance, rating or price, favorites.
+- Explore venues: search, sport filter, sort by distance, rating or price, favorites.
+- "Near me" shows only venues within the radius you pick (2, 5, 10, 25 or 50 km, 10 km by default and
+  remembered), closest first, with one tap to widen the search when nothing is close. Clear messages
+  when location permission is refused or location is off, with a shortcut to the right setting.
+- A personal "Recommended" order that learns from your bookings, sports, favourites, ratings, the
+  venues you open, the leagues you follow and when you usually play. Each card says why it is
+  suggested. Can be turned off in Profile.
 - Venue page: photos, fields (surface, indoor or outdoor, floodlights, players per side), amenities,
   cancellation policy, contact (call, email, website, directions) and Google-style ratings.
 - Pick a day and time on a 3-week calendar, book one or more consecutive slots, pay by card in the

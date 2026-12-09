@@ -55,6 +55,9 @@ interface AuthApi {
     @PATCH("me")
     suspend fun updateMe(@Body body: UpdateProfileRequest): User
 
+    @PATCH("me")
+    suspend fun updatePersonalization(@Body body: PersonalizationRequest): User
+
     // Account security
     @POST("me/password")
     suspend fun changePassword(@Body body: ChangePasswordRequest): AuthTokens
