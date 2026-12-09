@@ -267,7 +267,11 @@
     <string name="favorites_empty_message">Πάτησε την καρδιά σε μια εγκατάσταση για να τη βρίσκεις εύκολα εδώ.</string>
 
     <string name="profile_title">Προφίλ</string>
-    <string name="profile_guest_title">Περιηγείσαι ως επισκέπτης</string>
+    <string name="profile_guest_title">Το παιχνίδι σου ξεκινά εδώ</string>
+    <string name="profile_perk_book">Κλείσε γήπεδο σε δευτερόλεπτα</string>
+    <string name="profile_perk_favorites">Έχε τα αγαπημένα σου γήπεδα πάντα δίπλα σου</string>
+    <string name="profile_perk_leagues">Παίξε σε πρωταθλήματα και δες τα στατιστικά σου</string>
+    <string name="profile_help">Βοήθεια</string>
     <string name="profile_guest_message">Συνδέσου για να κλείνεις γήπεδα, να αποθηκεύεις αγαπημένα και να γράφεις κριτικές.</string>
     <string name="profile_badge_owner">Ιδιοκτήτης εγκατάστασης</string>
     <string name="profile_section_account">Λογαριασμός</string>

@@ -22,12 +22,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.theme.Volt
 import com.sportspot.app.core.network.AppError
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun LoadingState(modifier: Modifier = Modifier) {
@@ -50,12 +57,7 @@ fun EmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Box(
-            Modifier.size(88.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(40.dp), tint = MaterialTheme.colorScheme.primary)
-        }
+        EmptyIllustration(icon)
         Spacer(Modifier.height(20.dp))
         Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
@@ -68,6 +70,39 @@ fun EmptyState(
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(20.dp))
             FilledTonalButton(onClick = onAction) { Text(actionLabel) }
+        }
+    }
+}
+
+/**
+ * Brand illustration for empty and error states: the icon on a filled disc inside a dashed "centre
+ * circle", with the volt ball resting on the line. Drawn, so it adapts to light and dark themes.
+ */
+@Composable
+private fun EmptyIllustration(icon: ImageVector) {
+    val ring = MaterialTheme.colorScheme.outlineVariant
+    val ball = Volt
+    val ballOutline = MaterialTheme.colorScheme.background
+    Box(
+        Modifier.size(128.dp).drawBehind {
+            val radius = size.minDimension / 2f - 6.dp.toPx()
+            drawCircle(
+                color = ring,
+                radius = radius,
+                style = Stroke(width = 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 5.dp.toPx()))),
+            )
+            val angle = Math.toRadians(-42.0)
+            val ballCenter = center + Offset((radius * cos(angle)).toFloat(), (radius * sin(angle)).toFloat())
+            drawCircle(ballOutline, 8.dp.toPx(), ballCenter)
+            drawCircle(ball, 6.dp.toPx(), ballCenter)
+        },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier.size(88.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(40.dp), tint = MaterialTheme.colorScheme.primary)
         }
     }
 }

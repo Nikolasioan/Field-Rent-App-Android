@@ -37,6 +37,7 @@ import com.sportspot.app.core.data.SignInOutcome
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.divider.LabeledDivider
 import com.sportspot.app.core.designsystem.components.social.SocialButtonIntent
+import com.sportspot.app.core.designsystem.components.social.SocialButtonsLayout
 import com.sportspot.app.core.designsystem.components.social.SocialSignInButtons
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
 import com.sportspot.app.core.designsystem.theme.Spacing
@@ -94,8 +95,10 @@ fun RegisterContent(
     onBack: () -> Unit,
 ) {
     val focus = LocalFocusManager.current
-    AuthScaffold(onNavigate = onBack) {
-        AuthHeader(stringResource(R.string.register_title), stringResource(R.string.register_subtitle))
+    AuthScaffold(
+        onNavigate = onBack,
+        header = { AuthHeader(stringResource(R.string.register_title), stringResource(R.string.register_subtitle)) },
+    ) {
 
         AccountTypeChoice(isOwner = state.isOwner, onOwnerChange = onOwnerChange)
 
@@ -106,6 +109,7 @@ fun RegisterContent(
                 loading = state.socialLoading,
                 enabled = !state.busy,
                 intent = SocialButtonIntent.SIGN_UP,
+                layout = SocialButtonsLayout.ROW,
             )
             LabeledDivider(stringResource(R.string.auth_or_email))
         }

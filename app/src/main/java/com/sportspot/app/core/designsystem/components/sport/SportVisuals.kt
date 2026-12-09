@@ -30,7 +30,8 @@ val Sport.icon: ImageVector
     get() = when (this) {
         Sport.FOOTBALL -> Icons.Filled.SportsSoccer
         Sport.BASKETBALL -> Icons.Filled.SportsBasketball
-        Sport.TENNIS, Sport.PADEL -> Icons.Filled.SportsTennis
+        Sport.TENNIS -> Icons.Filled.SportsTennis
+        Sport.PADEL -> PadelIcon
         Sport.VOLLEYBALL -> Icons.Filled.SportsVolleyball
     }
 

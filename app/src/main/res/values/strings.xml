@@ -285,7 +285,11 @@
 
     <!-- Profile -->
     <string name="profile_title">Profile</string>
-    <string name="profile_guest_title">You\'re browsing as a guest</string>
+    <string name="profile_guest_title">Your game starts here</string>
+    <string name="profile_perk_book">Book a field in seconds</string>
+    <string name="profile_perk_favorites">Keep your favorite venues close</string>
+    <string name="profile_perk_leagues">Play in leagues and track your stats</string>
+    <string name="profile_help">Help</string>
     <string name="profile_guest_message">Sign in to book fields, save favorites and review venues.</string>
     <string name="profile_badge_owner">Venue owner</string>
     <string name="profile_section_account">Account</string>

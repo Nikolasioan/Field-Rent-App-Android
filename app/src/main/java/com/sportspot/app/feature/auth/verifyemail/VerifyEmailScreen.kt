@@ -52,12 +52,17 @@ fun VerifyEmailContent(
     onLater: () -> Unit,
 ) {
     val focus = LocalFocusManager.current
-    AuthScaffold(onNavigate = onLater, navIcon = AuthNavIcon.CLOSE) {
-        AuthHeader(
-            title = stringResource(R.string.verify_title),
-            subtitle = stringResource(R.string.verify_subtitle, state.email),
-            icon = Icons.Filled.MarkEmailUnread,
-        )
+    AuthScaffold(
+        onNavigate = onLater,
+        navIcon = AuthNavIcon.CLOSE,
+        header = {
+            AuthHeader(
+                title = stringResource(R.string.verify_title),
+                subtitle = stringResource(R.string.verify_subtitle, state.email),
+                icon = Icons.Filled.MarkEmailUnread,
+            )
+        },
+    ) {
         CodeField(
             value = state.code,
             onValueChange = onCodeChange,

@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.components.brand.BrandLockup
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.company.CompanyCard
 import com.sportspot.app.core.designsystem.components.filter.SearchField
@@ -92,6 +93,8 @@ fun ExploreScreen(
                 item(key = "header") {
                     Column(Modifier.statusBarsPadding().padding(top = Spacing.lg)) {
                         Column(Modifier.padding(horizontal = Layout.gutter)) {
+                            BrandLockup(markSize = 30.dp)
+                            Spacer(Modifier.height(Spacing.lg))
                             Text(
                                 state.userName?.let { stringResource(R.string.explore_greeting_named, it) }
                                     ?: stringResource(R.string.explore_greeting),

@@ -26,7 +26,6 @@ import com.sportspot.app.core.auth.SocialProvider
 import com.sportspot.app.core.designsystem.components.status.StatusPill
 import com.sportspot.app.core.model.DeviceSession
 import com.sportspot.app.core.util.Formatters
-import com.sportspot.app.feature.auth.components.displayName
 
 private val FacebookBlue = Color(0xFF1877F2)
 
@@ -48,7 +47,7 @@ fun ProviderRow(
     showDivider: Boolean,
 ) {
     ListItem(
-        headlineContent = { Text(provider.displayName()) },
+        headlineContent = { Text(provider.displayName) },
         supportingContent = {
             Text(stringResource(if (connected) R.string.security_provider_connected else R.string.security_provider_not_connected))
         },

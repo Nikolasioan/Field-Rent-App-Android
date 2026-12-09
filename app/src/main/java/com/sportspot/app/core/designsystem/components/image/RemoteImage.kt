@@ -16,12 +16,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
-import com.sportspot.app.core.designsystem.theme.Pitch
-import com.sportspot.app.core.designsystem.theme.PitchDark
+import com.sportspot.app.core.designsystem.components.brand.courtLines
+import com.sportspot.app.core.designsystem.theme.Night
+import com.sportspot.app.core.designsystem.theme.NightDeep
 
 /**
- * Network image with a branded gradient placeholder, so cards look good even when a venue has not
- * uploaded photos yet.
+ * Network image with a branded placeholder (Night pitch gradient with pitch markings, or the sport's
+ * colour), so cards look good even when a venue has not uploaded photos yet.
  */
 @Composable
 fun RemoteImage(
@@ -29,7 +30,7 @@ fun RemoteImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     placeholderIcon: ImageVector = Icons.Outlined.SportsSoccer,
-    placeholderColor: Color = Pitch,
+    placeholderColor: Color = Night,
     contentScale: ContentScale = ContentScale.Crop,
 ) {
     if (url == null) {
@@ -49,7 +50,9 @@ fun RemoteImage(
 @Composable
 private fun Placeholder(modifier: Modifier, icon: ImageVector, color: Color) {
     Box(
-        modifier.background(Brush.linearGradient(listOf(color, if (color == Pitch) PitchDark else color.copy(alpha = 0.7f)))),
+        modifier
+            .background(Brush.linearGradient(listOf(color, if (color == Night) NightDeep else color.copy(alpha = 0.7f))))
+            .courtLines(),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = Color.White.copy(alpha = 0.45f), modifier = Modifier.size(48.dp))

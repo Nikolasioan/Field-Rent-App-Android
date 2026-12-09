@@ -13,7 +13,6 @@ import com.sportspot.app.core.network.AppError
 import com.sportspot.app.core.session.SessionManager
 import com.sportspot.app.core.session.SessionState
 import com.sportspot.app.core.ui.UiText
-import com.sportspot.app.feature.auth.components.displayName
 import com.sportspot.app.feature.auth.components.failureMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -77,7 +76,7 @@ class AccountSecurityViewModel @Inject constructor(
         }
         viewModelScope.launch {
             when (val linked = auth.link(result.token)) {
-                is ApiResult.Success -> show(UiText.Res(R.string.security_connected, listOf(provider.displayName())))
+                is ApiResult.Success -> show(UiText.Res(R.string.security_connected, listOf(provider.displayName)))
                 is ApiResult.Failure -> show(UiText.Error(linked.error))
             }
             _state.update { it.copy(providerBusy = null) }
@@ -92,7 +91,7 @@ class AccountSecurityViewModel @Inject constructor(
         _state.update { it.copy(confirmUnlink = null, providerBusy = provider) }
         viewModelScope.launch {
             when (val result = auth.unlink(provider)) {
-                is ApiResult.Success -> show(UiText.Res(R.string.security_disconnected, listOf(provider.displayName())))
+                is ApiResult.Success -> show(UiText.Res(R.string.security_disconnected, listOf(provider.displayName)))
                 is ApiResult.Failure -> show(UiText.Error(result.error))
             }
             _state.update { it.copy(providerBusy = null) }

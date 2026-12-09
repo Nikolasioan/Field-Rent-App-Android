@@ -9,9 +9,10 @@ object SocialAuthConfig {
     val anyEnabled: Boolean get() = googleEnabled || facebookEnabled
 }
 
-enum class SocialProvider(val apiName: String) {
-    GOOGLE("google"),
-    FACEBOOK("facebook"),
+/** [displayName] is the provider's brand name, shown as-is in every language. */
+enum class SocialProvider(val apiName: String, val displayName: String) {
+    GOOGLE("google", "Google"),
+    FACEBOOK("facebook", "Facebook"),
     ;
 
     companion object {

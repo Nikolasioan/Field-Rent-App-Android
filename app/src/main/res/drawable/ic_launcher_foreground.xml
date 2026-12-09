@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A ball inside a location pin: "sport" + "spot". -->
+<!--
+  SportSpot mark: a location pin whose head carries a ball seam drawn as an "S".
+  Original artwork (see docs/brand/BRAND.md). Kept inside the 66dp adaptive-icon safe zone, single
+  colour with the seam cut out, so the same drawable also works as the themed (monochrome) icon.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,26C42.4,26 33,35.4 33,47C33,62.8 54,84 54,84C54,84 75,62.8 75,47C75,35.4 65.6,26 54,26Z" />
-    <path
-        android:fillColor="#0E7C66"
-        android:pathData="M54,33.5A13.5,13.5 0,1 1,53.99 33.5Z" />
-    <path
-        android:fillColor="#C6F432"
-        android:pathData="M54,37A10,10 0,1 1,53.99 37ZM54,41.5L49.8,44.6L51.4,49.5L56.6,49.5L58.2,44.6Z" />
+        android:fillColor="@color/brand_volt"
+        android:pathData="M54.00,83.00C51.26,78.89 43.92,71.04 38.85,61.98Q40.32,62.40 41.89,62.69Q47.73,63.77 53.41,62.75Q59.23,61.71 62.61,58.90Q66.83,55.38 65.71,50.53Q64.72,46.55 60.89,44.72Q58.89,43.76 54.41,42.98Q50.56,42.31 49.15,41.64Q47.32,40.75 46.87,38.97Q46.41,36.98 48.41,35.32Q50.82,33.30 55.41,32.48Q60.26,31.62 65.25,32.54Q68.49,33.13 71.11,34.37C73.13,37.53 74.30,41.28 74.30,45.30C74.30,60.52 58.35,76.47 54.00,83.00ZM35.86,55.70C34.53,52.27 33.70,48.77 33.70,45.30C33.70,34.09 42.79,25.00 54.00,25.00C57.60,25.00 60.97,25.94 63.90,27.57Q59.19,27.02 54.59,27.85Q48.77,28.89 45.39,31.70Q41.17,35.22 42.28,40.03Q43.28,44.05 47.11,45.88Q49.11,46.84 53.59,47.62Q57.44,48.29 58.85,48.96Q60.68,49.85 61.14,51.67Q61.59,53.62 59.59,55.28Q57.18,57.30 52.59,58.12Q47.74,58.98 42.75,58.06Q38.87,57.35 35.86,55.70Z" />
 </vector>
