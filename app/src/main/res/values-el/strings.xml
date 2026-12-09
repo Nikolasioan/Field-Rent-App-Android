@@ -974,8 +974,8 @@
     <string name="notifications_empty_title">Είστε πλήρως ενημερωμένοι</string>
     <string name="notifications_empty_message">Εδώ θα εμφανίζονται ενημερώσεις κρατήσεων, υπενθυμίσεις και νέα από τα πρωταθλήματα.</string>
     <plurals name="cd_notifications_unread">
-        <item quantity="one">Ειδοποιήσεις, %1$d αδιάβαστη</item>
-        <item quantity="other">Ειδοποιήσεις, %1$d αδιάβαστες</item>
+        <item quantity="one">Ειδοποιήσεις, %1$d νέα</item>
+        <item quantity="other">Ειδοποιήσεις, %1$d νέες</item>
     </plurals>
     <plurals name="notif_summary_count">
         <item quantity="one">%1$d νέα ενημέρωση</item>

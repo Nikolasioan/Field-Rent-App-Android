@@ -44,19 +44,28 @@ class NotificationsViewModel @Inject constructor(
     private var loadJob: Job? = null
 
     init {
-        refresh()
-        viewModelScope.launch { repository.arrivals.collect { refresh() } }
+        viewModelScope.launch {
+            repository.arrivals.collect { onVisible() } // arrived while the inbox is open: already seen
+        }
+    }
+
+    /** The inbox is (again) on screen: show what's new, and clear the bell badge. */
+    fun onVisible() {
+        load(refresh = true, silent = true)
+        repository.markSeen()
     }
 
     fun refresh() = load(refresh = true)
     fun loadMore() = load(refresh = false)
 
-    private fun load(refresh: Boolean) {
+    /** [silent]: update in place, without the pull-to-refresh spinner (coming back to the screen). */
+    private fun load(refresh: Boolean, silent: Boolean = false) {
         if (refresh) loadJob?.cancel() else if (loadJob?.isActive == true) return
         val current = if (refresh) _state.value.list.copy(isLoading = false) else _state.value.list
         loadJob = viewModelScope.launch {
-            current.load(refresh, { page -> repository.inbox(page) }) { list -> _state.update { it.copy(list = list) } }
-            if (refresh) repository.refreshUnread()
+            current.load(refresh, { page -> repository.inbox(page) }) { list ->
+                _state.update { it.copy(list = if (silent) list.copy(isRefreshing = false) else list) }
+            }
         }
     }
 
