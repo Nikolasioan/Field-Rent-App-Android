@@ -23,7 +23,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew --no-daemon assembleDebug lintDebug testDebugUnitTest
+      # Unit tests also render the screenshot tests (phone, tablet, dark, large Greek text) for review.
+      - run: ./gradlew --no-daemon assembleDebug lintDebug testDebugUnitTest -Proborazzi.test.record=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -32,3 +33,10 @@ jobs:
             app/build/reports
             app/build/outputs/apk/debug/*.apk
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: app/build/outputs/roborazzi
+          if-no-files-found: ignore
+          retention-days: 14

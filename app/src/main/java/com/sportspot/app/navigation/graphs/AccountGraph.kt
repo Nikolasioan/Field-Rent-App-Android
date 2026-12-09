@@ -3,14 +3,19 @@ package com.sportspot.app.navigation.graphs
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
+import com.sportspot.app.core.navigation.AccountSecurityRoute
+import com.sportspot.app.core.navigation.ChangeEmailRoute
 import com.sportspot.app.core.navigation.ChangePasswordRoute
 import com.sportspot.app.core.navigation.EditProfileRoute
 import com.sportspot.app.core.navigation.LoginRoute
 import com.sportspot.app.core.navigation.ProfileRoute
 import com.sportspot.app.core.navigation.RegisterRoute
+import com.sportspot.app.core.navigation.VerifyEmailRoute
 import com.sportspot.app.feature.profile.edit.EditProfileScreen
+import com.sportspot.app.feature.profile.email.ChangeEmailScreen
 import com.sportspot.app.feature.profile.overview.ProfileScreen
 import com.sportspot.app.feature.profile.password.ChangePasswordScreen
+import com.sportspot.app.feature.profile.security.AccountSecurityScreen
 
 fun NavGraphBuilder.accountGraph(navController: NavHostController) {
     composable<ProfileRoute> {
@@ -19,18 +24,29 @@ fun NavGraphBuilder.accountGraph(navController: NavHostController) {
             onCreateAccount = { navController.navigate(RegisterRoute()) },
             onRegisterVenue = { navController.navigate(RegisterRoute(asOwner = true)) },
             onEditProfile = { navController.navigate(EditProfileRoute) },
+            onAccountSecurity = { navController.navigate(AccountSecurityRoute) },
+            onVerifyEmail = { navController.navigate(VerifyEmailRoute) },
+        )
+    }
+    composable<EditProfileRoute> {
+        EditProfileScreen(
+            onBack = { navController.popBackStack() },
+            onChangeEmail = { navController.navigate(ChangeEmailRoute) },
+        )
+    }
+    composable<AccountSecurityRoute> {
+        AccountSecurityScreen(
+            onBack = { navController.popBackStack() },
+            onVerifyEmail = { navController.navigate(VerifyEmailRoute) },
+            onChangeEmail = { navController.navigate(ChangeEmailRoute) },
             onChangePassword = { navController.navigate(ChangePasswordRoute) },
         )
     }
-    composable<EditProfileRoute> { EditProfileScreen(onBack = { navController.popBackStack() }) }
+    composable<ChangeEmailRoute> {
+        ChangeEmailScreen(onBack = { navController.popBackStack() }, onChanged = { navController.popBackStack() })
+    }
+    // This device stays signed in after a password change; only the other devices are signed out.
     composable<ChangePasswordRoute> {
-        // Changing the password signs out every device; offer to sign in again right away.
-        ChangePasswordScreen(
-            onBack = { navController.popBackStack() },
-            onChanged = {
-                navController.popBackStack()
-                navController.navigate(LoginRoute)
-            },
-        )
+        ChangePasswordScreen(onBack = { navController.popBackStack() }, onChanged = { navController.popBackStack() })
     }
 }

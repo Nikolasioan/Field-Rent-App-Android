@@ -62,6 +62,7 @@ import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.components.status.BookingStatusPill
 import com.sportspot.app.core.designsystem.components.status.PaymentStatusPill
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.designsystem.theme.SuccessColor
@@ -111,7 +112,7 @@ fun BookingDetailScreen(
                     .fillMaxSize()
                     .padding(padding)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                    .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
                 if (state.justBooked && booking.status == BookingStatus.CONFIRMED) SuccessHero()

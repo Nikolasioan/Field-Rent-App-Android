@@ -41,6 +41,7 @@ import com.sportspot.app.core.designsystem.components.sport.label
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueFormat
 import com.sportspot.app.core.model.Sport
@@ -89,7 +90,7 @@ fun LeagueEditorScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding()
-                            .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                            .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                     )
                 }
             }
@@ -112,7 +113,7 @@ private fun EditorForm(state: LeagueEditorUiState, viewModel: LeagueEditorViewMo
             .fillMaxSize()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+            .padding(horizontal = Layout.gutter, vertical = Spacing.md),
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
         FormSection(title = stringResource(R.string.league_section_details)) {

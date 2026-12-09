@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.roborazzi)
 }
 
 // Release signing is read from android/keystore.properties (never committed).
@@ -14,6 +15,22 @@ val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
+
+// Sign-in provider keys. Put them in android/local.properties (never committed), pass them as Gradle
+// properties (-PGOOGLE_WEB_CLIENT_ID=...) or as environment variables in CI. A missing key hides that
+// sign-in button. See README "Google and Facebook sign-in".
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun secret(name: String): String =
+    (providers.gradleProperty(name).orNull ?: providers.environmentVariable(name).orNull ?: localProperties.getProperty(name))
+        ?.trim().orEmpty()
+
+val googleWebClientId = secret("GOOGLE_WEB_CLIENT_ID")
+val facebookAppId = secret("FACEBOOK_APP_ID")
+val facebookClientToken = secret("FACEBOOK_CLIENT_TOKEN")
 
 android {
     namespace = "com.sportspot.app"
@@ -27,6 +44,14 @@ android {
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
+        buildConfigField("String", "FACEBOOK_APP_ID", "\"$facebookAppId\"")
+        buildConfigField("String", "FACEBOOK_CLIENT_TOKEN", "\"$facebookClientToken\"")
+        // Read by the Facebook SDK from the manifest.
+        resValue("string", "facebook_app_id", facebookAppId)
+        resValue("string", "facebook_client_token", facebookClientToken)
+        resValue("string", "fb_login_protocol_scheme", "fb$facebookAppId")
     }
 
     signingConfigs {
@@ -65,6 +90,11 @@ android {
     }
     androidResources {
         generateLocaleConfig = true
+    }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true // Robolectric screenshot tests render real resources
+        }
     }
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -116,7 +146,18 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.stripe.android)
     implementation(libs.play.services.location)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.google.id)
+    implementation(libs.facebook.login)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

@@ -25,11 +25,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueDetail
 import com.sportspot.app.core.model.LeagueFormat
-import com.sportspot.app.core.model.MatchStatus
 import com.sportspot.app.core.model.LeagueMatch
+import com.sportspot.app.core.model.MatchStatus
 
 /** The organizer's next step, shown above the tabs until the league runs by itself. */
 @Composable
@@ -97,7 +98,7 @@ private fun StepCard(
     onAction: (() -> Unit)? = null,
 ) {
     Card(
-        modifier = modifier.fillMaxWidth().padding(horizontal = Spacing.screen),
+        modifier = modifier.fillMaxWidth().padding(horizontal = Layout.gutter),
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
     ) {

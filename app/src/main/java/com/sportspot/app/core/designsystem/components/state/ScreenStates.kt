@@ -90,6 +90,10 @@ fun ErrorState(error: AppError, onRetry: () -> Unit, modifier: Modifier = Modifi
 fun errorMessage(error: AppError): String = when (error) {
     is AppError.Network -> stringResource(R.string.error_offline_message)
     is AppError.Unauthorized -> stringResource(R.string.error_session_expired)
-    is AppError.Api -> error.message.ifBlank { stringResource(R.string.error_generic_message) }
+    is AppError.Api -> when (error.code) {
+        // Codes the app can explain better (and in the user's language) than the server's English message.
+        "email_not_verified" -> stringResource(R.string.error_email_not_verified)
+        else -> error.message.ifBlank { stringResource(R.string.error_generic_message) }
+    }
     is AppError.Unknown -> stringResource(R.string.error_generic_message)
 }

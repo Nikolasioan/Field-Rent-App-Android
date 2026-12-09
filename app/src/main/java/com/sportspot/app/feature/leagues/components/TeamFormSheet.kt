@@ -23,7 +23,6 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -41,7 +40,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
+import com.sportspot.app.core.designsystem.components.sheet.AppBottomSheet
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueTeam
 import com.sportspot.app.core.network.api.TeamRequest
@@ -69,14 +70,14 @@ fun TeamFormSheet(
     val shortError = shortName.isNotBlank() && !ShortNamePattern.matches(shortName.trim())
     val phoneError = phone.isNotBlank() && !PhonePattern.matches(phone.trim())
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .imePadding()
                 .navigationBarsPadding()
-                .padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+                .padding(horizontal = Layout.gutter, vertical = Spacing.sm),
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             Text(

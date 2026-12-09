@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -27,6 +26,8 @@ import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.form.DateField
 import com.sportspot.app.core.designsystem.components.form.SwitchRow
 import com.sportspot.app.core.designsystem.components.form.TimeField
+import com.sportspot.app.core.designsystem.components.sheet.AppBottomSheet
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.network.api.ScheduleRequest
 import com.sportspot.app.feature.leagues.components.NumberStepper
@@ -51,13 +52,13 @@ fun ScheduleSheet(
     var kickoff by remember { mutableStateOf(LocalTime.of(20, 0)) }
     var shuffle by rememberSaveable { mutableStateOf(false) }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
-                .padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+                .padding(horizontal = Layout.gutter, vertical = Spacing.sm),
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             Text(

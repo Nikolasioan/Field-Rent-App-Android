@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.state.EmptyState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueDetail
 import com.sportspot.app.core.model.LeagueFormat
@@ -50,7 +51,7 @@ fun LazyListScope.fixtureItems(
     onMatchClick: (String) -> Unit,
 ) {
     item(key = "fixture-filter") {
-        Row(Modifier.padding(horizontal = Spacing.screen), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        Row(Modifier.padding(horizontal = Layout.gutter), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             FixtureFilter.entries.forEach { option ->
                 SelectableChip(
                     label = stringResource(
@@ -84,7 +85,7 @@ fun LazyListScope.fixtureItems(
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(start = Spacing.screen, end = Spacing.screen, top = Spacing.sm),
+                modifier = Modifier.padding(start = Layout.gutter, end = Layout.gutter, top = Spacing.sm),
             )
         }
         items(roundMatches, key = { it.id }) { match ->
@@ -93,7 +94,7 @@ fun LazyListScope.fixtureItems(
                 timezone = league.timezone,
                 onClick = { onMatchClick(match.id) },
                 caption = match.groupLabel?.let { stringResource(R.string.league_group, it) },
-                modifier = Modifier.padding(horizontal = Spacing.screen),
+                modifier = Modifier.padding(horizontal = Layout.gutter),
             )
         }
     }
@@ -102,7 +103,7 @@ fun LazyListScope.fixtureItems(
 /** Teams of the league; the organizer also sees the captain's phone. */
 @Composable
 fun TeamsSection(league: LeagueDetail, onTeamClick: (String) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.padding(horizontal = Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+    Column(modifier.padding(horizontal = Layout.gutter), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         if (league.teams.isEmpty()) {
             EmptyState(
                 icon = Icons.Outlined.Groups,

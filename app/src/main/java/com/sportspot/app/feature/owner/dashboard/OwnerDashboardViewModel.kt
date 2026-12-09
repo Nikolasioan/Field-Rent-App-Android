@@ -5,9 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.sportspot.app.core.data.OwnerRepository
 import com.sportspot.app.core.model.Booking
 import com.sportspot.app.core.model.Dashboard
-import com.sportspot.app.core.network.AppError
 import com.sportspot.app.core.network.ApiResult
+import com.sportspot.app.core.network.AppError
 import com.sportspot.app.core.network.getOrNull
+import com.sportspot.app.core.session.SessionManager
+import com.sportspot.app.core.session.SessionState
 import com.sportspot.app.feature.owner.components.OwnerCompanies
 import com.sportspot.app.feature.owner.components.observeCompanies
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -31,16 +33,26 @@ data class OwnerDashboardUiState(
     val loading: Boolean = true,
     val refreshing: Boolean = false,
     val error: AppError? = null,
+    val needsEmailVerification: Boolean = false,
 )
 
 @HiltViewModel
-class OwnerDashboardViewModel @Inject constructor(private val repository: OwnerRepository) : ViewModel() {
+class OwnerDashboardViewModel @Inject constructor(
+    private val repository: OwnerRepository,
+    session: SessionManager,
+) : ViewModel() {
 
     private val _state = MutableStateFlow(OwnerDashboardUiState())
     val state: StateFlow<OwnerDashboardUiState> = _state.asStateFlow()
     private var loadJob: Job? = null
 
     init {
+        viewModelScope.launch {
+            session.state.collect { s ->
+                val unverified = (s as? SessionState.SignedIn)?.user?.emailVerified == false
+                _state.update { it.copy(needsEmailVerification = unverified) }
+            }
+        }
         viewModelScope.launch {
             repository.observeCompanies().collect { companies -> _state.update { it.copy(companies = companies) } }
         }

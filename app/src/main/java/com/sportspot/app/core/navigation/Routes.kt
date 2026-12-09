@@ -9,6 +9,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object LoginRoute
 @Serializable data class RegisterRoute(val asOwner: Boolean = false)
 @Serializable data object ForgotPasswordRoute
+@Serializable data object VerifyEmailRoute
 
 // Player tabs
 @Serializable data object ExploreRoute
@@ -34,6 +35,8 @@ data class CheckoutRoute(
 // Profile
 @Serializable data object EditProfileRoute
 @Serializable data object ChangePasswordRoute
+@Serializable data object AccountSecurityRoute
+@Serializable data object ChangeEmailRoute
 
 // Owner tabs
 @Serializable data object OwnerDashboardRoute

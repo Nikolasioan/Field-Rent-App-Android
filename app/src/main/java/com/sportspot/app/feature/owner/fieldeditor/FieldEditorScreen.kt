@@ -41,17 +41,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
+import com.sportspot.app.core.designsystem.components.form.FormSection
+import com.sportspot.app.core.designsystem.components.form.SwitchRow
 import com.sportspot.app.core.designsystem.components.sport.icon
 import com.sportspot.app.core.designsystem.components.sport.label
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
 import com.sportspot.app.core.designsystem.labels.label
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.Sport
 import com.sportspot.app.core.model.Surface as FieldSurface
-import com.sportspot.app.core.designsystem.components.form.FormSection
-import com.sportspot.app.core.designsystem.components.form.SwitchRow
 import com.sportspot.app.feature.owner.fieldeditor.components.PhotoStrip
 
 @Composable
@@ -99,7 +100,7 @@ fun FieldEditorScreen(
                         text = stringResource(if (state.isNew) R.string.owner_create_field else R.string.action_save),
                         onClick = viewModel::save,
                         loading = state.saving,
-                        modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                        modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Layout.gutter, vertical = Spacing.md),
                     )
                 }
             }
@@ -117,7 +118,7 @@ fun FieldEditorScreen(
                         .padding(padding)
                         .imePadding()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                        .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                     verticalArrangement = Arrangement.spacedBy(Spacing.lg),
                 ) {
                     state.field?.let { field ->

@@ -13,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -32,7 +31,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
+import com.sportspot.app.core.designsystem.components.sheet.AppBottomSheet
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LineupPlayer
 import com.sportspot.app.core.model.MatchDetail
@@ -53,14 +54,14 @@ fun EventSheet(match: MatchDetail, initial: EventDraft, onDismiss: () -> Unit, o
     val minuteError = draft.minute.isNotEmpty() && (minute == null || minute !in 0..150)
     val canSave = !minuteError && (!isCard || draft.playerId != null)
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .imePadding()
                 .navigationBarsPadding()
-                .padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+                .padding(horizontal = Layout.gutter, vertical = Spacing.sm),
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             Text(stringResource(R.string.result_event_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)

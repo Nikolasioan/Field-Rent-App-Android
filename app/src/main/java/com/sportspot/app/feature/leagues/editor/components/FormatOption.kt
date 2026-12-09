@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueFormat
 import com.sportspot.app.feature.leagues.components.description
 import com.sportspot.app.feature.leagues.components.label
@@ -48,7 +49,7 @@ fun FormatOption(format: LeagueFormat, selected: Boolean, onClick: () -> Unit, m
         color = if (selected) colors.primaryContainer else colors.surface,
         border = BorderStroke(1.dp, if (selected) colors.primary else colors.outlineVariant),
     ) {
-        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(Spacing.lg), verticalAlignment = Alignment.CenterVertically) {
             Icon(format.icon, null, tint = colors.primary)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {

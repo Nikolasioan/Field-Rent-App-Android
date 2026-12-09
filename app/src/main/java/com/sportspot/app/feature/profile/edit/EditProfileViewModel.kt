@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.sportspot.app.core.data.AuthRepository
 import com.sportspot.app.core.network.ApiResult
 import com.sportspot.app.core.session.SessionManager
+import com.sportspot.app.core.session.SessionState
 import com.sportspot.app.core.ui.UiText
 import com.sportspot.app.feature.auth.components.Validation
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,6 +20,7 @@ import javax.inject.Inject
 
 data class EditProfileUiState(
     val email: String = "",
+    val emailVerified: Boolean = true,
     val fullName: String = "",
     val phone: String = "",
     val phoneRequired: Boolean = false,
@@ -38,6 +40,7 @@ class EditProfileViewModel @Inject constructor(
         session.currentUser.let { user ->
             EditProfileUiState(
                 email = user?.email.orEmpty(),
+                emailVerified = user?.emailVerified ?: true,
                 fullName = user?.fullName.orEmpty(),
                 phone = user?.phone.orEmpty(),
                 // Venue owners must stay reachable by their customers.
@@ -46,6 +49,16 @@ class EditProfileViewModel @Inject constructor(
         },
     )
     val state: StateFlow<EditProfileUiState> = _state.asStateFlow()
+
+    init {
+        // The address can change on another screen (change email / verification) while this one is on the back stack.
+        viewModelScope.launch {
+            session.state.collect { state ->
+                val user = (state as? SessionState.SignedIn)?.user ?: return@collect
+                _state.update { it.copy(email = user.email, emailVerified = user.emailVerified) }
+            }
+        }
+    }
 
     private val _saved = Channel<Unit>(Channel.CONFLATED)
     val saved = _saved.receiveAsFlow()

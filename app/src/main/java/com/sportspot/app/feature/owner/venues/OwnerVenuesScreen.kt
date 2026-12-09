@@ -28,6 +28,7 @@ import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.feature.owner.venues.components.VenueCard
 
@@ -78,7 +79,7 @@ fun OwnerVenuesScreen(
                 }
                 else -> LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = Spacing.sm, bottom = 96.dp),
+                    contentPadding = PaddingValues(start = Layout.gutter, end = Layout.gutter, top = Spacing.sm, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(Spacing.lg),
                 ) {
                     items(companies, key = { it.id }) { company ->

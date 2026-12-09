@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.designsystem.theme.StarColor
 import com.sportspot.app.core.model.LeagueMatch
@@ -54,7 +55,7 @@ fun BracketView(matches: List<LeagueMatch>, timezone: String, onMatchClick: (Str
         Row(
             Modifier
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = Spacing.screen),
+                .padding(horizontal = Layout.gutter),
             horizontalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
             for (round in 1..rounds) {
@@ -82,7 +83,7 @@ fun BracketView(matches: List<LeagueMatch>, timezone: String, onMatchClick: (Str
 @Composable
 private fun ChampionBanner(team: TeamBrief) {
     Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Layout.gutter, vertical = Spacing.sm),
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = StarColor.copy(alpha = 0.16f)),
     ) {

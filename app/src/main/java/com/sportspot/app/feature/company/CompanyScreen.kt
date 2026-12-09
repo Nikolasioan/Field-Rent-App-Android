@@ -46,11 +46,13 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 import com.sportspot.app.core.designsystem.components.image.RemoteImage
 import com.sportspot.app.core.designsystem.components.rating.RatingBadge
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.CompanyDetail
 import com.sportspot.app.core.model.FieldInfo
@@ -58,7 +60,6 @@ import com.sportspot.app.feature.company.components.AmenityList
 import com.sportspot.app.feature.company.components.ContactActions
 import com.sportspot.app.feature.company.components.FieldCard
 import com.sportspot.app.feature.company.components.PolicyCard
-import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 import com.sportspot.app.feature.reviews.components.RatingSummary
 import com.sportspot.app.feature.reviews.components.ReviewItem
 
@@ -164,7 +165,7 @@ private fun CompanyContent(
             }
             item(key = "fields-header") {
                 Column {
-                    SectionHeader(stringResource(R.string.company_fields), Modifier.padding(horizontal = Spacing.screen))
+                    SectionHeader(stringResource(R.string.company_fields), Modifier.padding(horizontal = Layout.gutter))
                     if (company.sports.size > 1) {
                         SportFilterRow(selected = state.sportFilter, onSelect = onSportFilter, modifier = Modifier.padding(bottom = 8.dp))
                     }
@@ -174,27 +175,27 @@ private fun CompanyContent(
                 FieldCard(
                     field = field,
                     onBook = { onBookField(field) },
-                    modifier = Modifier.padding(horizontal = Spacing.screen, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal = Layout.gutter, vertical = 6.dp),
                 )
             }
             if (fields.isEmpty()) {
                 item {
                     Text(
                         stringResource(R.string.company_no_fields),
-                        modifier = Modifier.padding(Spacing.screen),
+                        modifier = Modifier.padding(horizontal = Layout.gutter, vertical = Spacing.screen),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
             item(key = "policy") {
-                Column(Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.md)) {
+                Column(Modifier.padding(horizontal = Layout.gutter, vertical = Spacing.md)) {
                     SectionHeader(stringResource(R.string.company_booking_info))
                     PolicyCard(company.cancellationHours, company.allowOnSitePayment, company.onlinePaymentAvailable)
                 }
             }
             if (company.amenities.isNotEmpty()) {
                 item(key = "amenities") {
-                    Column(Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.sm)) {
+                    Column(Modifier.padding(horizontal = Layout.gutter, vertical = Spacing.sm)) {
                         SectionHeader(stringResource(R.string.company_amenities))
                         AmenityList(company.amenities)
                     }
@@ -202,14 +203,14 @@ private fun CompanyContent(
             }
             company.description?.takeIf { it.isNotBlank() }?.let { description ->
                 item(key = "about") {
-                    Column(Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.sm)) {
+                    Column(Modifier.padding(horizontal = Layout.gutter, vertical = Spacing.sm)) {
                         SectionHeader(stringResource(R.string.company_about))
                         Text(description, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
             item(key = "reviews") {
-                Column(Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.sm)) {
+                Column(Modifier.padding(horizontal = Layout.gutter, vertical = Spacing.sm)) {
                     SectionHeader(
                         stringResource(R.string.company_reviews),
                         actionLabel = stringResource(R.string.action_see_all),

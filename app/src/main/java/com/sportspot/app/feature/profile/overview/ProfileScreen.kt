@@ -6,33 +6,33 @@ import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MailOutline
+import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.BuildConfig
@@ -42,13 +42,14 @@ import com.sportspot.app.core.designsystem.components.button.SecondaryButton
 import com.sportspot.app.core.designsystem.components.dialog.ConfirmDialog
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.layout.readableWidth
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.util.ExternalActions
+import com.sportspot.app.feature.auth.components.VerifyEmailBanner
 import com.sportspot.app.feature.profile.components.ProfileHeader
 import com.sportspot.app.feature.profile.components.SettingsGroup
 import com.sportspot.app.feature.profile.components.SettingsRow
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.ui.text.input.ImeAction
 
 private const val SUPPORT_EMAIL = "support@sportspot.app"
 
@@ -58,30 +59,33 @@ fun ProfileScreen(
     onCreateAccount: () -> Unit,
     onRegisterVenue: () -> Unit,
     onEditProfile: () -> Unit,
-    onChangePassword: () -> Unit,
+    onAccountSecurity: () -> Unit,
+    onVerifyEmail: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val user = state.user
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = Spacing.xl),
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+    ) {
         TopAppBar(title = { Text(stringResource(R.string.profile_title), style = MaterialTheme.typography.headlineSmall) })
 
         if (user == null) {
-            EmptyState(
-                icon = Icons.Outlined.AccountCircle,
-                title = stringResource(R.string.profile_guest_title),
-                message = stringResource(R.string.profile_guest_message),
-            )
             Column(
-                Modifier.fillMaxWidth().padding(horizontal = Spacing.screen),
+                Modifier.padding(horizontal = Layout.gutter).readableWidth(),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
+                EmptyState(
+                    icon = Icons.Outlined.AccountCircle,
+                    title = stringResource(R.string.profile_guest_title),
+                    message = stringResource(R.string.profile_guest_message),
+                )
                 PrimaryButton(text = stringResource(R.string.action_sign_in), onClick = onSignIn)
                 SecondaryButton(text = stringResource(R.string.action_create_account), onClick = onCreateAccount)
             }
-            Spacer(Modifier.height(Spacing.xl))
             SettingsGroup(title = stringResource(R.string.profile_section_business)) {
                 SettingsRow(
                     icon = Icons.Outlined.Storefront,
@@ -98,7 +102,9 @@ fun ProfileScreen(
                 subtitle = user.email,
                 badge = if (user.isOwner) stringResource(R.string.profile_badge_owner) else null,
             )
-            Spacer(Modifier.height(Spacing.md))
+            if (!user.emailVerified) {
+                VerifyEmailBanner(onVerify = onVerifyEmail, modifier = Modifier.padding(horizontal = Layout.gutter))
+            }
             SettingsGroup(title = stringResource(R.string.profile_section_account)) {
                 SettingsRow(
                     icon = Icons.Outlined.Edit,
@@ -107,15 +113,15 @@ fun ProfileScreen(
                     onClick = onEditProfile,
                 )
                 SettingsRow(
-                    icon = Icons.Outlined.Lock,
-                    title = stringResource(R.string.profile_change_password),
-                    onClick = onChangePassword,
+                    icon = Icons.Outlined.Security,
+                    title = stringResource(R.string.security_title),
+                    subtitle = stringResource(R.string.security_row_hint),
+                    onClick = onAccountSecurity,
                     showDivider = false,
                 )
             }
         }
 
-        Spacer(Modifier.height(Spacing.lg))
         SettingsGroup(title = stringResource(R.string.profile_section_app)) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 SettingsRow(
@@ -138,7 +144,6 @@ fun ProfileScreen(
         }
 
         if (user != null) {
-            Spacer(Modifier.height(Spacing.lg))
             SettingsGroup(title = null) {
                 SettingsRow(
                     icon = Icons.AutoMirrored.Outlined.Logout,
@@ -162,31 +167,43 @@ fun ProfileScreen(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp).align(Alignment.CenterHorizontally),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Layout.gutter),
         )
     }
 
-    if (state.deleteDialogOpen) {
-        ConfirmDialog(
-            title = stringResource(R.string.profile_delete_title),
-            message = stringResource(R.string.profile_delete_message),
-            confirmLabel = stringResource(R.string.profile_delete_confirm),
-            onConfirm = viewModel::deleteAccount,
-            onDismiss = viewModel::closeDeleteDialog,
-            destructive = true,
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                Text(stringResource(R.string.profile_delete_message))
+    if (state.deleteDialogOpen) DeleteAccountDialog(state, viewModel)
+}
+
+@Composable
+private fun DeleteAccountDialog(state: ProfileUiState, viewModel: ProfileViewModel) {
+    val usesCode = state.deleteUsesCode
+    ConfirmDialog(
+        title = stringResource(R.string.profile_delete_title),
+        message = "",
+        confirmLabel = stringResource(R.string.profile_delete_confirm),
+        onConfirm = viewModel::deleteAccount,
+        onDismiss = viewModel::closeDeleteDialog,
+        destructive = true,
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            Text(stringResource(if (usesCode) R.string.profile_delete_message_code else R.string.profile_delete_message))
+            if (usesCode && !state.deleteCodeSent) {
+                OutlinedButton(onClick = viewModel::sendDeleteCode, enabled = !state.sendingDeleteCode) {
+                    Text(stringResource(R.string.forgot_send_code))
+                }
+            } else {
                 AppTextField(
-                    value = state.deletePassword,
-                    onValueChange = viewModel::onDeletePasswordChange,
-                    label = stringResource(R.string.field_password),
-                    isPassword = true,
+                    value = state.deleteSecret,
+                    onValueChange = viewModel::onDeleteSecretChange,
+                    label = stringResource(if (usesCode) R.string.field_code else R.string.field_password),
+                    isPassword = !usesCode,
+                    keyboardType = if (usesCode) KeyboardType.NumberPassword else KeyboardType.Text,
                     imeAction = ImeAction.Done,
                     enabled = !state.deleting,
-                    error = state.deleteError?.asString(),
+                    maxLength = if (usesCode) 6 else 128,
                 )
             }
+            state.deleteError?.let { Text(it.asString(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

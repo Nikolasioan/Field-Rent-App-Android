@@ -31,6 +31,7 @@ import com.sportspot.app.core.designsystem.components.signin.SignInPrompt
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
 
@@ -69,7 +70,7 @@ fun FavoritesScreen(
                 else -> LazyColumn(
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(Spacing.screen),
+                    contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.screen),
                     verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
                     items(list.items, key = { it.id }) { company ->

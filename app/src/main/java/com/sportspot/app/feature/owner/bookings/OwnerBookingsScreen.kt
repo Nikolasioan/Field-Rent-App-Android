@@ -41,6 +41,7 @@ import com.sportspot.app.core.designsystem.components.datestrip.DateStrip
 import com.sportspot.app.core.designsystem.components.sport.icon
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.owner.bookings.components.ManualBookingSheet
@@ -92,7 +93,7 @@ fun OwnerBookingsScreen(onBookingClick: (String) -> Unit, viewModel: OwnerBookin
                 DateStrip(dates = state.dates, selected = state.selectedDate, onSelect = viewModel::selectDate)
             }
             LazyRow(
-                contentPadding = PaddingValues(horizontal = Spacing.screen, vertical = Spacing.sm),
+                contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.sm),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
             ) {
                 item {
@@ -119,7 +120,7 @@ fun OwnerBookingsScreen(onBookingClick: (String) -> Unit, viewModel: OwnerBookin
                     )
                 }
             }
-            if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = Spacing.screen))
+            if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter))
             val error = state.error
             when {
                 error != null && state.bookings.isEmpty() -> ErrorState(error, viewModel::load)
@@ -129,7 +130,7 @@ fun OwnerBookingsScreen(onBookingClick: (String) -> Unit, viewModel: OwnerBookin
                     message = stringResource(R.string.owner_bookings_empty_message, Formatters.longDay(state.selectedDate)),
                 )
                 else -> LazyColumn(
-                    contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = Spacing.sm, bottom = 96.dp),
+                    contentPadding = PaddingValues(start = Layout.gutter, end = Layout.gutter, top = Spacing.sm, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
                     item {

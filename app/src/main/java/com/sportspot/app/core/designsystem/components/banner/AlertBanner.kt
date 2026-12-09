@@ -1,4 +1,4 @@
-package com.sportspot.app.feature.owner.components
+package com.sportspot.app.core.designsystem.components.banner
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.core.designsystem.theme.Spacing
 
-/** A tinted card that tells the owner about something that needs attention. */
+/** A tinted card about something that needs attention, with an optional action. */
 @Composable
 fun AlertBanner(
     icon: ImageVector,

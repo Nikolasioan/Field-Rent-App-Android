@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.sport.SportBadge
 import com.sportspot.app.core.designsystem.components.sport.label
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueDetail
 import com.sportspot.app.feature.leagues.components.LeagueStatusPill
@@ -41,7 +42,7 @@ import com.sportspot.app.feature.leagues.components.teamsCount
 
 @Composable
 fun LeagueHeader(league: LeagueDetail, onVenueClick: (String) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().padding(horizontal = Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+    Column(modifier.fillMaxWidth().padding(horizontal = Layout.gutter), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SportBadge(league.sport, size = 56.dp)
             Spacer(Modifier.width(Spacing.md))

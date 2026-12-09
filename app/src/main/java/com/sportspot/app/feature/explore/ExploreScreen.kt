@@ -40,19 +40,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.company.CompanyCard
+import com.sportspot.app.core.designsystem.components.filter.SearchField
+import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
-import com.sportspot.app.core.designsystem.components.filter.SearchField
+import com.sportspot.app.feature.auth.components.VerifyEmailBanner
 import com.sportspot.app.feature.explore.components.SortMenu
-import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 
 @Composable
 fun ExploreScreen(
     onCompanyClick: (String) -> Unit,
     onSignInRequired: () -> Unit,
+    onVerifyEmail: () -> Unit,
     viewModel: ExploreViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -88,7 +91,7 @@ fun ExploreScreen(
             ) {
                 item(key = "header") {
                     Column(Modifier.statusBarsPadding().padding(top = Spacing.lg)) {
-                        Column(Modifier.padding(horizontal = Spacing.screen)) {
+                        Column(Modifier.padding(horizontal = Layout.gutter)) {
                             Text(
                                 state.userName?.let { stringResource(R.string.explore_greeting_named, it) }
                                     ?: stringResource(R.string.explore_greeting),
@@ -96,13 +99,17 @@ fun ExploreScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Text(stringResource(R.string.explore_title), style = MaterialTheme.typography.headlineMedium)
+                            if (state.needsEmailVerification) {
+                                Spacer(Modifier.height(Spacing.md))
+                                VerifyEmailBanner(onVerify = onVerifyEmail)
+                            }
                             Spacer(Modifier.height(Spacing.lg))
                             SearchField(state.filter.query, viewModel::onQueryChange)
                         }
                         Spacer(Modifier.height(Spacing.md))
                         SportFilterRow(selected = state.filter.sport, onSelect = viewModel::onSportSelected)
                         Row(
-                            Modifier.fillMaxWidth().padding(horizontal = Spacing.screen),
+                            Modifier.fillMaxWidth().padding(horizontal = Layout.gutter),
                             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -133,7 +140,7 @@ fun ExploreScreen(
                                 ),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = Spacing.screen),
+                                modifier = Modifier.padding(horizontal = Layout.gutter),
                             )
                         }
                     }
@@ -156,7 +163,7 @@ fun ExploreScreen(
                                 company = company,
                                 onClick = { onCompanyClick(company.id) },
                                 onToggleFavorite = { viewModel.toggleFavorite(company) },
-                                modifier = Modifier.padding(horizontal = Spacing.screen).animateItem(),
+                                modifier = Modifier.padding(horizontal = Layout.gutter).animateItem(),
                             )
                         }
                         if (state.list.isLoading) {

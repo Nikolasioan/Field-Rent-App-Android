@@ -38,6 +38,7 @@ import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.ReviewSort
 import com.sportspot.app.core.ui.OnNearEnd
@@ -74,7 +75,7 @@ fun ReviewsScreen(onBack: () -> Unit, viewModel: ReviewsViewModel = hiltViewMode
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(Spacing.screen),
+            contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.screen),
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
             state.summary?.let { summary ->

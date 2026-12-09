@@ -34,6 +34,7 @@ data class ExploreUiState(
     val list: PagedState<CompanySummary> = PagedState(),
     val locating: Boolean = false,
     val userName: String? = null,
+    val needsEmailVerification: Boolean = false,
 ) {
     val nearMe: Boolean get() = filter.latitude != null
 }
@@ -70,7 +71,10 @@ class ExploreViewModel @Inject constructor(
         }
         viewModelScope.launch {
             session.state.collect { s ->
-                _state.update { it.copy(userName = (s as? SessionState.SignedIn)?.user?.fullName?.substringBefore(' ')) }
+                val user = (s as? SessionState.SignedIn)?.user
+                _state.update {
+                    it.copy(userName = user?.fullName?.substringBefore(' '), needsEmailVerification = user?.emailVerified == false)
+                }
             }
         }
     }

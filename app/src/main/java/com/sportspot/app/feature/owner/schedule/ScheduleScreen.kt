@@ -35,6 +35,7 @@ import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.feature.owner.schedule.components.CopyRulesDialog
 import com.sportspot.app.feature.owner.schedule.components.ExceptionEditorSheet
@@ -87,7 +88,7 @@ fun ScheduleScreen(onBack: () -> Unit, viewModel: ScheduleViewModel = hiltViewMo
             state.error != null && field == null -> ErrorState(state.error!!, viewModel::load, Modifier.padding(padding))
             field != null -> LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(padding),
-                contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = Spacing.sm, bottom = 48.dp),
+                contentPadding = PaddingValues(start = Layout.gutter, end = Layout.gutter, top = Spacing.sm, bottom = 48.dp),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
                 item { SectionHeader(stringResource(R.string.schedule_weekly_hours)) }

@@ -39,6 +39,7 @@ import com.sportspot.app.core.designsystem.components.signin.SignInPrompt
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
 import com.sportspot.app.feature.leagues.list.components.LeagueCard
@@ -89,7 +90,7 @@ fun LeaguesScreen(
                     value = state.query,
                     onValueChange = viewModel::search,
                     placeholder = stringResource(R.string.leagues_search_hint),
-                    modifier = Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+                    modifier = Modifier.padding(horizontal = Layout.gutter, vertical = Spacing.sm),
                 )
             }
             SportFilterRow(
@@ -117,7 +118,7 @@ fun LeaguesScreen(
                     else -> LazyColumn(
                         state = listState,
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(start = Spacing.screen, end = Spacing.screen, top = Spacing.sm, bottom = 96.dp),
+                        contentPadding = PaddingValues(start = Layout.gutter, end = Layout.gutter, top = Spacing.sm, bottom = 96.dp),
                         verticalArrangement = Arrangement.spacedBy(Spacing.md),
                     ) {
                         items(list.items, key = { it.id }) { league ->
