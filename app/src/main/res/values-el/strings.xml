@@ -867,7 +867,7 @@
     <string name="verify_no_email">Δεν τον έλαβες; Έλεγξε τα ανεπιθύμητα ή ζήτησε νέο κωδικό.</string>
     <string name="verify_resend_in">Νέος κωδικός σε %1$ds</string>
     <string name="verify_later">Θα το κάνω αργότερα</string>
-    <string name="verify_invalid_code">Ο κωδικός είναι λάθος ή έχει λήξει.</string>
+    <string name="verify_invalid_code">Ο κωδικός είναι λάθος ή έχει λήξει. Έλεγξε το πιο πρόσφατο email ή ζήτησε νέο κωδικό.</string>
     <string name="verify_code_sent">Σου στείλαμε νέο κωδικό.</string>
     <string name="verify_banner_title">Επιβεβαίωσε το email σου</string>
     <string name="verify_banner_message">Χρειάζεσαι επιβεβαιωμένο email για κρατήσεις, κριτικές, γήπεδα και πρωταθλήματα.</string>
@@ -919,4 +919,29 @@
     <string name="legal_privacy">Πολιτική Απορρήτου</string>
     <string name="legal_consent_sign_up">Με την εγγραφή σου αποδέχεσαι τους %1$s και την %2$s.</string>
     <string name="legal_consent_social">Αν εγγραφείς με Google ή Facebook, αποδέχεσαι τους %1$s και την %2$s.</string>
+
+    <!-- Sign-in and account errors (translated versions of the API's error codes) -->
+    <string name="login_invalid_credentials">Λάθος email ή κωδικός.</string>
+    <string name="login_invalid_credentials_social">Λάθος email ή κωδικός. Αν εγγράφηκες με Google ή Facebook, συνέχισε με αυτό από πάνω.</string>
+    <string name="register_sign_in_instead">Σύνδεση</string>
+    <string name="error_wrong_password">Ο κωδικός δεν είναι σωστός.</string>
+    <string name="error_account_inactive">Αυτός ο λογαριασμός έχει διαγραφεί ή ανασταλεί.</string>
+    <string name="error_account_exists">Έχεις ήδη λογαριασμό με αυτό το email. Συνδέσου όπως συνήθως και μετά σύνδεσε το Facebook από τη Σύνδεση και ασφάλεια.</string>
+    <string name="error_provider_email_missing">Δεν λάβαμε επιβεβαιωμένο email από αυτόν τον λογαριασμό. Κάνε εγγραφή με το email σου.</string>
+    <string name="error_provider_token">Δεν μπορέσαμε να επιβεβαιώσουμε τη σύνδεση. Δοκίμασε ξανά.</string>
+    <string name="error_provider_not_configured">Αυτός ο τρόπος σύνδεσης δεν είναι διαθέσιμος τώρα. Χρησιμοποίησε το email σου.</string>
+    <string name="error_provider_unavailable">Η υπηρεσία σύνδεσης δεν αποκρίνεται. Δοκίμασε ξανά σε λίγο.</string>
+    <string name="error_identity_in_use">Αυτός ο λογαριασμός είναι ήδη συνδεδεμένος με άλλον λογαριασμό SportSpot.</string>
+    <string name="error_provider_already_linked">Αποσύνδεσε πρώτα τον λογαριασμό που είναι συνδεδεμένος τώρα.</string>
+    <string name="error_identity_not_found">Αυτός ο λογαριασμός δεν είναι συνδεδεμένος.</string>
+    <string name="error_last_sign_in_method">Πρόσθεσε πρώτα κωδικό, ώστε να μπορείς να συνδέεσαι μετά την αποσύνδεση.</string>
+    <string name="error_sign_in_conflict">Κάτι πήγε στραβά. Δοκίμασε να συνδεθείς ξανά.</string>
+    <string name="error_code_required">Πληκτρολόγησε τον κωδικό που σου στείλαμε με email.</string>
+    <string name="error_same_password">Ο νέος κωδικός πρέπει να είναι διαφορετικός από τον τωρινό.</string>
+    <string name="error_terms_not_accepted">Για να δημιουργήσεις λογαριασμό πρέπει να αποδεχτείς τους Όρους Χρήσης.</string>
+    <string name="error_rate_limited">Πάρα πολλές προσπάθειες. Περίμενε λίγα λεπτά και δοκίμασε ξανά.</string>
+    <string name="error_has_upcoming_bookings">Ακύρωσε τις επερχόμενες κρατήσεις σου πριν διαγράψεις τον λογαριασμό.</string>
+    <string name="error_has_companies">Απενεργοποίησε τις εγκαταστάσεις σου πριν διαγράψεις τον λογαριασμό.</string>
+    <string name="error_session_not_found">Αυτή η συσκευή έχει ήδη αποσυνδεθεί.</string>
+    <string name="error_validation">Κάποια στοιχεία δεν είναι έγκυρα. Έλεγξέ τα και δοκίμασε ξανά.</string>
 </resources>

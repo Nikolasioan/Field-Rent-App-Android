@@ -33,6 +33,17 @@ fun NavGraphBuilder.authGraph(navController: NavHostController) {
             },
             onSignedIn = { navController.leaveAuthFlow() },
             onBack = { navController.popBackStack() },
+            onSignInInstead = {
+                // Back to the sign-in page if sign-up was opened from it, otherwise open it.
+                if (!navController.popBackStack(LoginRoute, inclusive = false)) {
+                    navController.popBackStack()
+                    navController.navigate(LoginRoute)
+                }
+            },
+            onForgotPassword = {
+                navController.popBackStack()
+                navController.navigate(ForgotPasswordRoute)
+            },
         )
     }
     composable<ForgotPasswordRoute> {
