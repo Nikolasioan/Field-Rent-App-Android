@@ -1,6 +1,9 @@
 package com.sportspot.app.feature.explore
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -20,12 +23,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MyLocation
+import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -34,6 +38,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -41,7 +46,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
 import com.sportspot.app.feature.notifications.bell.NotificationBell
 import com.sportspot.app.core.designsystem.components.brand.BrandLockup
-import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.company.CompanyCard
 import com.sportspot.app.core.designsystem.components.filter.SearchField
 import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
@@ -52,6 +56,7 @@ import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
 import com.sportspot.app.feature.auth.components.VerifyEmailBanner
+import com.sportspot.app.feature.explore.components.NearMeChip
 import com.sportspot.app.feature.explore.components.SortMenu
 
 @Composable
@@ -64,11 +69,16 @@ fun ExploreScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
     val locationUnavailable = stringResource(R.string.explore_location_unavailable)
+    val locationOff = stringResource(R.string.explore_location_off)
+    val turnOn = stringResource(R.string.explore_location_turn_on)
+    val locationDenied = stringResource(R.string.explore_location_denied)
+    val settings = stringResource(R.string.explore_location_settings)
     val listState = rememberLazyListState()
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
-        if (grants.values.any { it }) viewModel.setNearMe(true)
+        if (grants.values.any { it }) viewModel.setNearMe(true) else viewModel.onLocationPermissionDenied()
     }
 
     LaunchedEffect(Unit) {
@@ -76,6 +86,16 @@ fun ExploreScreen(
             when (event) {
                 ExploreEvent.SignInRequired -> onSignInRequired()
                 ExploreEvent.LocationUnavailable -> snackbar.showSnackbar(locationUnavailable)
+                ExploreEvent.LocationOff ->
+                    if (snackbar.showSnackbar(locationOff, actionLabel = turnOn) == SnackbarResult.ActionPerformed) {
+                        runCatching { context.startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }
+                    }
+                // After "don't ask again" the system dialog no longer appears, so offer the app's settings.
+                ExploreEvent.LocationPermissionDenied ->
+                    if (snackbar.showSnackbar(locationDenied, actionLabel = settings) == SnackbarResult.ActionPerformed) {
+                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                        runCatching { context.startActivity(intent) }
+                    }
             }
         }
     }
@@ -83,8 +103,8 @@ fun ExploreScreen(
 
     Box(Modifier.fillMaxSize()) {
         PullToRefreshBox(
-            isRefreshing = state.list.isRefreshing,
-            onRefresh = viewModel::refresh,
+            isRefreshing = state.list.isRefreshing || (state.locating && state.nearMe),
+            onRefresh = viewModel::onPullToRefresh,
             modifier = Modifier.fillMaxSize(),
         ) {
             LazyColumn(
@@ -124,21 +144,18 @@ fun ExploreScreen(
                             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            SelectableChip(
-                                label = stringResource(R.string.explore_near_me),
-                                selected = state.nearMe,
-                                icon = Icons.Outlined.MyLocation,
-                                onClick = {
-                                    if (state.nearMe) {
-                                        viewModel.setNearMe(false)
-                                    } else {
-                                        permissionLauncher.launch(
-                                            arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION),
-                                        )
-                                    }
+                            NearMeChip(
+                                enabled = state.nearMe,
+                                radiusKm = state.filter.radiusKm,
+                                onEnable = {
+                                    permissionLauncher.launch(
+                                        arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION),
+                                    )
                                 },
+                                onDisable = { viewModel.setNearMe(false) },
+                                onRadiusSelected = viewModel::onRadiusSelected,
                             )
-                            if (state.locating) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                            if (state.locating && !state.nearMe) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.weight(1f))
                             SortMenu(state.filter.sort, distanceAvailable = state.nearMe, onSelect = viewModel::onSortSelected)
                         }
@@ -160,6 +177,16 @@ fun ExploreScreen(
                     state.list.isInitialLoading -> item { LoadingState(Modifier.height(320.dp)) }
                     state.list.error != null && state.list.items.isEmpty() -> item {
                         ErrorState(state.list.error!!, onRetry = viewModel::refresh)
+                    }
+                    state.list.isEmpty && state.nearMe -> item {
+                        val wider = state.widerRadiusKm
+                        EmptyState(
+                            icon = Icons.Outlined.LocationOn,
+                            title = stringResource(R.string.explore_near_empty_title, state.filter.radiusKm),
+                            message = stringResource(R.string.explore_near_empty_message, state.filter.radiusKm),
+                            actionLabel = wider?.let { stringResource(R.string.explore_near_empty_widen, it) },
+                            onAction = wider?.let { { viewModel.widenRadius() } },
+                        )
                     }
                     state.list.isEmpty -> item {
                         EmptyState(

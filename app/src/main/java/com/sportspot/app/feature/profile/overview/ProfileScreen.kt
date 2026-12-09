@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Language
@@ -45,6 +46,7 @@ import com.sportspot.app.feature.auth.components.VerifyEmailBanner
 import com.sportspot.app.feature.profile.components.ProfileHeader
 import com.sportspot.app.feature.profile.components.SettingsGroup
 import com.sportspot.app.feature.profile.components.SettingsRow
+import com.sportspot.app.feature.profile.components.SettingsSwitchRow
 import com.sportspot.app.feature.profile.overview.components.GuestProfileContent
 
 private const val SUPPORT_EMAIL = "support@sportspot.app"
@@ -125,6 +127,16 @@ fun ProfileScreen(
                 title = stringResource(R.string.notif_settings_title),
                 subtitle = stringResource(R.string.notif_settings_row_hint),
                 onClick = onNotifications,
+            )
+            SettingsSwitchRow(
+                icon = Icons.Outlined.AutoAwesome,
+                title = stringResource(R.string.profile_personalization),
+                subtitle = stringResource(
+                    if (state.personalizationEnabled) R.string.profile_personalization_hint else R.string.profile_personalization_off_hint,
+                ),
+                checked = state.personalizationEnabled,
+                onCheckedChange = viewModel::setPersonalization,
+                enabled = state.personalizationPending == null,
             )
             if (openLanguage != null) {
                 SettingsRow(

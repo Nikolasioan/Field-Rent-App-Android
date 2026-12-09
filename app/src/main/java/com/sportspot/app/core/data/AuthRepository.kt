@@ -21,6 +21,7 @@ import com.sportspot.app.core.network.api.LinkFacebookRequest
 import com.sportspot.app.core.network.api.LinkGoogleRequest
 import com.sportspot.app.core.network.api.LoginRequest
 import com.sportspot.app.core.network.api.LogoutRequest
+import com.sportspot.app.core.network.api.PersonalizationRequest
 import com.sportspot.app.core.network.api.RegisterRequest
 import com.sportspot.app.core.network.api.ResetPasswordRequest
 import com.sportspot.app.core.network.api.UpdateProfileRequest
@@ -113,6 +114,9 @@ class AuthRepository @Inject constructor(
     // --- Account security ------------------------------------------------------------------------
 
     /** Changes (or adds) the password. Other devices are signed out; this one stays signed in. */
+    suspend fun setPersonalization(enabled: Boolean): ApiResult<User> =
+        apiCall { api.updatePersonalization(PersonalizationRequest(enabled)) }.onSuccess { session.updateUser(it) }
+
     suspend fun changePassword(current: String?, new: String): ApiResult<User> =
         signInWith { api.changePassword(ChangePasswordRequest(current?.ifEmpty { null }, new, deviceName)) }
             .map { it.user }

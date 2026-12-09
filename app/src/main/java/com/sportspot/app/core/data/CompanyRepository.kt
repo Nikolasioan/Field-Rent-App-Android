@@ -1,5 +1,6 @@
 package com.sportspot.app.core.data
 
+import com.sportspot.app.core.location.NearMeRadius
 import com.sportspot.app.core.model.CompanyDetail
 import com.sportspot.app.core.model.CompanySummary
 import com.sportspot.app.core.model.DayAvailability
@@ -31,8 +32,12 @@ data class CompanyFilter(
     val sort: CompanySort = CompanySort.RECOMMENDED,
     val latitude: Double? = null,
     val longitude: Double? = null,
+    /** "Near me" only shows venues within this distance of [latitude], [longitude]. */
+    val radiusKm: Int = NearMeRadius.DEFAULT_KM,
     val minRating: Double? = null,
-)
+) {
+    val nearMe: Boolean get() = latitude != null && longitude != null
+}
 
 @Singleton
 class CompanyRepository @Inject constructor(private val api: CompanyApi) {
@@ -48,6 +53,7 @@ class CompanyRepository @Inject constructor(private val api: CompanyApi) {
             sport = filter.sport?.apiValue,
             lat = filter.latitude,
             lng = filter.longitude,
+            radiusKm = if (filter.nearMe) filter.radiusKm.toDouble() else null,
             minRating = filter.minRating,
             sort = sort.apiValue,
             page = page,

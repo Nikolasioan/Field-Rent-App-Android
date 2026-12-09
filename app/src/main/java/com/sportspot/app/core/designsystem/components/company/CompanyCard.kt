@@ -89,6 +89,10 @@ fun CompanyCard(
             }
         }
         Column(Modifier.padding(16.dp)) {
+            company.recommendation?.let {
+                RecommendationLabel(it)
+                Spacer(Modifier.height(6.dp))
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     company.name,

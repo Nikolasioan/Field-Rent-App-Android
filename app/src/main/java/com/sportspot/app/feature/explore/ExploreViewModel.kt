@@ -5,7 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.sportspot.app.core.data.CompanyFilter
 import com.sportspot.app.core.data.CompanyRepository
 import com.sportspot.app.core.data.CompanySort
+import com.sportspot.app.core.data.ExplorePreferences
 import com.sportspot.app.core.location.LocationProvider
+import com.sportspot.app.core.location.LocationResult
+import com.sportspot.app.core.location.NearMeRadius
 import com.sportspot.app.core.model.CompanySummary
 import com.sportspot.app.core.model.Sport
 import com.sportspot.app.core.network.ApiResult
@@ -36,12 +39,17 @@ data class ExploreUiState(
     val userName: String? = null,
     val needsEmailVerification: Boolean = false,
 ) {
-    val nearMe: Boolean get() = filter.latitude != null
+    val nearMe: Boolean get() = filter.nearMe
+
+    /** In "near me", the next radius to offer when nothing is close enough. */
+    val widerRadiusKm: Int? get() = if (nearMe) NearMeRadius.wider(filter.radiusKm) else null
 }
 
 sealed interface ExploreEvent {
     data object SignInRequired : ExploreEvent
     data object LocationUnavailable : ExploreEvent
+    data object LocationOff : ExploreEvent
+    data object LocationPermissionDenied : ExploreEvent
 }
 
 @OptIn(FlowPreview::class)
@@ -49,6 +57,7 @@ sealed interface ExploreEvent {
 class ExploreViewModel @Inject constructor(
     private val repository: CompanyRepository,
     private val location: LocationProvider,
+    private val preferences: ExplorePreferences,
     private val session: SessionManager,
 ) : ViewModel() {
 
@@ -63,11 +72,23 @@ class ExploreViewModel @Inject constructor(
     init {
         refresh()
         viewModelScope.launch {
+            val radius = preferences.radiusKm()
+            _state.update { it.copy(filter = it.filter.copy(radiusKm = radius)) }
+        }
+        viewModelScope.launch {
             // Debounced search-as-you-type
             _state.map { it.filter.query }.distinctUntilChanged().drop(1).debounce(350).collect { refresh() }
         }
         viewModelScope.launch {
             repository.favoriteChanges.collect { (id, value) -> updateFavorite(id, value) }
+        }
+        viewModelScope.launch {
+            // "Recommended" is personal: reload it when someone signs in or out or turns personalisation on or off.
+            session.state
+                .map { s -> (s as? SessionState.SignedIn)?.user?.let { it.id to it.personalizationEnabled } }
+                .distinctUntilChanged()
+                .drop(1)
+                .collect { refresh() }
         }
         viewModelScope.launch {
             session.state.collect { s ->
@@ -98,21 +119,50 @@ class ExploreViewModel @Inject constructor(
             refresh()
             return
         }
+        locateAndSearch(sortByDistance = true)
+    }
+
+    fun onLocationPermissionDenied() {
+        _events.trySend(ExploreEvent.LocationPermissionDenied)
+    }
+
+    fun onRadiusSelected(km: Int) {
+        val radius = NearMeRadius.sanitize(km)
+        if (radius == _state.value.filter.radiusKm) return
+        _state.update { it.copy(filter = it.filter.copy(radiusKm = radius)) }
+        viewModelScope.launch { preferences.setRadiusKm(radius) }
+        refresh()
+    }
+
+    fun widenRadius() {
+        _state.value.widerRadiusKm?.let(::onRadiusSelected)
+    }
+
+    /** Pull to refresh also updates the position in "near me", since people move. */
+    fun onPullToRefresh() {
+        if (_state.value.nearMe) locateAndSearch(sortByDistance = false) else refresh()
+    }
+
+    private fun locateAndSearch(sortByDistance: Boolean) {
+        if (_state.value.locating) return
         viewModelScope.launch {
             _state.update { it.copy(locating = true) }
-            val position = location.current()
-            if (position == null) {
-                _state.update { it.copy(locating = false) }
-                _events.send(ExploreEvent.LocationUnavailable)
-                return@launch
+            val result = location.locate()
+            _state.update { it.copy(locating = false) }
+            when (result) {
+                is LocationResult.Found -> {
+                    _state.update {
+                        val sort = if (sortByDistance) CompanySort.DISTANCE else it.filter.sort
+                        it.copy(filter = it.filter.copy(latitude = result.position.latitude, longitude = result.position.longitude, sort = sort))
+                    }
+                    refresh()
+                }
+                LocationResult.LocationOff -> _events.send(ExploreEvent.LocationOff)
+                LocationResult.PermissionDenied -> _events.send(ExploreEvent.LocationPermissionDenied)
+                LocationResult.Unavailable -> _events.send(ExploreEvent.LocationUnavailable)
             }
-            _state.update {
-                it.copy(
-                    locating = false,
-                    filter = it.filter.copy(latitude = position.latitude, longitude = position.longitude, sort = CompanySort.DISTANCE),
-                )
-            }
-            refresh()
+            // A pull to refresh that could not locate still refreshes with the last known position.
+            if (result !is LocationResult.Found && _state.value.nearMe) refresh()
         }
     }
 
