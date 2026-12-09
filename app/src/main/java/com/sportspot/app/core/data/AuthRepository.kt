@@ -65,6 +65,7 @@ class AuthRepository @Inject constructor(
                 phone = phone?.trim()?.ifBlank { null },
                 accountType = accountType(isOwner),
                 deviceName = deviceName,
+                acceptTerms = true,
             ),
         )
     }
@@ -72,8 +73,13 @@ class AuthRepository @Inject constructor(
     /** [asOwner] only matters when this sign-in creates a new account. */
     suspend fun signInWithProvider(token: SocialToken, asOwner: Boolean): ApiResult<SignInOutcome> = signInWith {
         when (token) {
-            is SocialToken.Google -> api.signInWithGoogle(GoogleSignInRequest(token.idToken, accountType(asOwner), deviceName))
-            is SocialToken.Facebook -> api.signInWithFacebook(FacebookSignInRequest(token.accessToken, accountType(asOwner), deviceName))
+            // Both pages with Google and Facebook buttons show the terms that a new account accepts.
+            is SocialToken.Google -> api.signInWithGoogle(
+                GoogleSignInRequest(token.idToken, accountType(asOwner), deviceName, acceptTerms = true),
+            )
+            is SocialToken.Facebook -> api.signInWithFacebook(
+                FacebookSignInRequest(token.accessToken, accountType(asOwner), deviceName, acceptTerms = true),
+            )
         }
     }
 

@@ -44,6 +44,7 @@ import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.feature.auth.components.AuthHeader
 import com.sportspot.app.feature.auth.components.AuthScaffold
 import com.sportspot.app.feature.auth.components.FormError
+import com.sportspot.app.feature.auth.components.TermsNotice
 import com.sportspot.app.feature.auth.components.availableProviders
 import com.sportspot.app.feature.auth.register.components.AccountTypeCard
 
@@ -171,6 +172,7 @@ fun RegisterContent(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        TermsNotice(R.string.legal_consent_sign_up, Modifier.fillMaxWidth())
     }
 }
 

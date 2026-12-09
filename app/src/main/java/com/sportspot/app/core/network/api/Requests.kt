@@ -19,6 +19,8 @@ data class RegisterRequest(
     val phone: String?,
     val accountType: String,
     val deviceName: String?,
+    /** The sign-up page shows the terms next to the button, so creating an account accepts them. */
+    val acceptTerms: Boolean,
 )
 
 @Serializable
@@ -34,10 +36,21 @@ data class ForgotPasswordRequest(val email: String)
 data class ResetPasswordRequest(val email: String, val code: String, val newPassword: String, val deviceName: String?)
 
 @Serializable
-data class GoogleSignInRequest(val idToken: String, val accountType: String, val deviceName: String?)
+data class GoogleSignInRequest(
+    val idToken: String,
+    val accountType: String,
+    val deviceName: String?,
+    /** Only checked when the sign-in creates an account; the terms are shown next to the button. */
+    val acceptTerms: Boolean,
+)
 
 @Serializable
-data class FacebookSignInRequest(val accessToken: String, val accountType: String, val deviceName: String?)
+data class FacebookSignInRequest(
+    val accessToken: String,
+    val accountType: String,
+    val deviceName: String?,
+    val acceptTerms: Boolean,
+)
 
 @Serializable
 data class LinkGoogleRequest(val idToken: String)

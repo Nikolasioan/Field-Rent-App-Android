@@ -913,4 +913,10 @@
     <string name="field_new_email">Νέο email</string>
     <string name="validation_email_same">Αυτό είναι ήδη το email σου</string>
     <string name="profile_delete_message_code">Οι επερχόμενες κρατήσεις σου θα ακυρωθούν και τα προσωπικά σου δεδομένα θα διαγραφούν. Η ενέργεια δεν αναιρείται. Θα σου στείλουμε κωδικό με email για επιβεβαίωση.</string>
+
+    <!-- Legal -->
+    <string name="legal_terms">Όρους Χρήσης</string>
+    <string name="legal_privacy">Πολιτική Απορρήτου</string>
+    <string name="legal_consent_sign_up">Με την εγγραφή σου αποδέχεσαι τους %1$s και την %2$s.</string>
+    <string name="legal_consent_social">Αν εγγραφείς με Google ή Facebook, αποδέχεσαι τους %1$s και την %2$s.</string>
 </resources>
