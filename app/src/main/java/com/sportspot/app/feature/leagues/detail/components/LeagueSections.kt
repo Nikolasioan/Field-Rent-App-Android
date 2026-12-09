@@ -77,7 +77,7 @@ fun LazyListScope.fixtureItems(
         return
     }
     val custom = league.format == LeagueFormat.CUSTOM
-    matches.groupBy { it.stage == MatchStage.KNOCKOUT to it.round }.forEach { (key, roundMatches) ->
+    matches.groupBy { (it.stage == MatchStage.KNOCKOUT) to it.round }.forEach { (key, roundMatches) ->
         item(key = "round-${key.first}-${key.second}-${filter.name}") {
             Text(
                 roundTitle(roundMatches.first(), knockoutRounds, custom),
