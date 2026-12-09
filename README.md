@@ -21,7 +21,13 @@ manage their fields, opening hours and bookings in the same app.
 - My bookings (upcoming, past, cancelled), booking details with the venue's contact, self-service
   cancellation within the venue's policy (card payments are refunded automatically).
 - One review per venue after playing there; edit or delete it. Venues can reply publicly.
-- Profile, edit details, change password (signs out every device), delete account. English and Greek.
+- Profile and edit details. English and Greek. Layouts adapt from small phones to tablets
+  (centred content, navigation rail on wide screens).
+
+**Accounts**
+- Sign in with email and password, Google or Facebook. Confirm your email with a 6-digit code.
+- Forgot password, change or add a password, change email, connect or disconnect Google and Facebook,
+  signed-in devices with "sign out of all other devices", delete account.
 
 **Venue owners**
 - Several venues per owner, each with any number of fields of any sport.
@@ -92,6 +98,13 @@ Checks: `ruff check . && ruff format --check . && mypy app && pytest`.
 
 Open this folder in Android Studio (or run `./gradlew assembleDebug`). JDK 17, compile SDK 36, min SDK 26.
 The debug build talks to `http://10.0.2.2:8000/api/v1/`, which is your machine as seen from the emulator.
+Google and Facebook sign-in are optional: put `GOOGLE_WEB_CLIENT_ID`, `FACEBOOK_APP_ID` and
+`FACEBOOK_CLIENT_TOKEN` in `local.properties` (steps in the backend's `docs/ACCOUNTS_SETUP.md`).
+Without them the buttons are hidden and email sign-in works as usual.
+
+Screenshot tests: `./gradlew testDebugUnitTest -Proborazzi.test.record=true` writes the auth pages on
+phone, dark mode, large Greek text and tablet to `app/build/outputs/roborazzi` (CI uploads them).
+
 On a real device, change `API_BASE_URL` for the debug build type in `app/build.gradle.kts` and allow
 that host in `app/src/debug/res/xml/network_security_config.xml`.
 
