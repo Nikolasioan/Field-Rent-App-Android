@@ -18,6 +18,10 @@ data class User(
     val phone: String? = null,
     val role: UserRole,
     val createdAt: String,
+    // Defaults keep sessions saved by older app versions readable; the profile is refreshed on start.
+    val emailVerified: Boolean = true,
+    val hasPassword: Boolean = true,
+    val providers: List<String> = emptyList(),
 ) {
     val isOwner: Boolean get() = role == UserRole.OWNER || role == UserRole.ADMIN
     val initials: String
@@ -30,4 +34,16 @@ data class AuthTokens(
     val refreshToken: String,
     val expiresIn: Int,
     val user: User,
+    val isNewUser: Boolean = false,
+)
+
+/** A signed-in device, as listed in Account security. */
+@Serializable
+data class DeviceSession(
+    val id: String,
+    val deviceName: String? = null,
+    val authMethod: String? = null,
+    val startedAt: String,
+    val lastActiveAt: String,
+    val current: Boolean,
 )

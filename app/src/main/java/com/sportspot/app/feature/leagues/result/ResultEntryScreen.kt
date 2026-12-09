@@ -32,6 +32,7 @@ import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.MatchStatus
 import com.sportspot.app.core.model.Sport
@@ -77,7 +78,7 @@ fun ResultEntryScreen(onBack: () -> Unit, viewModel: ResultEntryViewModel = hilt
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding()
-                            .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                            .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                     )
                 }
             }
@@ -93,7 +94,7 @@ fun ResultEntryScreen(onBack: () -> Unit, viewModel: ResultEntryViewModel = hilt
                     .padding(padding)
                     .imePadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                    .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
                 if (match.sport == Sport.FOOTBALL) {

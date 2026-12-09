@@ -13,6 +13,7 @@ import com.sportspot.app.core.navigation.LoginRoute
 import com.sportspot.app.core.navigation.MyBookingsRoute
 import com.sportspot.app.core.navigation.ReviewsRoute
 import com.sportspot.app.core.navigation.SlotPickerRoute
+import com.sportspot.app.core.navigation.VerifyEmailRoute
 import com.sportspot.app.feature.booking.checkout.CheckoutScreen
 import com.sportspot.app.feature.booking.slotpicker.SlotPickerScreen
 import com.sportspot.app.feature.bookings.detail.BookingDetailScreen
@@ -30,6 +31,7 @@ fun NavGraphBuilder.playerGraph(navController: NavHostController, isSignedIn: ()
         ExploreScreen(
             onCompanyClick = { navController.navigate(CompanyRoute(it)) },
             onSignInRequired = { navController.navigate(LoginRoute) },
+            onVerifyEmail = { navController.navigate(VerifyEmailRoute) },
         )
     }
     composable<MyBookingsRoute> {

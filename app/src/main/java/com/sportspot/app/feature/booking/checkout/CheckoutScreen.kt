@@ -19,9 +19,9 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CreditCard
-import androidx.compose.material.icons.automirrored.outlined.Notes
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material.icons.outlined.Schedule
@@ -56,6 +56,7 @@ import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.PaymentMethod
@@ -121,7 +122,7 @@ fun CheckoutScreen(onBack: () -> Unit, onBooked: (String) -> Unit, viewModel: Ch
                     .padding(padding)
                     .imePadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                    .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
                 val route = viewModel.route
@@ -226,7 +227,7 @@ private fun PaymentMethodOption(method: PaymentMethod, selected: Boolean, enable
         color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(Spacing.lg), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {

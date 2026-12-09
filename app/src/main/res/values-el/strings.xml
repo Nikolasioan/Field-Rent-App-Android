@@ -87,7 +87,7 @@
     <string name="reset_action">Ορισμός νέου κωδικού</string>
     <string name="reset_resend">Αποστολή νέου κωδικού</string>
     <string name="reset_done_title">Ο κωδικός άλλαξε</string>
-    <string name="reset_done_message">Μπορείς τώρα να συνδεθείς με τον νέο σου κωδικό.</string>
+    <string name="reset_done_message">Συνδέθηκες. Χρησιμοποίησε τον νέο σου κωδικό την επόμενη φορά.</string>
     <string name="signin_prompt_title">Συνδέσου για να συνεχίσεις</string>
 
     <string name="sport_all">Όλα</string>
@@ -275,9 +275,8 @@
     <string name="profile_section_business">Για εγκαταστάσεις</string>
     <string name="profile_edit">Επεξεργασία προφίλ</string>
     <string name="profile_no_phone">Δεν έχει προστεθεί τηλέφωνο</string>
-    <string name="profile_email_locked">Το email δεν μπορεί να αλλάξει.</string>
     <string name="profile_change_password">Αλλαγή κωδικού</string>
-    <string name="change_password_hint">Για την ασφάλειά σου, μετά την αλλαγή θα αποσυνδεθείς από όλες τις συσκευές.</string>
+    <string name="change_password_hint">Για την ασφάλειά σου, θα αποσυνδεθούν όλες οι άλλες συσκευές. Σε αυτή θα παραμείνεις συνδεδεμένος.</string>
     <string name="profile_language">Γλώσσα</string>
     <string name="profile_support">Βοήθεια &amp; υποστήριξη</string>
     <string name="profile_support_subject">Υποστήριξη SportSpot</string>
@@ -844,4 +843,101 @@
         <item quantity="one">Αγώνες τιμωρίας: %1$d</item>
         <item quantity="other">Αγώνες τιμωρίας: %1$d</item>
     </plurals>
+
+    <!-- Accounts: social sign-in, verification, security -->
+    <string name="cd_close">Κλείσιμο</string>
+    <string name="auth_or_email">ή με email</string>
+    <string name="social_continue_google">Συνέχεια με Google</string>
+    <string name="social_signup_google">Εγγραφή με Google</string>
+    <string name="social_connect_google">Σύνδεση Google</string>
+    <string name="social_continue_facebook">Συνέχεια με Facebook</string>
+    <string name="social_signup_facebook">Εγγραφή με Facebook</string>
+    <string name="social_connect_facebook">Σύνδεση Facebook</string>
+    <string name="social_error_no_account">Δεν βρέθηκε λογαριασμός σε αυτή τη συσκευή. Πρόσθεσε έναν από τις ρυθμίσεις του κινητού και δοκίμασε ξανά.</string>
+    <string name="social_error_failed">Η σύνδεση με %1$s απέτυχε. Δοκίμασε ξανά.</string>
+    <string name="register_verify_note">Θα σου στείλουμε με email έναν 6ψήφιο κωδικό για να επιβεβαιώσεις τη διεύθυνσή σου.</string>
+
+    <string name="verify_title">Επιβεβαίωσε το email σου</string>
+    <string name="verify_subtitle">Πληκτρολόγησε τον 6ψήφιο κωδικό που στείλαμε στο %1$s.</string>
+    <string name="verify_action">Επιβεβαίωση email</string>
+    <string name="verify_no_email">Δεν τον έλαβες; Έλεγξε τα ανεπιθύμητα ή ζήτησε νέο κωδικό.</string>
+    <string name="verify_resend_in">Νέος κωδικός σε %1$ds</string>
+    <string name="verify_later">Θα το κάνω αργότερα</string>
+    <string name="verify_invalid_code">Ο κωδικός είναι λάθος ή έχει λήξει. Έλεγξε το πιο πρόσφατο email ή ζήτησε νέο κωδικό.</string>
+    <string name="verify_code_sent">Σου στείλαμε νέο κωδικό.</string>
+    <string name="verify_banner_title">Επιβεβαίωσε το email σου</string>
+    <string name="verify_banner_message">Χρειάζεσαι επιβεβαιωμένο email για κρατήσεις, κριτικές, γήπεδα και πρωταθλήματα.</string>
+    <string name="verify_banner_action">Εισαγωγή κωδικού</string>
+    <string name="error_email_not_verified">Επιβεβαίωσε πρώτα τη διεύθυνση email σου. Θα βρεις την επιλογή στο προφίλ σου.</string>
+
+    <string name="security_title">Σύνδεση και ασφάλεια</string>
+    <string name="security_row_hint">Email, κωδικός, συνδεδεμένοι λογαριασμοί και συσκευές</string>
+    <string name="security_section_email">Email</string>
+    <string name="security_section_sign_in">Τρόποι σύνδεσης</string>
+    <string name="security_section_devices">Συνδεδεμένες συσκευές</string>
+    <string name="security_email_verified">Επιβεβαιωμένο</string>
+    <string name="security_email_unverified">Δεν έχει επιβεβαιωθεί</string>
+    <string name="security_change_email">Αλλαγή email</string>
+    <string name="security_change_email_short">Αλλαγή</string>
+    <string name="security_add_password">Προσθήκη κωδικού</string>
+    <string name="security_password_set">Σύνδεση με email και κωδικό</string>
+    <string name="security_password_not_set">Πρόσθεσε έναν για να συνδέεσαι και με το email σου</string>
+    <string name="security_provider_connected">Συνδεδεμένο</string>
+    <string name="security_provider_not_connected">Μη συνδεδεμένο</string>
+    <string name="security_connect">Σύνδεση</string>
+    <string name="security_disconnect">Αποσύνδεση</string>
+    <string name="security_connected">Το %1$s συνδέθηκε</string>
+    <string name="security_disconnected">Το %1$s αποσυνδέθηκε</string>
+    <string name="security_disconnect_title">Αποσύνδεση %1$s;</string>
+    <string name="security_disconnect_message">Δεν θα μπορείς πλέον να συνδέεσαι με %1$s. Μπορείς να το συνδέσεις ξανά όποτε θέλεις.</string>
+    <string name="security_this_device">Αυτή η συσκευή</string>
+    <string name="security_unknown_device">Άγνωστη συσκευή</string>
+    <string name="security_device_detail">%1$s · ενεργή %2$s</string>
+    <string name="security_method_code">Κωδικός email</string>
+    <string name="security_method_password">Κωδικός πρόσβασης</string>
+    <string name="security_sign_out_others">Αποσύνδεση από όλες τις άλλες συσκευές</string>
+    <string name="security_sign_out_others_hint">Χρήσιμο αν έχασες ένα κινητό ή συνδέθηκες κάπου που δεν εμπιστεύεσαι</string>
+    <string name="security_signed_out_others">Οι άλλες συσκευές αποσυνδέθηκαν</string>
+    <string name="security_footer">Σου στέλνουμε email κάθε φορά που αλλάζει ο κωδικός, το email ή οι τρόποι σύνδεσής σου.</string>
+
+    <string name="add_password_hint">Πρόσθεσε κωδικό για να μπορείς να συνδέεσαι και με τη διεύθυνση email σου.</string>
+    <string name="change_email_hint">Θα στείλουμε έναν κωδικό στη νέα διεύθυνση. Το email σου αλλάζει μόνο όταν τον πληκτρολογήσεις.</string>
+    <string name="change_email_password_hint">Ο τρέχων κωδικός σου, για να επιβεβαιώσουμε ότι είσαι εσύ.</string>
+    <string name="change_email_code_hint">Πληκτρολόγησε τον 6ψήφιο κωδικό που στείλαμε στο %1$s.</string>
+    <string name="change_email_confirm">Επιβεβαίωση νέου email</string>
+    <string name="change_email_use_other">Χρήση άλλης διεύθυνσης</string>
+    <string name="field_new_email">Νέο email</string>
+    <string name="validation_email_same">Αυτό είναι ήδη το email σου</string>
+    <string name="profile_delete_message_code">Οι επερχόμενες κρατήσεις σου θα ακυρωθούν και τα προσωπικά σου δεδομένα θα διαγραφούν. Η ενέργεια δεν αναιρείται. Θα σου στείλουμε κωδικό με email για επιβεβαίωση.</string>
+
+    <!-- Legal -->
+    <string name="legal_terms">Όρους Χρήσης</string>
+    <string name="legal_privacy">Πολιτική Απορρήτου</string>
+    <string name="legal_consent_sign_up">Με την εγγραφή σου αποδέχεσαι τους %1$s και την %2$s.</string>
+    <string name="legal_consent_social">Αν εγγραφείς με Google ή Facebook, αποδέχεσαι τους %1$s και την %2$s.</string>
+
+    <!-- Sign-in and account errors (translated versions of the API's error codes) -->
+    <string name="login_invalid_credentials">Λάθος email ή κωδικός.</string>
+    <string name="login_invalid_credentials_social">Λάθος email ή κωδικός. Αν εγγράφηκες με Google ή Facebook, συνέχισε με αυτό από πάνω.</string>
+    <string name="register_sign_in_instead">Σύνδεση</string>
+    <string name="error_wrong_password">Ο κωδικός δεν είναι σωστός.</string>
+    <string name="error_account_inactive">Αυτός ο λογαριασμός έχει διαγραφεί ή ανασταλεί.</string>
+    <string name="error_account_exists">Έχεις ήδη λογαριασμό με αυτό το email. Συνδέσου όπως συνήθως και μετά σύνδεσε το Facebook από τη Σύνδεση και ασφάλεια.</string>
+    <string name="error_provider_email_missing">Δεν λάβαμε επιβεβαιωμένο email από αυτόν τον λογαριασμό. Κάνε εγγραφή με το email σου.</string>
+    <string name="error_provider_token">Δεν μπορέσαμε να επιβεβαιώσουμε τη σύνδεση. Δοκίμασε ξανά.</string>
+    <string name="error_provider_not_configured">Αυτός ο τρόπος σύνδεσης δεν είναι διαθέσιμος τώρα. Χρησιμοποίησε το email σου.</string>
+    <string name="error_provider_unavailable">Η υπηρεσία σύνδεσης δεν αποκρίνεται. Δοκίμασε ξανά σε λίγο.</string>
+    <string name="error_identity_in_use">Αυτός ο λογαριασμός είναι ήδη συνδεδεμένος με άλλον λογαριασμό SportSpot.</string>
+    <string name="error_provider_already_linked">Αποσύνδεσε πρώτα τον λογαριασμό που είναι συνδεδεμένος τώρα.</string>
+    <string name="error_identity_not_found">Αυτός ο λογαριασμός δεν είναι συνδεδεμένος.</string>
+    <string name="error_last_sign_in_method">Πρόσθεσε πρώτα κωδικό, ώστε να μπορείς να συνδέεσαι μετά την αποσύνδεση.</string>
+    <string name="error_sign_in_conflict">Κάτι πήγε στραβά. Δοκίμασε να συνδεθείς ξανά.</string>
+    <string name="error_code_required">Πληκτρολόγησε τον κωδικό που σου στείλαμε με email.</string>
+    <string name="error_same_password">Ο νέος κωδικός πρέπει να είναι διαφορετικός από τον τωρινό.</string>
+    <string name="error_terms_not_accepted">Για να δημιουργήσεις λογαριασμό πρέπει να αποδεχτείς τους Όρους Χρήσης.</string>
+    <string name="error_rate_limited">Πάρα πολλές προσπάθειες. Περίμενε λίγα λεπτά και δοκίμασε ξανά.</string>
+    <string name="error_has_upcoming_bookings">Ακύρωσε τις επερχόμενες κρατήσεις σου πριν διαγράψεις τον λογαριασμό.</string>
+    <string name="error_has_companies">Απενεργοποίησε τις εγκαταστάσεις σου πριν διαγράψεις τον λογαριασμό.</string>
+    <string name="error_session_not_found">Αυτή η συσκευή έχει ήδη αποσυνδεθεί.</string>
+    <string name="error_validation">Κάποια στοιχεία δεν είναι έγκυρα. Έλεγξέ τα και δοκίμασε ξανά.</string>
 </resources>

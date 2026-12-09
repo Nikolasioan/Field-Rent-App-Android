@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -55,6 +56,7 @@ import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.dialog.ConfirmDialog
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueFormat
 import com.sportspot.app.core.model.MatchDetail
@@ -147,7 +149,8 @@ fun MatchScreen(
                         icon = Icons.Outlined.Scoreboard,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                            .navigationBarsPadding()
+                            .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                     )
                 }
             }
@@ -216,7 +219,7 @@ fun MatchScreen(
 private fun MatchContent(match: MatchDetail, onLeagueClick: (String) -> Unit, onTeamClick: (String) -> Unit, modifier: Modifier) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = Spacing.screen, vertical = Spacing.md),
+        contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.md),
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         item { Scoreboard(match, onTeamClick) }

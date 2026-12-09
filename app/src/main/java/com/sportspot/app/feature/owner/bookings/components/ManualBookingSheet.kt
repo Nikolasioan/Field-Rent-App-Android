@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
@@ -18,7 +19,6 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Phone
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -32,9 +32,11 @@ import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.datestrip.DateStrip
+import com.sportspot.app.core.designsystem.components.sheet.AppBottomSheet
 import com.sportspot.app.core.designsystem.components.sport.icon
 import com.sportspot.app.core.designsystem.components.state.errorMessage
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.FieldInfo
 import com.sportspot.app.core.model.Slot
@@ -62,10 +64,11 @@ fun ManualBookingSheet(
     onPaid: (Boolean) -> Unit,
     onSubmit: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(
             Modifier
                 .fillMaxWidth()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
                 .padding(bottom = Spacing.lg),
@@ -74,9 +77,9 @@ fun ManualBookingSheet(
             Text(
                 stringResource(R.string.owner_new_booking),
                 style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(horizontal = Spacing.screen),
+                modifier = Modifier.padding(horizontal = Layout.gutter),
             )
-            LazyRow(contentPadding = PaddingValues(horizontal = Spacing.screen), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            LazyRow(contentPadding = PaddingValues(horizontal = Layout.gutter), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 items(fields, key = { it.id }) { field ->
                     SelectableChip(
                         label = field.name,
@@ -87,7 +90,7 @@ fun ManualBookingSheet(
                 }
             }
             DateStrip(dates = dates, selected = state.date, onSelect = onDate)
-            Column(Modifier.padding(horizontal = Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            Column(Modifier.padding(horizontal = Layout.gutter), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
                 when {
                     state.loadingSlots -> Row(Modifier.fillMaxWidth().heightIn(min = 96.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator()

@@ -1,5 +1,6 @@
 package com.sportspot.app.feature.profile.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -16,13 +17,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.foundation.clickable
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 
 /** A rounded group of settings rows with an optional caption above it. */
 @Composable
 fun SettingsGroup(title: String?, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Column(modifier.padding(horizontal = Spacing.screen)) {
+    Column(modifier.padding(horizontal = Layout.gutter)) {
         if (title != null) {
             Text(
                 title,

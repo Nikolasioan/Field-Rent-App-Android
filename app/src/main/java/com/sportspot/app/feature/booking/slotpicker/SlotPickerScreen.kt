@@ -42,6 +42,7 @@ import com.sportspot.app.core.designsystem.components.sport.SportBadge
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.SlotStatus
@@ -131,7 +132,7 @@ fun SlotPickerScreen(
                 Text(
                     stringResource(R.string.slots_pick_day),
                     style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(horizontal = Spacing.screen),
+                    modifier = Modifier.padding(horizontal = Layout.gutter),
                 )
                 Spacer(Modifier.height(Spacing.sm))
                 DateStrip(
@@ -144,7 +145,7 @@ fun SlotPickerScreen(
                 Box(Modifier.height(4.dp).fillMaxWidth()) {
                     if (state.dayLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
-                Column(Modifier.padding(horizontal = Spacing.screen)) {
+                Column(Modifier.padding(horizontal = Layout.gutter)) {
                     SectionHeader(Formatters.longDay(state.selectedDate))
                     val day = state.day
                     when {

@@ -25,6 +25,9 @@ class TokenAuthenticator @Inject constructor(
     override fun authenticate(route: Route?, response: Response): Request? {
         val failedToken = response.request.header("Authorization")?.removePrefix("Bearer ") ?: return null
         if (priorResponses(response) >= 2) return null
+        // A wrong password on a re-authenticated action (delete account, change password) is a 401
+        // too, but the session is fine: only refresh when the access token itself was rejected.
+        if (!isTokenRejection(response)) return null
 
         synchronized(this) {
             val current = tokenStore.current() ?: return null
@@ -44,6 +47,11 @@ class TokenAuthenticator @Inject constructor(
         }
     }
 
+    private fun isTokenRejection(response: Response): Boolean {
+        val body = runCatching { response.peekBody(4096).string() }.getOrDefault("")
+        return body.isBlank() || TOKEN_ERRORS.any { body.contains("\"code\":\"$it\"") || body.contains("\"code\": \"$it\"") }
+    }
+
     private fun Request.withToken(token: String): Request =
         newBuilder().header("Authorization", "Bearer $token").build()
 
@@ -55,5 +63,9 @@ class TokenAuthenticator @Inject constructor(
             prior = prior.priorResponse
         }
         return count
+    }
+
+    private companion object {
+        val TOKEN_ERRORS = listOf("invalid_token", "unauthorized")
     }
 }

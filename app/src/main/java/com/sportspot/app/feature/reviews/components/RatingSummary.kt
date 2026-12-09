@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -43,8 +45,8 @@ fun RatingSummary(summary: ReviewSummary, modifier: Modifier = Modifier) {
             val max = summary.distribution.values.maxOrNull()?.coerceAtLeast(1) ?: 1
             for (stars in 5 downTo 1) {
                 val count = summary.distribution[stars] ?: 0
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(18.dp)) {
-                    Text("$stars", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(12.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 18.dp)) {
+                    Text("$stars", style = MaterialTheme.typography.labelSmall, modifier = Modifier.widthIn(min = 12.dp))
                     LinearProgressIndicator(
                         progress = { count.toFloat() / max },
                         modifier = Modifier.weight(1f).height(8.dp).clip(MaterialTheme.shapes.small),

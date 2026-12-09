@@ -52,18 +52,19 @@ import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.button.SecondaryButton
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
+import com.sportspot.app.core.designsystem.components.form.FormSection
+import com.sportspot.app.core.designsystem.components.form.SwitchRow
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
 import com.sportspot.app.core.designsystem.labels.icon
 import com.sportspot.app.core.designsystem.labels.label
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.Amenity
 import com.sportspot.app.core.util.ExternalActions
 import com.sportspot.app.feature.owner.companyeditor.components.ImageHeader
 import com.sportspot.app.feature.owner.companyeditor.components.PaymentsSection
-import com.sportspot.app.core.designsystem.components.form.FormSection
-import com.sportspot.app.core.designsystem.components.form.SwitchRow
 
 private val CANCELLATION_OPTIONS = listOf(0, 2, 6, 12, 24, 48)
 
@@ -122,7 +123,7 @@ fun CompanyEditorScreen(
                         text = stringResource(if (state.isNew) R.string.owner_create_venue else R.string.action_save),
                         onClick = viewModel::save,
                         loading = state.saving,
-                        modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                        modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = Layout.gutter, vertical = Spacing.md),
                     )
                 }
             }
@@ -141,7 +142,7 @@ fun CompanyEditorScreen(
                         .padding(padding)
                         .imePadding()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                        .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                     verticalArrangement = Arrangement.spacedBy(Spacing.lg),
                 ) {
                     val company = state.company

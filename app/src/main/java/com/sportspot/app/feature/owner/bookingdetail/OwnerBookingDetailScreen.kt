@@ -61,6 +61,7 @@ import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.components.status.BookingStatusPill
 import com.sportspot.app.core.designsystem.components.status.PaymentStatusPill
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.Booking
@@ -103,7 +104,7 @@ fun OwnerBookingDetailScreen(onBack: () -> Unit, viewModel: OwnerBookingDetailVi
                     .padding(padding)
                     .imePadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.screen, vertical = Spacing.md),
+                    .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

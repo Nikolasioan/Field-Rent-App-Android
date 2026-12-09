@@ -19,6 +19,8 @@ data class RegisterRequest(
     val phone: String?,
     val accountType: String,
     val deviceName: String?,
+    /** The sign-up page shows the terms next to the button, so creating an account accepts them. */
+    val acceptTerms: Boolean,
 )
 
 @Serializable
@@ -31,16 +33,50 @@ data class LogoutRequest(val refreshToken: String, val allDevices: Boolean = fal
 data class ForgotPasswordRequest(val email: String)
 
 @Serializable
-data class ResetPasswordRequest(val email: String, val code: String, val newPassword: String)
+data class ResetPasswordRequest(val email: String, val code: String, val newPassword: String, val deviceName: String?)
+
+@Serializable
+data class GoogleSignInRequest(
+    val idToken: String,
+    val accountType: String,
+    val deviceName: String?,
+    /** Only checked when the sign-in creates an account; the terms are shown next to the button. */
+    val acceptTerms: Boolean,
+)
+
+@Serializable
+data class FacebookSignInRequest(
+    val accessToken: String,
+    val accountType: String,
+    val deviceName: String?,
+    val acceptTerms: Boolean,
+)
+
+@Serializable
+data class LinkGoogleRequest(val idToken: String)
+
+@Serializable
+data class LinkFacebookRequest(val accessToken: String)
+
+@Serializable
+data class CodeRequest(val code: String)
 
 @Serializable
 data class UpdateProfileRequest(val fullName: String?, val phone: String?)
 
+/** [currentPassword] is null when adding a first password to a Google/Facebook account. */
 @Serializable
-data class ChangePasswordRequest(val currentPassword: String, val newPassword: String)
+data class ChangePasswordRequest(val currentPassword: String?, val newPassword: String, val deviceName: String?)
 
 @Serializable
-data class DeleteAccountRequest(val password: String)
+data class ChangeEmailRequest(val newEmail: String, val password: String?)
+
+/** Accounts with a password confirm with it; Google/Facebook-only accounts with an emailed code. */
+@Serializable
+data class DeleteAccountRequest(val password: String? = null, val code: String? = null)
+
+@Serializable
+data class RevokedSessions(val revoked: Int)
 
 @Serializable
 data class CreateBookingRequest(

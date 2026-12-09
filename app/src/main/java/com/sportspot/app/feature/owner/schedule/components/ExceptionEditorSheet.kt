@@ -5,12 +5,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -20,13 +20,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
-import com.sportspot.app.core.designsystem.components.textfield.AppTextField
-import com.sportspot.app.core.designsystem.theme.Spacing
-import com.sportspot.app.core.ui.UiText
-import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.core.designsystem.components.form.DateField
 import com.sportspot.app.core.designsystem.components.form.SwitchRow
 import com.sportspot.app.core.designsystem.components.form.TimeField
+import com.sportspot.app.core.designsystem.components.sheet.AppBottomSheet
+import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.theme.Spacing
+import com.sportspot.app.core.ui.UiText
+import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.owner.schedule.ExceptionDraft
 import java.time.LocalDate
 
@@ -42,13 +44,14 @@ fun ExceptionEditorSheet(
     onSave: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(
             Modifier
                 .fillMaxWidth()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
-                .padding(horizontal = Spacing.screen)
+                .padding(horizontal = Layout.gutter)
                 .padding(bottom = Spacing.lg),
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {

@@ -15,10 +15,12 @@ class AuthInterceptor @Inject constructor(private val tokenStore: TokenStore) : 
             .header("Accept", "application/json")
             .header("Accept-Language", Locale.getDefault().toLanguageTag())
             .header("User-Agent", "SportSpot-Android/${BuildConfig.VERSION_NAME}")
-        val isAuthEndpoint = original.url.encodedPath.contains("/auth/")
-        if (!isAuthEndpoint && original.header("Authorization") == null) {
+        if (!isPublicAuthEndpoint(original.url.encodedPath) && original.header("Authorization") == null) {
             tokenStore.current()?.accessToken?.let { builder.header("Authorization", "Bearer $it") }
         }
         return chain.proceed(builder.build())
     }
+
+    /** Sign-in endpoints never carry a token; email verification (under /auth/email/) does. */
+    private fun isPublicAuthEndpoint(path: String): Boolean = path.contains("/auth/") && !path.contains("/auth/email/")
 }

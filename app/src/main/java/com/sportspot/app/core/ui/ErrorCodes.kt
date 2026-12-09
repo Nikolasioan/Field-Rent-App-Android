@@ -1,0 +1,37 @@
+package com.sportspot.app.core.ui
+
+import androidx.annotation.StringRes
+import com.sportspot.app.R
+
+/**
+ * Translated messages for the API's stable error codes. The server's own message is English only,
+ * so every code a user can run into on the account and sign-in pages is listed here.
+ */
+@StringRes
+fun messageForErrorCode(code: String): Int? = when (code) {
+    "email_not_verified" -> R.string.error_email_not_verified
+    "email_taken" -> R.string.validation_email_taken
+    "invalid_credentials" -> R.string.error_wrong_password
+    "account_inactive" -> R.string.error_account_inactive
+    "account_exists" -> R.string.error_account_exists
+    "provider_email_missing" -> R.string.error_provider_email_missing
+    "invalid_provider_token" -> R.string.error_provider_token
+    "provider_not_configured" -> R.string.error_provider_not_configured
+    "provider_unavailable" -> R.string.error_provider_unavailable
+    "identity_in_use" -> R.string.error_identity_in_use
+    "provider_already_linked" -> R.string.error_provider_already_linked
+    "identity_not_found" -> R.string.error_identity_not_found
+    "last_sign_in_method" -> R.string.error_last_sign_in_method
+    "sign_in_conflict" -> R.string.error_sign_in_conflict
+    "invalid_code" -> R.string.verify_invalid_code
+    "code_required" -> R.string.error_code_required
+    "same_email" -> R.string.validation_email_same
+    "same_password" -> R.string.error_same_password
+    "terms_not_accepted" -> R.string.error_terms_not_accepted
+    "rate_limited" -> R.string.error_rate_limited
+    "has_upcoming_bookings" -> R.string.error_has_upcoming_bookings
+    "has_companies" -> R.string.error_has_companies
+    "session_not_found" -> R.string.error_session_not_found
+    "validation_error" -> R.string.error_validation
+    else -> null
+}

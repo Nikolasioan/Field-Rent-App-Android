@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -45,12 +46,18 @@ fun Scoreboard(match: MatchDetail, onTeamClick: (String) -> Unit, modifier: Modi
             MatchStatusPill(match.status)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TeamColumn(match.homeTeam, match.winnerTeamId, onTeamClick, Modifier.weight(1f))
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(120.dp)) {
+                // Wide enough for three-digit basketball scores; the team columns give way.
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.widthIn(min = 120.dp).padding(horizontal = Spacing.sm),
+                ) {
                     if (played) {
                         Text(
                             "${match.homeScore}  –  ${match.awayScore}",
                             style = MaterialTheme.typography.displaySmall,
                             fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
                         )
                         score.penalties?.let {
                             Text(stringResource(R.string.match_penalties_long, it.first, it.second), style = MaterialTheme.typography.labelMedium)

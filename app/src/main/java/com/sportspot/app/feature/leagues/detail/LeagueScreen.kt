@@ -54,6 +54,7 @@ import com.sportspot.app.core.designsystem.components.dialog.ConfirmDialog
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueDetail
 import com.sportspot.app.core.model.LeagueFormat
@@ -240,7 +241,7 @@ private fun LeagueContent(
         stickyHeader(key = "tabs") {
             PrimaryScrollableTabRow(
                 selectedTabIndex = state.tabs.indexOf(tab).coerceAtLeast(0),
-                edgePadding = Spacing.screen,
+                edgePadding = Layout.gutter,
                 containerColor = MaterialTheme.colorScheme.surface,
             ) {
                 state.tabs.forEach { option ->
@@ -265,7 +266,7 @@ private fun LeagueContent(
                     }
                 } else {
                     items(groups, key = { "group-${it.label}" }) { group ->
-                        StandingsTable(group, league.sport, onTeamClick, Modifier.padding(horizontal = Spacing.screen))
+                        StandingsTable(group, league.sport, onTeamClick, Modifier.padding(horizontal = Layout.gutter))
                     }
                 }
             }
@@ -304,7 +305,7 @@ private fun LeagueContent(
             LeagueTab.TEAMS -> {
                 if (league.isOrganizer && !league.teamsLocked) {
                     item(key = "add-team") {
-                        Row(Modifier.padding(horizontal = Spacing.screen)) {
+                        Row(Modifier.padding(horizontal = Layout.gutter)) {
                             TextButton(onClick = { viewModel.openSheet(LeagueSheet.ADD_TEAM) }) {
                                 Icon(Icons.Outlined.GroupAdd, null)
                                 Text(stringResource(R.string.league_add_team), Modifier.padding(start = Spacing.sm))

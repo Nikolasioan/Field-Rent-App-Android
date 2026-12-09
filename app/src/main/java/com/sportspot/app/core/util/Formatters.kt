@@ -23,6 +23,12 @@ object Formatters {
 
     fun parseInstant(iso: String): Instant = OffsetDateTime.parse(iso).toInstant()
 
+    /** A moment in the device's time zone, e.g. "9 Dec 2026, 11:47". */
+    fun dateTime(iso: String): String = runCatching {
+        parseInstant(iso).atZone(ZoneId.systemDefault())
+            .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(Locale.getDefault()))
+    }.getOrDefault(iso)
+
     fun zoned(iso: String, zone: String): ZonedDateTime =
         parseInstant(iso).atZone(runCatching { ZoneId.of(zone) }.getOrDefault(ZoneId.systemDefault()))
 

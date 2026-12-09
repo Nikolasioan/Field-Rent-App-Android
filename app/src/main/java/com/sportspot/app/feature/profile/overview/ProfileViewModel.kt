@@ -20,10 +20,15 @@ data class ProfileUiState(
     val user: User? = null,
     val signingOut: Boolean = false,
     val deleteDialogOpen: Boolean = false,
-    val deletePassword: String = "",
+    /** The password, or for Google/Facebook-only accounts the code we emailed. */
+    val deleteSecret: String = "",
+    val deleteCodeSent: Boolean = false,
+    val sendingDeleteCode: Boolean = false,
     val deleting: Boolean = false,
     val deleteError: UiText? = null,
-)
+) {
+    val deleteUsesCode: Boolean get() = user?.hasPassword == false
+}
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
@@ -51,16 +56,30 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    fun openDeleteDialog() = _state.update { it.copy(deleteDialogOpen = true, deletePassword = "", deleteError = null) }
-    fun closeDeleteDialog() = _state.update { it.copy(deleteDialogOpen = false, deletePassword = "") }
-    fun onDeletePasswordChange(value: String) = _state.update { it.copy(deletePassword = value.take(128), deleteError = null) }
+    fun openDeleteDialog() = _state.update {
+        it.copy(deleteDialogOpen = true, deleteSecret = "", deleteCodeSent = false, deleteError = null)
+    }
+    fun closeDeleteDialog() = _state.update { it.copy(deleteDialogOpen = false, deleteSecret = "") }
+    fun onDeleteSecretChange(value: String) = _state.update { it.copy(deleteSecret = value.take(128), deleteError = null) }
+
+    /** Accounts without a password confirm deletion with a code sent to their email. */
+    fun sendDeleteCode() {
+        if (_state.value.sendingDeleteCode) return
+        _state.update { it.copy(sendingDeleteCode = true, deleteError = null) }
+        viewModelScope.launch {
+            when (val result = auth.requestDeletionCode()) {
+                is ApiResult.Success -> _state.update { it.copy(sendingDeleteCode = false, deleteCodeSent = true) }
+                is ApiResult.Failure -> _state.update { it.copy(sendingDeleteCode = false, deleteError = UiText.Error(result.error)) }
+            }
+        }
+    }
 
     fun deleteAccount() {
-        val password = _state.value.deletePassword
-        if (password.isEmpty() || _state.value.deleting) return
+        val s = _state.value
+        if (s.deleteSecret.isEmpty() || s.deleting) return
         _state.update { it.copy(deleting = true, deleteError = null) }
         viewModelScope.launch {
-            when (val result = auth.deleteAccount(password)) {
+            when (val result = auth.deleteAccount(s.deleteSecret, usesCode = s.deleteUsesCode)) {
                 is ApiResult.Success -> _state.update { ProfileUiState() }
                 is ApiResult.Failure -> _state.update { it.copy(deleting = false, deleteError = UiText.Error(result.error)) }
             }

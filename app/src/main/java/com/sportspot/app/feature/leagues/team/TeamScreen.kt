@@ -50,6 +50,7 @@ import com.sportspot.app.core.designsystem.components.dialog.ConfirmDialog
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeaguePlayer
 import com.sportspot.app.core.model.LeagueTeam
@@ -171,7 +172,7 @@ private fun TeamContent(
     ) {
         item(key = "header") {
             Column(
-                Modifier.fillMaxWidth().padding(horizontal = Spacing.screen, vertical = Spacing.sm),
+                Modifier.fillMaxWidth().padding(horizontal = Layout.gutter, vertical = Spacing.sm),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.sm),
             ) {
@@ -201,12 +202,12 @@ private fun TeamContent(
                 title = stringResource(R.string.team_players),
                 actionLabel = if (team.isOrganizer) stringResource(R.string.player_add) else null,
                 onAction = if (team.isOrganizer) onAddPlayer else null,
-                modifier = Modifier.padding(horizontal = Spacing.screen),
+                modifier = Modifier.padding(horizontal = Layout.gutter),
             )
         }
         item(key = "players") {
             Card(
-                Modifier.fillMaxWidth().padding(horizontal = Spacing.screen),
+                Modifier.fillMaxWidth().padding(horizontal = Layout.gutter),
                 shape = MaterialTheme.shapes.large,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
             ) {
@@ -231,14 +232,14 @@ private fun TeamContent(
         }
         if (team.matches.isNotEmpty()) {
             item(key = "matches-title") {
-                SectionHeader(title = stringResource(R.string.team_matches), modifier = Modifier.padding(horizontal = Spacing.screen))
+                SectionHeader(title = stringResource(R.string.team_matches), modifier = Modifier.padding(horizontal = Layout.gutter))
             }
             items(team.matches, key = { it.id }) { match ->
                 MatchCard(
                     match = match,
                     timezone = team.timezone,
                     onClick = { onMatchClick(match.id) },
-                    modifier = Modifier.padding(horizontal = Spacing.screen),
+                    modifier = Modifier.padding(horizontal = Layout.gutter),
                 )
             }
         }

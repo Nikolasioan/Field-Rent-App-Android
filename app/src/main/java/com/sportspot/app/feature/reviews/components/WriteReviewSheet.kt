@@ -2,11 +2,10 @@ package com.sportspot.app.feature.reviews.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -23,7 +22,10 @@ import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.rating.RatingInput
+import com.sportspot.app.core.designsystem.components.sheet.AppBottomSheet
 import com.sportspot.app.core.designsystem.components.textfield.AppTextField
+import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.Review
 
 @Composable
@@ -36,9 +38,9 @@ fun WriteReviewSheet(
 ) {
     var rating by rememberSaveable { mutableIntStateOf(existing?.rating ?: 0) }
     var comment by rememberSaveable { mutableStateOf(existing?.comment.orEmpty()) }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(
-            Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp).navigationBarsPadding().imePadding(),
+            Modifier.padding(horizontal = Layout.gutter).padding(bottom = Spacing.xl).navigationBarsPadding().imePadding(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -74,9 +76,9 @@ fun WriteReviewSheet(
 @Composable
 fun ReplySheet(review: Review, saving: Boolean, onSave: (String) -> Unit, onDismiss: () -> Unit) {
     var text by rememberSaveable(review.id) { mutableStateOf(review.ownerReply.orEmpty()) }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(
-            Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp).navigationBarsPadding().imePadding(),
+            Modifier.padding(horizontal = Layout.gutter).padding(bottom = Spacing.xl).navigationBarsPadding().imePadding(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(stringResource(R.string.review_reply_title), style = MaterialTheme.typography.titleLarge)

@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.stat.StatCard
 import com.sportspot.app.core.designsystem.components.state.EmptyState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeaderCategory
 import com.sportspot.app.core.model.LeagueStats
@@ -45,7 +46,7 @@ private const val LEADERS_SHOWN = 5
 /** League totals, leaderboards per statistic and (football) players serving a suspension. */
 @Composable
 fun StatsSection(stats: LeagueStats, onTeamClick: (String) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.padding(horizontal = Spacing.screen), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+    Column(modifier.padding(horizontal = Layout.gutter), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
         val scoredLabel = stringResource(
             when (stats.sport) {
                 Sport.FOOTBALL -> R.string.stats_total_goals

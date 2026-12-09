@@ -69,6 +69,8 @@ private data class FieldError(val field: String, val message: String)
 
 private val errorJson = Json { ignoreUnknownKeys = true }
 
+private val SESSION_ERRORS = setOf("invalid_token", "unauthorized")
+
 /** Runs an API call and converts every failure into a typed [AppError]. Never throws (except cancellation). */
 suspend fun <T> apiCall(block: suspend () -> T): ApiResult<T> = try {
     ApiResult.Success(block())
@@ -86,8 +88,9 @@ private fun parseHttpError(e: HttpException): AppError {
     if (e.code() == 401) {
         val body = runCatching { e.response()?.errorBody()?.string() }.getOrNull()
         val parsed = body?.let { runCatching { errorJson.decodeFromString(ErrorEnvelope.serializer(), it) }.getOrNull() }
-        // Wrong password on login is a 401 too, but with a specific, displayable message.
-        return if (parsed != null && parsed.error.code == "invalid_credentials") {
+        // A wrong password or a rejected Google/Facebook sign-in is a 401 too, but with a specific,
+        // displayable message. Only an expired or invalid session means "signed out".
+        return if (parsed != null && parsed.error.code !in SESSION_ERRORS) {
             AppError.Api(401, parsed.error.code, parsed.error.message)
         } else {
             AppError.Unauthorized

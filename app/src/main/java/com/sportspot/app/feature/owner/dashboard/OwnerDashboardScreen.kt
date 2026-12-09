@@ -14,8 +14,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.AddBusiness
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.outlined.Euro
+import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.SportsSoccer
 import androidx.compose.material.icons.outlined.Star
@@ -34,12 +34,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.components.banner.AlertBanner
 import com.sportspot.app.core.designsystem.components.booking.BookingCard
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.stat.StatCard
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.designsystem.theme.StarColor
 import com.sportspot.app.core.designsystem.theme.SuccessColor
@@ -47,7 +49,7 @@ import com.sportspot.app.core.designsystem.theme.WarningColor
 import com.sportspot.app.core.model.CompanyDetail
 import com.sportspot.app.core.model.Dashboard
 import com.sportspot.app.core.util.Formatters
-import com.sportspot.app.feature.owner.components.AlertBanner
+import com.sportspot.app.feature.auth.components.VerifyEmailBanner
 import com.sportspot.app.feature.owner.components.CompanySwitcher
 import kotlin.math.roundToInt
 
@@ -59,6 +61,7 @@ fun OwnerDashboardScreen(
     onOpenBookings: () -> Unit,
     onBookingClick: (String) -> Unit,
     onReviews: (String) -> Unit,
+    onVerifyEmail: () -> Unit,
     viewModel: OwnerDashboardViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -75,6 +78,12 @@ fun OwnerDashboardScreen(
                 )
             },
         )
+        if (state.needsEmailVerification) {
+            VerifyEmailBanner(
+                onVerify = onVerifyEmail,
+                modifier = Modifier.padding(horizontal = Layout.gutter).padding(bottom = Spacing.sm),
+            )
+        }
         when {
             state.companies.hasNone -> EmptyState(
                 icon = Icons.Outlined.AddBusiness,
@@ -92,7 +101,7 @@ fun OwnerDashboardScreen(
             ) {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(Spacing.screen),
+                    contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.screen),
                     verticalArrangement = Arrangement.spacedBy(Spacing.md),
                 ) {
                     item { Alerts(company, onEditVenue, onAddField) }

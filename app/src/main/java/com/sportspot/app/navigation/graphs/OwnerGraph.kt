@@ -12,6 +12,7 @@ import com.sportspot.app.core.navigation.OwnerDashboardRoute
 import com.sportspot.app.core.navigation.OwnerVenuesRoute
 import com.sportspot.app.core.navigation.ReviewsRoute
 import com.sportspot.app.core.navigation.ScheduleRoute
+import com.sportspot.app.core.navigation.VerifyEmailRoute
 import com.sportspot.app.feature.owner.bookingdetail.OwnerBookingDetailScreen
 import com.sportspot.app.feature.owner.bookings.OwnerBookingsScreen
 import com.sportspot.app.feature.owner.companyeditor.CompanyEditorScreen
@@ -32,6 +33,7 @@ fun NavGraphBuilder.ownerGraph(navController: NavHostController) {
             onOpenBookings = { navController.navigateToTab(TopLevelDestination.OWNER_BOOKINGS) },
             onBookingClick = { navController.navigate(OwnerBookingDetailRoute(it)) },
             onReviews = { navController.navigate(ReviewsRoute(it, ownerMode = true)) },
+            onVerifyEmail = { navController.navigate(VerifyEmailRoute) },
         )
     }
     composable<OwnerBookingsRoute> {
