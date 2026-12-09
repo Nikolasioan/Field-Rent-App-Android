@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.sportspot.app.core.data.NotificationRepository
 import com.sportspot.app.core.model.AppNotification
 import com.sportspot.app.core.network.ApiResult
+import com.sportspot.app.core.notifications.AppNotifier
 import com.sportspot.app.core.notifications.DeepLink
 import com.sportspot.app.core.ui.PagedState
 import com.sportspot.app.core.ui.UiText
@@ -29,7 +30,10 @@ data class NotificationsUiState(
 }
 
 @HiltViewModel
-class NotificationsViewModel @Inject constructor(private val repository: NotificationRepository) : ViewModel() {
+class NotificationsViewModel @Inject constructor(
+    private val repository: NotificationRepository,
+    private val notifier: AppNotifier,
+) : ViewModel() {
 
     private val _state = MutableStateFlow(NotificationsUiState())
     val state: StateFlow<NotificationsUiState> = _state.asStateFlow()
@@ -57,6 +61,7 @@ class NotificationsViewModel @Inject constructor(private val repository: Notific
     }
 
     fun open(notification: AppNotification) {
+        notification.tag?.let { notifier.dismiss(it, notification.category) }
         if (!notification.read) {
             repository.markRead(notification.id)
             _state.update { s ->
@@ -69,6 +74,7 @@ class NotificationsViewModel @Inject constructor(private val repository: Notific
     fun markAllRead() {
         val snapshot = _state.value.list
         _state.update { s -> s.copy(list = s.list.copy(items = s.list.items.map { it.copy(read = true) })) }
+        notifier.dismissAll()
         viewModelScope.launch {
             val result = repository.markAllRead()
             if (result is ApiResult.Failure) _state.update { it.copy(list = snapshot, message = UiText.Error(result.error)) }

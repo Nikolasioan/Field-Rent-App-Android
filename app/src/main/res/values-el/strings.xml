@@ -966,6 +966,10 @@
     <string name="error_validation">Κάποια στοιχεία δεν είναι έγκυρα. Έλεγξέ τα και δοκίμασε ξανά.</string>
     <!-- Notifications -->
     <string name="notifications_title">Ειδοποιήσεις</string>
+    <string name="notifications_section_today">Σήμερα</string>
+    <string name="notifications_section_yesterday">Χθες</string>
+    <string name="notifications_section_this_week">Αυτή την εβδομάδα</string>
+    <string name="notifications_section_earlier">Παλαιότερα</string>
     <string name="notifications_mark_all_read">Σήμανση όλων ως αναγνωσμένων</string>
     <string name="notifications_empty_title">Είστε πλήρως ενημερωμένοι</string>
     <string name="notifications_empty_message">Εδώ θα εμφανίζονται ενημερώσεις κρατήσεων, υπενθυμίσεις και νέα από τα πρωταθλήματα.</string>

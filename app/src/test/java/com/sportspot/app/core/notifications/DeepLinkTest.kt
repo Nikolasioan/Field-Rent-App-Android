@@ -13,6 +13,7 @@ class DeepLinkTest {
     fun `parses every link the server sends`() {
         assertEquals(DeepLink.Booking(id), DeepLink.parse("sportspot://bookings/$id"))
         assertEquals(DeepLink.OwnerBooking(id), DeepLink.parse("sportspot://owner/bookings/$id"))
+        assertEquals(DeepLink.OwnerBookings, DeepLink.parse("sportspot://owner/bookings"))
         assertEquals(DeepLink.Reviews(id, write = false), DeepLink.parse("sportspot://venues/$id/reviews"))
         assertEquals(DeepLink.Reviews(id, write = true), DeepLink.parse("sportspot://venues/$id/reviews?write=1"))
         assertEquals(DeepLink.OwnerReviews(id), DeepLink.parse("sportspot://owner/venues/$id/reviews"))
@@ -40,6 +41,7 @@ class DeepLinkTest {
     fun `owner screens are marked owner only`() {
         assertTrue(DeepLink.OwnerBooking(id).ownerOnly)
         assertTrue(DeepLink.VenueEditor(id).ownerOnly)
+        assertTrue(DeepLink.OwnerBookings.ownerOnly)
         assertFalse(DeepLink.Booking(id).ownerOnly)
         assertFalse(DeepLink.Security.ownerOnly)
     }
