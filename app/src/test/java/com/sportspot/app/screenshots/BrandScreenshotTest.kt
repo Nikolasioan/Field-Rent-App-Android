@@ -1,7 +1,6 @@
 package com.sportspot.app.screenshots
 
 import android.app.Application
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,7 +12,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
@@ -38,27 +39,33 @@ class BrandScreenshotTest {
 
     @Test
     fun brandSheet() = captureAllVariants("brand_sheet") {
-        Column(
-            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                BrandMarkTile(size = 72.dp)
-                BrandMarkTile(size = 48.dp)
-                BrandMarkTile(size = 32.dp)
-            }
-            BrandLockup(markSize = 36.dp, style = MaterialTheme.typography.headlineMedium)
-            BrandSurface(Modifier.fillMaxWidth().height(140.dp), shape = RoundedCornerShape(28.dp)) {
-                Column(Modifier.padding(20.dp)) {
-                    BrandLockup(onDark = true, markSize = 28.dp)
-                    Text("Book. Play. Repeat.", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 12.dp))
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Sport.entries.forEach { SportBadge(it, size = 40.dp) } }
-            RemoteImage(url = null, contentDescription = null, modifier = Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(16.dp)))
-            EmptyState(icon = Icons.Outlined.EventBusy, title = "No bookings yet", message = "Your upcoming games will show up here.")
-            Text("Κλείσε γήπεδο 19:00 – 3:1", style = MaterialTheme.typography.titleLarge)
-            Text("Body text in Inter · Κείμενο σε Inter · €24.00", style = MaterialTheme.typography.bodyLarge)
+        // Surface sets the content colour for the theme, as the app's Scaffold does.
+        Surface(color = MaterialTheme.colorScheme.background) { BrandSheet() }
+    }
+}
+
+@Composable
+private fun BrandSheet() {
+    Column(
+        Modifier.fillMaxSize().padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            BrandMarkTile(size = 72.dp)
+            BrandMarkTile(size = 48.dp)
+            BrandMarkTile(size = 32.dp)
         }
+        BrandLockup(markSize = 36.dp, style = MaterialTheme.typography.headlineMedium)
+        BrandSurface(Modifier.fillMaxWidth().height(140.dp), shape = RoundedCornerShape(28.dp)) {
+            Column(Modifier.padding(20.dp)) {
+                BrandLockup(onDark = true, markSize = 28.dp)
+                Text("Book. Play. Repeat.", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 12.dp))
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Sport.entries.forEach { SportBadge(it, size = 40.dp) } }
+        RemoteImage(url = null, contentDescription = null, modifier = Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(16.dp)))
+        EmptyState(icon = Icons.Outlined.EventBusy, title = "No bookings yet", message = "Your upcoming games will show up here.")
+        Text("Κλείσε γήπεδο 19:00 – 3:1", style = MaterialTheme.typography.titleLarge)
+        Text("Body text in Inter · Κείμενο σε Inter · €24.00", style = MaterialTheme.typography.bodyLarge)
     }
 }
