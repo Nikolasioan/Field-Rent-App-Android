@@ -18,13 +18,12 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
@@ -35,6 +34,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.layout.AdaptiveGutter
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.navigation.ExploreRoute
@@ -71,6 +71,7 @@ fun SportSpotApp(session: SessionManager) {
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val useRail = maxWidth >= Layout.RailBreakpoint
+            val windowWidth = maxWidth
             Row(Modifier.fillMaxSize()) {
                 if (useRail && currentTab != null) {
                     NavigationRail(containerColor = MaterialTheme.colorScheme.surface) {
@@ -81,7 +82,7 @@ fun SportSpotApp(session: SessionManager) {
                                 selected = selected,
                                 onClick = { navController.navigateToTab(tab) },
                                 icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
-                                label = { Text(stringResource(tab.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                label = { FitText(stringResource(tab.label), style = MaterialTheme.typography.labelMedium) },
                                 modifier = Modifier.padding(vertical = 4.dp),
                             )
                         }
@@ -97,14 +98,24 @@ fun SportSpotApp(session: SessionManager) {
                     modifier = Modifier.weight(1f).consumeWindowInsets(railInsets),
                     bottomBar = {
                         if (!useRail && currentTab != null) {
+                            // Narrow windows with large text or long labels (Greek) only label the selected tab,
+                            // as Material recommends, instead of cutting every label short.
+                            val showAllLabels = windowWidth / tabs.size >= MinLabelledTabWidth * LocalDensity.current.fontScale
                             NavigationBar {
                                 tabs.forEach { tab ->
                                     val selected = tab == currentTab
+                                    val label = stringResource(tab.label)
                                     NavigationBarItem(
                                         selected = selected,
                                         onClick = { navController.navigateToTab(tab) },
-                                        icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
-                                        label = { Text(stringResource(tab.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                        icon = {
+                                            Icon(
+                                                if (selected) tab.selectedIcon else tab.icon,
+                                                contentDescription = if (showAllLabels || selected) null else label,
+                                            )
+                                        },
+                                        label = { FitText(label, style = MaterialTheme.typography.labelMedium) },
+                                        alwaysShowLabel = showAllLabels,
                                     )
                                 }
                             }
@@ -131,6 +142,9 @@ fun SportSpotApp(session: SessionManager) {
         }
     }
 }
+
+/** Below this width per tab (at 100% font size) only the selected tab shows its label. */
+private val MinLabelledTabWidth = 72.dp
 
 private fun NavDestination?.isOn(tab: TopLevelDestination): Boolean =
     this?.hierarchy?.any { it.hasRoute(tab.routeClass) } == true

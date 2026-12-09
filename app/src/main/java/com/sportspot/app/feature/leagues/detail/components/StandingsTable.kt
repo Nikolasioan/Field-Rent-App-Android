@@ -3,6 +3,7 @@ package com.sportspot.app.feature.leagues.detail.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -35,16 +37,23 @@ import com.sportspot.app.core.model.StandingRow
 import com.sportspot.app.feature.leagues.components.FormGuide
 import com.sportspot.app.feature.leagues.components.TeamBadge
 
-private data class TableColumn(val header: String, val width: Dp, val bold: Boolean = false, val value: (StandingRow) -> String)
+/** [optional] columns (won, drawn, lost) are the first to go when the team name would get too narrow. */
+private data class TableColumn(
+    val header: String,
+    val width: Dp,
+    val bold: Boolean = false,
+    val optional: Boolean = false,
+    val value: (StandingRow) -> String,
+)
 
 private fun signed(value: Int): String = if (value > 0) "+$value" else value.toString()
 
 @Composable
 private fun columnsFor(sport: Sport): List<TableColumn> {
     val played = TableColumn(stringResource(R.string.table_played), 28.dp) { it.played.toString() }
-    val won = TableColumn(stringResource(R.string.table_won), 28.dp) { it.won.toString() }
-    val drawn = TableColumn(stringResource(R.string.table_drawn), 28.dp) { it.drawn.toString() }
-    val lost = TableColumn(stringResource(R.string.table_lost), 28.dp) { it.lost.toString() }
+    val won = TableColumn(stringResource(R.string.table_won), 28.dp, optional = true) { it.won.toString() }
+    val drawn = TableColumn(stringResource(R.string.table_drawn), 28.dp, optional = true) { it.drawn.toString() }
+    val lost = TableColumn(stringResource(R.string.table_lost), 28.dp, optional = true) { it.lost.toString() }
     val points = TableColumn(stringResource(R.string.table_points), 36.dp, bold = true) { it.points.toString() }
     return when (sport) {
         Sport.FOOTBALL -> listOf(played, won, drawn, lost, TableColumn(stringResource(R.string.table_goal_diff), 36.dp) { signed(it.diff) }, points)
@@ -71,59 +80,82 @@ fun StandingsTable(
     onTeamClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val columns = columnsFor(sport)
+    val allColumns = columnsFor(sport)
+    val fontScale = LocalDensity.current.fontScale
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        Column {
-            group.label?.let {
-                Text(
-                    stringResource(R.string.league_group, it),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(start = Spacing.lg, top = Spacing.md, end = Spacing.lg),
-                )
-            }
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = Spacing.md, vertical = Spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("#", Modifier.width(28.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                Text(
-                    stringResource(R.string.table_team),
-                    Modifier.weight(1f),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                columns.forEach { column ->
+        BoxWithConstraints {
+            val columns = fittingColumns(allColumns, maxWidth, fontScale)
+            Column {
+                group.label?.let {
                     Text(
-                        column.header,
-                        Modifier.width(column.width),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
+                        stringResource(R.string.league_group, it),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(start = Spacing.lg, top = Spacing.md, end = Spacing.lg),
                     )
                 }
-            }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-            group.rows.forEachIndexed { index, row ->
-                StandingLine(row, columns, onClick = { onTeamClick(row.team.id) })
-                if (index < group.rows.lastIndex) {
-                    HorizontalDivider(Modifier.padding(start = 64.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("#", Modifier.width(28.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    Text(
+                        stringResource(R.string.table_team),
+                        Modifier.weight(1f),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    columns.forEach { column ->
+                        Text(
+                            column.header,
+                            Modifier.width(column.width),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                        )
+                    }
                 }
-            }
-            if (group.rows.any { it.qualifies }) {
-                Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.width(4.dp).height(14.dp).background(MaterialTheme.colorScheme.primary))
-                    Spacer(Modifier.width(Spacing.sm))
-                    Text(stringResource(R.string.table_qualifies), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                group.rows.forEachIndexed { index, row ->
+                    StandingLine(row, columns, onClick = { onTeamClick(row.team.id) })
+                    if (index < group.rows.lastIndex) {
+                        HorizontalDivider(Modifier.padding(start = 64.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                    }
+                }
+                if (group.rows.any { it.qualifies }) {
+                    Row(Modifier.padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.width(4.dp).height(14.dp).background(MaterialTheme.colorScheme.primary))
+                        Spacer(Modifier.width(Spacing.sm))
+                        Text(stringResource(R.string.table_qualifies), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }
     }
+}
+
+/** Space a row needs besides the stat columns: marker, position, badge, gaps and paddings. */
+private val RowChrome = 90.dp
+private val MinTeamNameWidth = 96.dp
+
+/**
+ * Number columns grow with the font size; on narrow cards (small phones, large text) the optional
+ * columns are dropped, from the right, until the team name keeps a readable width.
+ */
+private fun fittingColumns(columns: List<TableColumn>, width: Dp, fontScale: Float): List<TableColumn> {
+    val scale = fontScale.coerceIn(1f, 1.6f)
+    var shown = columns.map { it.copy(width = it.width * scale) }
+    fun fits() = RowChrome + MinTeamNameWidth * scale + shown.fold(0.dp) { sum, column -> sum + column.width } <= width
+    while (!fits()) {
+        val drop = shown.lastOrNull { it.optional } ?: break
+        shown = shown - drop
+    }
+    return shown
 }
 
 @Composable

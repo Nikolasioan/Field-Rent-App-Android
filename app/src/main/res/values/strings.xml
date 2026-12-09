@@ -176,7 +176,8 @@
     <string name="slot_duration">Duration</string>
     <string name="slot_available">available</string>
     <string name="slot_booked">booked</string>
-    <string name="slot_past">past</string>
+    <!-- Started, or too close to the start to book online (the venue's minimum notice). -->
+    <string name="slot_past">closed</string>
     <string name="slots_closed">Closed on this day</string>
     <string name="slots_closed_title">Closed on this day</string>
     <string name="slots_none_title">No times on this day</string>

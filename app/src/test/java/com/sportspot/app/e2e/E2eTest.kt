@@ -1,41 +1,41 @@
 package com.sportspot.app.e2e
 
-import androidx.activity.ComponentActivity
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
-import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.sportspot.app.MainActivity
 import com.sportspot.app.R
-import dagger.hilt.android.testing.HiltAndroidRule
-import org.junit.Assume.assumeTrue
-import org.junit.After
-import org.junit.Before
 import com.sportspot.app.core.session.TokenStore
+import dagger.hilt.android.testing.HiltAndroidRule
 import kotlinx.coroutines.runBlocking
-import javax.inject.Inject
+import org.junit.After
+import org.junit.Assume.assumeTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.rules.TestName
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
+import javax.inject.Inject
 
 /**
  * Base for the end-to-end walkthroughs: launches the real [MainActivity] with the real view models,
@@ -111,6 +111,15 @@ abstract class E2eTest(private val device: E2eDevice) {
         compose.waitForIdle()
     }
 
+    /** Bottom bar tabs: on narrow screens only the selected tab shows its label; the others are named by their icon. */
+    protected fun tab(@StringRes label: Int) {
+        val name = str(label)
+        val byText = hasText(name)
+        val byIcon = hasContentDescription(name)
+        compose.waitUntil(15_000) { compose.onAllNodes(byText or byIcon, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        if (compose.onAllNodes(byText, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) click(name) else clickDescription(name)
+    }
+
     protected val supportsTextDialogs: Boolean get() = device.textDialogs
 
     protected fun clickButton(text: String) {
@@ -140,7 +149,7 @@ abstract class E2eTest(private val device: E2eDevice) {
 
     /** Signs in through the Profile tab with the e-mail form. */
     protected fun signIn(email: String) {
-        click(str(R.string.tab_profile))
+        tab(R.string.tab_profile)
         click(str(R.string.action_sign_in))
         type(str(R.string.field_email), email)
         type(str(R.string.field_password), E2eConfig.PASSWORD)

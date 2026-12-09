@@ -50,12 +50,14 @@ import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 import com.sportspot.app.core.designsystem.components.image.RemoteImage
 import com.sportspot.app.core.designsystem.components.rating.RatingBadge
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
+import com.sportspot.app.core.designsystem.components.sport.coverIcon
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.CompanyDetail
 import com.sportspot.app.core.model.FieldInfo
+import com.sportspot.app.core.model.Sport
 import com.sportspot.app.feature.company.components.AmenityList
 import com.sportspot.app.feature.company.components.ContactActions
 import com.sportspot.app.feature.company.components.FieldCard
@@ -99,7 +101,7 @@ private fun CompanyContent(
     state: CompanyUiState,
     onBack: () -> Unit,
     onToggleFavorite: () -> Unit,
-    onSportFilter: (com.sportspot.app.core.model.Sport?) -> Unit,
+    onSportFilter: (Sport?) -> Unit,
     onBookField: (FieldInfo) -> Unit,
     onAllReviews: () -> Unit,
 ) {
@@ -111,7 +113,12 @@ private fun CompanyContent(
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
             item(key = "cover") {
                 Box {
-                    RemoteImage(company.coverUrl, contentDescription = null, modifier = Modifier.fillMaxWidth().height(260.dp))
+                    RemoteImage(
+                        company.coverUrl,
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().height(260.dp),
+                        placeholderIcon = company.sports.coverIcon,
+                    )
                     Box(
                         Modifier
                             .matchParentSize()
@@ -121,7 +128,7 @@ private fun CompanyContent(
             }
             item(key = "info") {
                 Card(
-                    modifier = Modifier.fillMaxWidth().offset(y = (-28).dp).padding(horizontal = Spacing.lg),
+                    modifier = Modifier.fillMaxWidth().offset(y = (-28).dp).padding(horizontal = Layout.gutter),
                     shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
@@ -167,7 +174,12 @@ private fun CompanyContent(
                 Column {
                     SectionHeader(stringResource(R.string.company_fields), Modifier.padding(horizontal = Layout.gutter))
                     if (company.sports.size > 1) {
-                        SportFilterRow(selected = state.sportFilter, onSelect = onSportFilter, modifier = Modifier.padding(bottom = 8.dp))
+                        SportFilterRow(
+                            selected = state.sportFilter,
+                            onSelect = onSportFilter,
+                            sports = company.sports,
+                            modifier = Modifier.padding(bottom = 8.dp),
+                        )
                     }
                 }
             }

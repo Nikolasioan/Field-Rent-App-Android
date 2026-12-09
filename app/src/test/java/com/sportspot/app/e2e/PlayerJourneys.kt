@@ -16,13 +16,13 @@ abstract class PlayerJourneys(private val device: E2eDevice) : E2eTest(device) {
         scrollListTo(venue)
         waitForText(venue)
         shot("explore")
-        click(str(R.string.tab_bookings))
+        tab(R.string.tab_bookings)
         shot("bookings_guest")
-        click(str(R.string.tab_favorites))
+        tab(R.string.tab_favorites)
         shot("favorites_guest")
-        click(str(R.string.tab_profile))
+        tab(R.string.tab_profile)
         shot("profile_guest")
-        click(str(R.string.tab_explore))
+        tab(R.string.tab_explore)
         click(venue)
         waitForText("Pitch A (5x5)", substring = true)
         shot("venue_guest")
@@ -35,7 +35,7 @@ abstract class PlayerJourneys(private val device: E2eDevice) : E2eTest(device) {
         signIn(E2eConfig.PLAYER_EMAIL)
         waitForText("Demo Player")
         shot("profile")
-        click(str(R.string.tab_explore))
+        tab(R.string.tab_explore)
         click(venue)
         waitForText("Pitch A", substring = true)
         shot("venue")
@@ -58,7 +58,7 @@ abstract class PlayerJourneys(private val device: E2eDevice) : E2eTest(device) {
         back() // venue
         back() // explore
 
-        click(str(R.string.tab_bookings))
+        tab(R.string.tab_bookings)
         waitForText(venue, substring = true)
         shot("my_bookings")
         click(venue, substring = true)
@@ -76,14 +76,14 @@ abstract class PlayerJourneys(private val device: E2eDevice) : E2eTest(device) {
     @Test
     fun playerFollowsLeaguesAndFavorites() {
         signIn(E2eConfig.PLAYER_EMAIL)
-        click(str(R.string.tab_explore))
+        tab(R.string.tab_explore)
         waitForText("Glyfada Padel Club")
         clickDescription(str(R.string.cd_add_favorite)) // the first venue in the list
-        click(str(R.string.tab_favorites))
+        tab(R.string.tab_favorites)
         waitForText("Glyfada Padel Club")
         shot("favorites")
 
-        click(str(R.string.tab_leagues))
+        tab(R.string.tab_leagues)
         waitForText("Marousi 5-a-side League")
         shot("leagues")
         click("Marousi 5-a-side League")

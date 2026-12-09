@@ -35,6 +35,10 @@ val Sport.icon: ImageVector
         Sport.VOLLEYBALL -> Icons.Filled.SportsVolleyball
     }
 
+/** Placeholder art for a venue without a cover photo: its main sport (the API lists it first). */
+val List<Sport>.coverIcon: ImageVector
+    get() = firstOrNull()?.icon ?: Icons.Filled.SportsSoccer
+
 val Sport.color: Color
     get() = when (this) {
         Sport.FOOTBALL -> FootballColor

@@ -14,13 +14,20 @@ import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.sport.icon
 import com.sportspot.app.core.designsystem.components.sport.label
+import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.model.Sport
 
+/** "All" plus one chip per sport in [sports] (every sport by default), lined up with the page's gutter. */
 @Composable
-fun SportFilterRow(selected: Sport?, onSelect: (Sport?) -> Unit, modifier: Modifier = Modifier) {
+fun SportFilterRow(
+    selected: Sport?,
+    onSelect: (Sport?) -> Unit,
+    modifier: Modifier = Modifier,
+    sports: List<Sport> = Sport.entries,
+) {
     LazyRow(
         modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 20.dp),
+        contentPadding = PaddingValues(horizontal = Layout.gutter),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
@@ -31,7 +38,7 @@ fun SportFilterRow(selected: Sport?, onSelect: (Sport?) -> Unit, modifier: Modif
                 icon = Icons.Outlined.Apps,
             )
         }
-        items(Sport.entries) { sport ->
+        items(sports) { sport ->
             SelectableChip(
                 label = sport.label(),
                 selected = selected == sport,

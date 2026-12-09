@@ -13,12 +13,12 @@ abstract class OwnerJourneys(device: E2eDevice) : E2eTest(device) {
         signIn(E2eConfig.OWNER_EMAIL)
         waitForText(str(R.string.owner_stat_today))
         shot("dashboard")
-        click(str(R.string.tab_bookings))
+        tab(R.string.tab_bookings)
         shot("bookings_calendar")
         click(str(R.string.owner_new_booking))
         shot("new_booking_sheet")
         back()
-        click(str(R.string.tab_venues))
+        tab(R.string.tab_venues)
         waitForText(venue)
         shot("venues")
     }
@@ -26,7 +26,7 @@ abstract class OwnerJourneys(device: E2eDevice) : E2eTest(device) {
     @Test
     fun ownerEditsVenueFieldsAndHours() {
         signIn(E2eConfig.OWNER_EMAIL)
-        click(str(R.string.tab_venues))
+        tab(R.string.tab_venues)
         waitForText(venue)
         clickDescription(str(R.string.owner_edit_venue))
         waitForText(str(R.string.owner_section_details))

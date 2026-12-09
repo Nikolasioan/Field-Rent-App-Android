@@ -2,6 +2,7 @@ package com.sportspot.app.feature.leagues.detail.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,7 +52,7 @@ fun LazyListScope.fixtureItems(
     onMatchClick: (String) -> Unit,
 ) {
     item(key = "fixture-filter") {
-        Row(Modifier.padding(horizontal = Layout.gutter), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        FlowRow(Modifier.padding(horizontal = Layout.gutter), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             FixtureFilter.entries.forEach { option ->
                 SelectableChip(
                     label = stringResource(

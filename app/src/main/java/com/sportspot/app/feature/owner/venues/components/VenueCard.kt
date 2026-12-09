@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.image.RemoteImage
 import com.sportspot.app.core.designsystem.components.sport.SportBadge
+import com.sportspot.app.core.designsystem.components.sport.coverIcon
 import com.sportspot.app.core.designsystem.components.status.StatusPill
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.designsystem.theme.StarColor
@@ -64,7 +65,12 @@ fun VenueCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
         Box {
-            RemoteImage(company.coverUrl, contentDescription = null, modifier = Modifier.fillMaxWidth().height(110.dp))
+            RemoteImage(
+                company.coverUrl,
+                contentDescription = null,
+                modifier = Modifier.fillMaxWidth().height(110.dp),
+                placeholderIcon = company.sports.coverIcon,
+            )
             StatusPill(
                 text = stringResource(if (company.isActive) R.string.owner_status_live else R.string.owner_status_hidden),
                 color = if (company.isActive) SuccessColor else WarningColor,
@@ -84,12 +90,12 @@ fun VenueCard(
             )
             Spacer(Modifier.width(Spacing.md))
             Column(Modifier.weight(1f)) {
-                Text(company.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(company.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
                     "${company.address}, ${company.city}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

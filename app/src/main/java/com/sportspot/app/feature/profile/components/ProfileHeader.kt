@@ -47,13 +47,13 @@ fun ProfileHeader(
                 Text(initials, style = MaterialTheme.typography.headlineSmall, color = Night)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(name, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(name, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
                     subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White.copy(alpha = 0.75f),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    overflow = TextOverflow.MiddleEllipsis, // keeps the domain of a long email visible
                 )
                 if (badge != null) StatusPill(text = badge, color = Volt, modifier = Modifier.padding(top = Spacing.xs))
             }

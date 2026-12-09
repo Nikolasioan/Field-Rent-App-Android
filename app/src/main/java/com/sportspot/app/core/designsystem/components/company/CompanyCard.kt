@@ -34,6 +34,7 @@ import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.image.RemoteImage
 import com.sportspot.app.core.designsystem.components.rating.RatingBadge
 import com.sportspot.app.core.designsystem.components.sport.SportBadge
+import com.sportspot.app.core.designsystem.components.sport.coverIcon
 import com.sportspot.app.core.model.CompanySummary
 import com.sportspot.app.core.util.Formatters
 
@@ -56,6 +57,8 @@ fun CompanyCard(
                 url = company.coverUrl,
                 contentDescription = null,
                 modifier = Modifier.fillMaxWidth().height(150.dp),
+                // Without a cover photo, show the venue's own sport rather than a football for everyone.
+                placeholderIcon = company.sports.coverIcon,
             )
             if (onToggleFavorite != null) {
                 IconButton(
@@ -89,11 +92,11 @@ fun CompanyCard(
             }
         }
         Column(Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.Top) {
                 Text(
                     company.name,
                     style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
@@ -101,11 +104,11 @@ fun CompanyCard(
                 RatingBadge(company.ratingAvg, company.ratingCount)
             }
             Spacer(Modifier.height(6.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.Top) {
                 Icon(
                     Icons.Outlined.LocationOn,
                     contentDescription = null,
-                    modifier = Modifier.size(16.dp),
+                    modifier = Modifier.padding(top = 2.dp).size(16.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.width(4.dp))
@@ -116,7 +119,7 @@ fun CompanyCard(
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

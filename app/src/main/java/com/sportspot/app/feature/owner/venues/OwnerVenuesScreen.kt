@@ -1,12 +1,12 @@
 package com.sportspot.app.feature.owner.venues
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.AddBusiness
@@ -28,7 +28,10 @@ import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.AdaptiveGutter
 import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.layout.cardColumns
+import com.sportspot.app.core.designsystem.layout.cardRows
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.feature.owner.venues.components.VenueCard
 
@@ -77,20 +80,25 @@ fun OwnerVenuesScreen(
                         )
                     }
                 }
-                else -> LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = Layout.gutter, end = Layout.gutter, top = Spacing.sm, bottom = 96.dp),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.lg),
-                ) {
-                    items(companies, key = { it.id }) { company ->
-                        VenueCard(
-                            company = company,
-                            onEdit = { onEditVenue(company.id) },
-                            onReviews = { onReviews(company.id) },
-                            onAddField = { onAddField(company.id) },
-                            onField = { onEditField(company.id, it.id) },
-                            onSchedule = { onSchedule(company.id, it.id) },
-                        )
+                else -> AdaptiveGutter(maxContentWidth = Layout.MaxGridWidth) {
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        val columns = cardColumns(maxWidth - Layout.gutter * 2, Spacing.lg)
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(start = Layout.gutter, end = Layout.gutter, top = Spacing.sm, bottom = 96.dp),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+                        ) {
+                            cardRows(companies, columns, key = { it.id }, spacing = Spacing.lg) { company ->
+                                VenueCard(
+                                    company = company,
+                                    onEdit = { onEditVenue(company.id) },
+                                    onReviews = { onReviews(company.id) },
+                                    onAddField = { onAddField(company.id) },
+                                    onField = { onEditField(company.id, it.id) },
+                                    onSchedule = { onSchedule(company.id, it.id) },
+                                )
+                            }
+                        }
                     }
                 }
             }

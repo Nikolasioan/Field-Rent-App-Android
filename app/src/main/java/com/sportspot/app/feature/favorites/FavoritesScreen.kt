@@ -2,13 +2,13 @@ package com.sportspot.app.feature.favorites
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -31,7 +31,10 @@ import com.sportspot.app.core.designsystem.components.signin.SignInPrompt
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.AdaptiveGutter
 import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.layout.cardColumns
+import com.sportspot.app.core.designsystem.layout.cardRows
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
 
@@ -67,22 +70,27 @@ fun FavoritesScreen(
                         )
                     }
                 }
-                else -> LazyColumn(
-                    state = listState,
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.screen),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.md),
-                ) {
-                    items(list.items, key = { it.id }) { company ->
-                        CompanyCard(
-                            company = company,
-                            onClick = { onCompanyClick(company.id) },
-                            onToggleFavorite = { viewModel.remove(company) },
-                            modifier = Modifier.animateItem(),
-                        )
-                    }
-                    if (list.isLoading) {
-                        item { Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { CircularProgressIndicator() } }
+                else -> AdaptiveGutter(maxContentWidth = Layout.MaxGridWidth) {
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        val columns = cardColumns(maxWidth - Layout.gutter * 2, Spacing.md)
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.screen),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                        ) {
+                            cardRows(list.items, columns, key = { it.id }, spacing = Spacing.md) { company ->
+                                CompanyCard(
+                                    company = company,
+                                    onClick = { onCompanyClick(company.id) },
+                                    onToggleFavorite = { viewModel.remove(company) },
+                                    modifier = Modifier.animateItem(),
+                                )
+                            }
+                            if (list.isLoading) {
+                                item { Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { CircularProgressIndicator() } }
+                            }
+                        }
                     }
                 }
             }

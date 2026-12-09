@@ -39,6 +39,7 @@ import com.sportspot.app.core.designsystem.components.signin.SignInPrompt
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
@@ -73,12 +74,12 @@ fun LeaguesScreen(
                 Tab(
                     selected = state.tab == LeaguesTab.DISCOVER,
                     onClick = { viewModel.selectTab(LeaguesTab.DISCOVER) },
-                    text = { Text(stringResource(R.string.leagues_tab_discover)) },
+                    text = { FitText(stringResource(R.string.leagues_tab_discover)) },
                 )
                 Tab(
                     selected = state.tab == LeaguesTab.MINE,
                     onClick = { viewModel.selectTab(LeaguesTab.MINE) },
-                    text = { Text(stringResource(R.string.leagues_tab_mine)) },
+                    text = { FitText(stringResource(R.string.leagues_tab_mine)) },
                 )
             }
             if (state.tab == LeaguesTab.MINE && !state.signedIn) {

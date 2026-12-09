@@ -3,13 +3,15 @@ package com.sportspot.app.core.designsystem.components.booking
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +25,7 @@ import com.sportspot.app.core.designsystem.components.sport.SportBadge
 import com.sportspot.app.core.designsystem.components.sport.color
 import com.sportspot.app.core.designsystem.components.status.BookingStatusPill
 import com.sportspot.app.core.designsystem.components.status.PaymentStatusPill
+import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.model.Booking
 import com.sportspot.app.core.util.Formatters
@@ -45,8 +48,10 @@ fun BookingCard(booking: Booking, onClick: () -> Unit, modifier: Modifier = Modi
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(
                 Modifier
-                    .size(width = 64.dp, height = 72.dp)
-                    .background(accent.copy(alpha = 0.12f), MaterialTheme.shapes.medium),
+                    .widthIn(min = 64.dp)
+                    .heightIn(min = 72.dp)
+                    .background(accent.copy(alpha = 0.12f), MaterialTheme.shapes.medium)
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
@@ -67,39 +72,44 @@ fun BookingCard(booking: Booking, onClick: () -> Unit, modifier: Modifier = Modi
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text(
-                    Formatters.timeRange(booking.startAt, booking.endAt, booking.company.timezone),
-                    style = MaterialTheme.typography.titleMedium.merge(NumericStyle),
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    FitText(
+                        Formatters.timeRange(booking.startAt, booking.endAt, booking.company.timezone),
+                        style = MaterialTheme.typography.titleMedium.merge(NumericStyle),
+                        modifier = Modifier.weight(1f),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        Formatters.money(booking.priceCents, booking.currency),
+                        style = MaterialTheme.typography.titleSmall.merge(NumericStyle),
+                    )
+                }
                 Spacer(Modifier.height(2.dp))
                 Text(
                     if (showCustomer) "${booking.customer.name} · ${booking.field.name}" else booking.company.name,
                     style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (!showCustomer) {
-                    Text(
-                        booking.field.name,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        SportBadge(booking.field.sport, size = 18.dp)
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            booking.field.name,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
                 Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Pills wrap to a second line on narrow screens and with large text.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     BookingStatusPill(booking.status)
                     PaymentStatusPill(booking.paymentMethod, booking.paymentStatus)
                 }
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                SportBadge(booking.field.sport, size = 28.dp)
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    Formatters.money(booking.priceCents, booking.currency),
-                    style = MaterialTheme.typography.titleSmall.merge(NumericStyle),
-                )
             }
         }
     }
