@@ -19,6 +19,7 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
@@ -39,11 +40,13 @@ import com.sportspot.app.core.designsystem.layout.AdaptiveGutter
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.navigation.ExploreRoute
 import com.sportspot.app.core.navigation.OwnerDashboardRoute
+import com.sportspot.app.core.notifications.DeepLinkBus
 import com.sportspot.app.core.session.SessionManager
 import com.sportspot.app.core.session.SessionState
 import com.sportspot.app.navigation.graphs.accountGraph
 import com.sportspot.app.navigation.graphs.authGraph
 import com.sportspot.app.navigation.graphs.leagueGraph
+import com.sportspot.app.navigation.graphs.notificationGraph
 import com.sportspot.app.navigation.graphs.ownerGraph
 import com.sportspot.app.navigation.graphs.playerGraph
 
@@ -57,7 +60,7 @@ private enum class AppMode { PLAYER, OWNER }
  * rail at the side, and every screen keeps its content to a readable, centred width.
  */
 @Composable
-fun SportSpotApp(session: SessionManager) {
+fun SportSpotApp(session: SessionManager, deepLinks: DeepLinkBus) {
     val state by session.state.collectAsStateWithLifecycle()
     if (state is SessionState.Loading) return // the splash screen is still visible
     val signedIn = state as? SessionState.SignedIn
@@ -68,6 +71,14 @@ fun SportSpotApp(session: SessionManager) {
         val tabs = if (mode == AppMode.OWNER) TopLevelDestination.owner else TopLevelDestination.player
         val backStack by navController.currentBackStackEntryAsState()
         val currentTab = tabs.firstOrNull { tab -> backStack?.destination.isOn(tab) }
+
+        // A tapped notification: open its screen once the right navigation for this account exists.
+        val pendingLink by deepLinks.pending.collectAsStateWithLifecycle()
+        LaunchedEffect(pendingLink) {
+            val link = pendingLink ?: return@LaunchedEffect
+            if (signedIn != null) navController.openDeepLink(link, isOwner = mode == AppMode.OWNER)
+            deepLinks.consumed()
+        }
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val useRail = maxWidth >= Layout.RailBreakpoint
@@ -134,6 +145,7 @@ fun SportSpotApp(session: SessionManager) {
                             playerGraph(navController, isSignedIn)
                             accountGraph(navController)
                             leagueGraph(navController, isSignedIn)
+                            notificationGraph(navController, isOwner = { mode == AppMode.OWNER })
                             if (mode == AppMode.OWNER) ownerGraph(navController)
                         }
                     }

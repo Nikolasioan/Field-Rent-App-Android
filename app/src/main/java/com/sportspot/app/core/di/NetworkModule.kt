@@ -1,12 +1,14 @@
 package com.sportspot.app.core.di
 
 import com.sportspot.app.BuildConfig
+import com.sportspot.app.core.integrity.IntegrityInterceptor
 import com.sportspot.app.core.network.AuthInterceptor
 import com.sportspot.app.core.network.TokenAuthenticator
 import com.sportspot.app.core.network.api.AuthApi
 import com.sportspot.app.core.network.api.BookingApi
 import com.sportspot.app.core.network.api.CompanyApi
 import com.sportspot.app.core.network.api.LeagueApi
+import com.sportspot.app.core.network.api.NotificationApi
 import com.sportspot.app.core.network.api.OwnerApi
 import com.sportspot.app.core.network.api.RefreshApi
 import com.sportspot.app.core.network.api.ReviewApi
@@ -55,9 +57,14 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttp(authInterceptor: AuthInterceptor, authenticator: TokenAuthenticator): OkHttpClient =
+    fun provideOkHttp(
+        authInterceptor: AuthInterceptor,
+        authenticator: TokenAuthenticator,
+        integrityInterceptor: IntegrityInterceptor,
+    ): OkHttpClient =
         baseClient()
             .addInterceptor(authInterceptor)
+            .addNetworkInterceptor(integrityInterceptor)
             .authenticator(authenticator)
             .build()
 
@@ -106,4 +113,8 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideLeagueApi(retrofit: Retrofit): LeagueApi = retrofit.create(LeagueApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideNotificationApi(retrofit: Retrofit): NotificationApi = retrofit.create(NotificationApi::class.java)
 }

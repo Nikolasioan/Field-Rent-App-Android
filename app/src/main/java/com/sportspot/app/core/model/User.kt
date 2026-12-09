@@ -22,6 +22,8 @@ data class User(
     val emailVerified: Boolean = true,
     val hasPassword: Boolean = true,
     val providers: List<String> = emptyList(),
+    /** Explore's "Recommended" order learns from the person's activity. */
+    val personalizationEnabled: Boolean = true,
 ) {
     val isOwner: Boolean get() = role == UserRole.OWNER || role == UserRole.ADMIN
     val initials: String

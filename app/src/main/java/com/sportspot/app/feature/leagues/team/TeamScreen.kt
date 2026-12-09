@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.feature.notifications.components.FollowButton
 import com.sportspot.app.core.designsystem.components.dialog.ConfirmDialog
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.state.ErrorState
@@ -93,6 +94,9 @@ fun TeamScreen(
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
                 },
                 actions = {
+                    if (team != null && state.canFollow) {
+                        FollowButton(following = team.isFollowing, onToggle = viewModel::toggleFollow)
+                    }
                     if (team != null && team.isOrganizer) {
                         IconButton(onClick = { viewModel.openSheet(TeamSheet.EditTeam) }) {
                             Icon(Icons.Outlined.Edit, stringResource(R.string.team_edit))

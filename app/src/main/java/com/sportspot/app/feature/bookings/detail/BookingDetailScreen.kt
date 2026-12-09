@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.feature.notifications.components.NotificationInvite
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.button.SecondaryButton
 import com.sportspot.app.core.designsystem.components.dialog.ConfirmDialog
@@ -115,7 +116,11 @@ fun BookingDetailScreen(
                     .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
-                if (state.justBooked && booking.status == BookingStatus.CONFIRMED) SuccessHero()
+                if (state.justBooked && booking.status == BookingStatus.CONFIRMED) {
+                    SuccessHero()
+                    // The moment reminders clearly help: ask for notifications here, not on first launch.
+                    NotificationInvite(stringResource(R.string.notif_invite_booking))
+                }
                 if (state.waitingForPayment) WaitingForPayment()
 
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

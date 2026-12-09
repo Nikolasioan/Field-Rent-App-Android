@@ -1,0 +1,34 @@
+package com.sportspot.app.navigation
+
+import androidx.navigation.NavHostController
+import com.sportspot.app.core.navigation.AccountSecurityRoute
+import com.sportspot.app.core.navigation.BookingDetailRoute
+import com.sportspot.app.core.navigation.CompanyEditorRoute
+import com.sportspot.app.core.navigation.LeagueMatchRoute
+import com.sportspot.app.core.navigation.LeagueRoute
+import com.sportspot.app.core.navigation.NotificationsRoute
+import com.sportspot.app.core.navigation.OwnerBookingDetailRoute
+import com.sportspot.app.core.navigation.ReviewsRoute
+import com.sportspot.app.core.notifications.DeepLink
+
+/**
+ * Opens a notification's destination on top of the current tab, so Back returns to where the person was.
+ * Venue-owner screens only open for owners; anything else falls back to the inbox.
+ */
+fun NavHostController.openDeepLink(link: DeepLink, isOwner: Boolean) {
+    val route: Any = when {
+        link.ownerOnly && !isOwner -> NotificationsRoute
+        else -> when (link) {
+            is DeepLink.Booking -> BookingDetailRoute(link.bookingId)
+            is DeepLink.OwnerBooking -> OwnerBookingDetailRoute(link.bookingId)
+            is DeepLink.Reviews -> ReviewsRoute(link.companyId, write = link.write)
+            is DeepLink.OwnerReviews -> ReviewsRoute(link.companyId, ownerMode = true)
+            is DeepLink.VenueEditor -> CompanyEditorRoute(link.companyId)
+            is DeepLink.League -> LeagueRoute(link.leagueId)
+            is DeepLink.Match -> LeagueMatchRoute(link.matchId)
+            DeepLink.Security -> AccountSecurityRoute
+            DeepLink.Inbox -> NotificationsRoute
+        }
+    }
+    navigate(route) { launchSingleTop = true }
+}

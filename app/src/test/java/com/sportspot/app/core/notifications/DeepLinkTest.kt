@@ -1,0 +1,46 @@
+package com.sportspot.app.core.notifications
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class DeepLinkTest {
+
+    private val id = "3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c"
+
+    @Test
+    fun `parses every link the server sends`() {
+        assertEquals(DeepLink.Booking(id), DeepLink.parse("sportspot://bookings/$id"))
+        assertEquals(DeepLink.OwnerBooking(id), DeepLink.parse("sportspot://owner/bookings/$id"))
+        assertEquals(DeepLink.Reviews(id, write = false), DeepLink.parse("sportspot://venues/$id/reviews"))
+        assertEquals(DeepLink.Reviews(id, write = true), DeepLink.parse("sportspot://venues/$id/reviews?write=1"))
+        assertEquals(DeepLink.OwnerReviews(id), DeepLink.parse("sportspot://owner/venues/$id/reviews"))
+        assertEquals(DeepLink.VenueEditor(id), DeepLink.parse("sportspot://owner/venues/$id/edit"))
+        assertEquals(DeepLink.League(id), DeepLink.parse("sportspot://leagues/$id"))
+        assertEquals(DeepLink.Match(id), DeepLink.parse("sportspot://matches/$id"))
+        assertEquals(DeepLink.Security, DeepLink.parse("sportspot://account/security"))
+        assertEquals(DeepLink.Inbox, DeepLink.parse("sportspot://notifications"))
+    }
+
+    @Test
+    fun `anything unexpected falls back to the inbox`() {
+        listOf(
+            null,
+            "",
+            "https://evil.example/bookings/$id",
+            "sportspot://bookings/not-an-id",
+            "sportspot://bookings/$id/extra",
+            "sportspot://bookings/../../etc",
+            "sportspot://admin/users",
+        ).forEach { assertEquals(it.toString(), DeepLink.Inbox, DeepLink.parse(it)) }
+    }
+
+    @Test
+    fun `owner screens are marked owner only`() {
+        assertTrue(DeepLink.OwnerBooking(id).ownerOnly)
+        assertTrue(DeepLink.VenueEditor(id).ownerOnly)
+        assertFalse(DeepLink.Booking(id).ownerOnly)
+        assertFalse(DeepLink.Security.ownerOnly)
+    }
+}

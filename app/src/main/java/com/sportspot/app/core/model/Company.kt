@@ -29,6 +29,8 @@ data class CompanySummary(
     val longitude: Double? = null,
     val distanceKm: Double? = null,
     val isFavorite: Boolean = false,
+    /** Only in the "Recommended" order: why the venue is suggested to this person. */
+    val recommendation: Recommendation? = null,
 )
 
 @Serializable

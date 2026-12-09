@@ -1,5 +1,6 @@
 package com.sportspot.app.core.network.api
 
+import com.sportspot.app.core.integrity.RequiresIntegrity
 import com.sportspot.app.core.model.AvailabilityException
 import com.sportspot.app.core.model.AvailabilityRule
 import com.sportspot.app.core.model.Booking
@@ -28,6 +29,7 @@ interface OwnerApi {
     @GET("owner/companies/{id}")
     suspend fun company(@Path("id") id: String): CompanyDetail
 
+    @RequiresIntegrity
     @POST("owner/companies")
     suspend fun createCompany(@Body body: CompanyRequest): CompanyDetail
 

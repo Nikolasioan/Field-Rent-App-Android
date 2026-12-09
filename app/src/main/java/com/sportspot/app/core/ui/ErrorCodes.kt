@@ -33,5 +33,7 @@ fun messageForErrorCode(code: String): Int? = when (code) {
     "has_companies" -> R.string.error_has_companies
     "session_not_found" -> R.string.error_session_not_found
     "validation_error" -> R.string.error_validation
+    "integrity_failed" -> R.string.error_integrity_failed
+    "follow_limit" -> R.string.error_follow_limit
     else -> null
 }

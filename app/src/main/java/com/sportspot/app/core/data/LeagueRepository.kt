@@ -56,6 +56,12 @@ class LeagueRepository @Inject constructor(private val api: LeagueApi) {
     suspend fun team(id: String): ApiResult<TeamDetail> = apiCall { api.team(id) }
     suspend fun match(id: String): ApiResult<MatchDetail> = apiCall { api.match(id) }
 
+    suspend fun setLeagueFollowed(id: String, follow: Boolean): ApiResult<Unit> =
+        apiCall { if (follow) api.followLeague(id) else api.unfollowLeague(id) }
+
+    suspend fun setTeamFollowed(id: String, follow: Boolean): ApiResult<Unit> =
+        apiCall { if (follow) api.followTeam(id) else api.unfollowTeam(id) }
+
     // ------------------------------------------------------------ organizing
 
     suspend fun create(request: LeagueCreateRequest): ApiResult<LeagueDetail> =

@@ -20,6 +20,7 @@ import com.sportspot.app.core.network.api.MatchCreateRequest
 import com.sportspot.app.core.network.api.ScheduleRequest
 import com.sportspot.app.core.network.api.TeamRequest
 import com.sportspot.app.core.network.getOrNull
+import com.sportspot.app.core.session.SessionManager
 import com.sportspot.app.core.ui.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
@@ -59,6 +60,7 @@ data class LeagueUiState(
     val sheet: LeagueSheet? = null,
     val busy: Boolean = false,
     val message: UiText? = null,
+    val canFollow: Boolean = false,
 ) {
     val tabs: List<LeagueTab> get() = league?.let { tabsFor(it.format) }.orEmpty()
     val selectedTab: LeagueTab? get() = tab?.takeIf { it in tabs } ?: tabs.firstOrNull()
@@ -77,10 +79,11 @@ data class LeagueUiState(
 class LeagueViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: LeagueRepository,
+    private val session: SessionManager,
 ) : ViewModel() {
 
     private val leagueId = savedStateHandle.toRoute<LeagueRoute>().leagueId
-    private val _state = MutableStateFlow(LeagueUiState())
+    private val _state = MutableStateFlow(LeagueUiState(canFollow = session.currentUser != null))
     val state: StateFlow<LeagueUiState> = _state.asStateFlow()
 
     private val _deleted = Channel<Unit>(Channel.BUFFERED)
@@ -158,6 +161,24 @@ class LeagueViewModel @Inject constructor(
     }
 
     fun createMatch(request: MatchCreateRequest) = perform(R.string.league_match_added) { repository.createMatch(leagueId, request) }
+
+    /** Optimistic: the bell flips at once and flips back if the server says no. */
+    fun toggleFollow() {
+        val league = _state.value.league ?: return
+        if (session.currentUser == null) return
+        val follow = !league.isFollowing
+        _state.update { it.copy(league = league.copy(isFollowing = follow)) }
+        viewModelScope.launch {
+            when (val result = repository.setLeagueFollowed(leagueId, follow)) {
+                is ApiResult.Success -> _state.update {
+                    it.copy(message = UiText.Res(if (follow) R.string.follow_league_on else R.string.follow_off))
+                }
+                is ApiResult.Failure -> _state.update { s ->
+                    s.copy(league = s.league?.copy(isFollowing = !follow), message = UiText.Error(result.error))
+                }
+            }
+        }
+    }
 
     fun deleteLeague() {
         if (_state.value.busy) return

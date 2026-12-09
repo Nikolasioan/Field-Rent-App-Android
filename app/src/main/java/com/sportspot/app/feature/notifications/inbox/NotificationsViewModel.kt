@@ -1,0 +1,79 @@
+package com.sportspot.app.feature.notifications.inbox
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.sportspot.app.core.data.NotificationRepository
+import com.sportspot.app.core.model.AppNotification
+import com.sportspot.app.core.network.ApiResult
+import com.sportspot.app.core.notifications.DeepLink
+import com.sportspot.app.core.ui.PagedState
+import com.sportspot.app.core.ui.UiText
+import com.sportspot.app.core.ui.load
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+data class NotificationsUiState(
+    val list: PagedState<AppNotification> = PagedState(),
+    val message: UiText? = null,
+) {
+    val hasUnread: Boolean get() = list.items.any { !it.read }
+}
+
+@HiltViewModel
+class NotificationsViewModel @Inject constructor(private val repository: NotificationRepository) : ViewModel() {
+
+    private val _state = MutableStateFlow(NotificationsUiState())
+    val state: StateFlow<NotificationsUiState> = _state.asStateFlow()
+
+    private val _open = MutableSharedFlow<DeepLink>(extraBufferCapacity = 1)
+    val open: SharedFlow<DeepLink> = _open.asSharedFlow()
+
+    private var loadJob: Job? = null
+
+    init {
+        refresh()
+        viewModelScope.launch { repository.arrivals.collect { refresh() } }
+    }
+
+    fun refresh() = load(refresh = true)
+    fun loadMore() = load(refresh = false)
+
+    private fun load(refresh: Boolean) {
+        if (refresh) loadJob?.cancel() else if (loadJob?.isActive == true) return
+        val current = if (refresh) _state.value.list.copy(isLoading = false) else _state.value.list
+        loadJob = viewModelScope.launch {
+            current.load(refresh, { page -> repository.inbox(page) }) { list -> _state.update { it.copy(list = list) } }
+            if (refresh) repository.refreshUnread()
+        }
+    }
+
+    fun open(notification: AppNotification) {
+        if (!notification.read) {
+            repository.markRead(notification.id)
+            _state.update { s ->
+                s.copy(list = s.list.copy(items = s.list.items.map { if (it.id == notification.id) it.copy(read = true) else it }))
+            }
+        }
+        _open.tryEmit(DeepLink.parse(notification.link))
+    }
+
+    fun markAllRead() {
+        val snapshot = _state.value.list
+        _state.update { s -> s.copy(list = s.list.copy(items = s.list.items.map { it.copy(read = true) })) }
+        viewModelScope.launch {
+            val result = repository.markAllRead()
+            if (result is ApiResult.Failure) _state.update { it.copy(list = snapshot, message = UiText.Error(result.error)) }
+        }
+    }
+
+    fun messageShown() = _state.update { it.copy(message = null) }
+}
