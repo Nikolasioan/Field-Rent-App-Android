@@ -109,6 +109,21 @@ Without them the buttons are hidden and email sign-in works as usual.
 Screenshot tests: `./gradlew testDebugUnitTest -Proborazzi.test.record=true` writes the auth pages on
 phone, dark mode, large Greek text and tablet to `app/build/outputs/roborazzi` (CI uploads them).
 
+End-to-end journeys (`app/src/test/java/com/sportspot/app/e2e`) drive the real app against a real,
+freshly seeded backend: a guest browsing, a player booking and cancelling, leagues and favorites,
+account settings, and an owner running and editing a venue. Each journey runs on a small phone with
+large text, a phone, a dark Greek phone, a foldable and a landscape tablet, and saves a screenshot per
+step to `app/build/outputs/e2e/<device>/<journey>/`. They are skipped unless `E2E_API_URL` is set:
+
+```bash
+# backend: fresh database, seeded, rate limits off (refused in production)
+RATE_LIMITS_ENABLED=false uvicorn app.main:app --port 8000
+# android
+E2E_API_URL=http://localhost:8000/api/v1/ ./gradlew testDebugUnitTest --tests '*e2e*' -Proborazzi.test.record=true
+```
+
+Bookings change the data, so recreate the database and reseed (`alembic upgrade head && python -m scripts.seed`) before each run.
+
 On a real device, change `API_BASE_URL` for the debug build type in `app/build.gradle.kts` and allow
 that host in `app/src/debug/res/xml/network_security_config.xml`.
 
