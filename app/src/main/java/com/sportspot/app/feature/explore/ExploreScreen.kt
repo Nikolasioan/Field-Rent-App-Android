@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -38,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.feature.notifications.bell.NotificationBell
 import com.sportspot.app.core.designsystem.components.brand.BrandLockup
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.company.CompanyCard
@@ -57,6 +59,7 @@ fun ExploreScreen(
     onCompanyClick: (String) -> Unit,
     onSignInRequired: () -> Unit,
     onVerifyEmail: () -> Unit,
+    onNotifications: () -> Unit,
     viewModel: ExploreViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -93,7 +96,12 @@ fun ExploreScreen(
                 item(key = "header") {
                     Column(Modifier.statusBarsPadding().padding(top = Spacing.lg)) {
                         Column(Modifier.padding(horizontal = Layout.gutter)) {
-                            BrandLockup(markSize = 30.dp)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                BrandLockup(markSize = 30.dp)
+                                Spacer(Modifier.weight(1f))
+                                // Pulled into the gutter so the icon, not its touch target, lines up with the content edge.
+                                NotificationBell(onClick = onNotifications, modifier = Modifier.offset(x = 12.dp))
+                            }
                             Spacer(Modifier.height(Spacing.lg))
                             Text(
                                 state.userName?.let { stringResource(R.string.explore_greeting_named, it) }

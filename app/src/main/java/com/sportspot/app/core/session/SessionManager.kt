@@ -28,6 +28,11 @@ class SessionManager @Inject constructor(private val tokenStore: TokenStore) {
 
     val currentUser: User? get() = (state.value as? SessionState.SignedIn)?.user
 
+    private val _sessionStarts = MutableStateFlow(0)
+
+    /** Counts sign-ins (including the new session after a password change), for push registration. */
+    val sessionStarts: StateFlow<Int> = _sessionStarts.asStateFlow()
+
     init {
         scope.launch {
             val stored = tokenStore.load()
@@ -38,6 +43,7 @@ class SessionManager @Inject constructor(private val tokenStore: TokenStore) {
     suspend fun signIn(tokens: AuthTokens) {
         tokenStore.save(StoredSession(tokens.accessToken, tokens.refreshToken, tokens.user))
         _state.value = SessionState.SignedIn(tokens.user)
+        _sessionStarts.value += 1
     }
 
     /** Called by the authenticator after a silent token refresh. */

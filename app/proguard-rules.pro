@@ -15,6 +15,9 @@
 -if interface * { @retrofit2.http.* <methods>; }
 -keep,allowobfuscation interface <1>
 
+# Read at runtime by IntegrityInterceptor from the Retrofit method
+-keep @interface com.sportspot.app.core.integrity.RequiresIntegrity
+
 # Strip verbose logging in release
 -assumenosideeffects class android.util.Log {
     public static *** d(...);

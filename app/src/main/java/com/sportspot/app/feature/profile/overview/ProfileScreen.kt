@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.MailOutline
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -55,6 +56,7 @@ fun ProfileScreen(
     onRegisterVenue: () -> Unit,
     onEditProfile: () -> Unit,
     onAccountSecurity: () -> Unit,
+    onNotifications: () -> Unit,
     onVerifyEmail: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
@@ -118,6 +120,12 @@ fun ProfileScreen(
         }
 
         SettingsGroup(title = stringResource(R.string.profile_section_app)) {
+            SettingsRow(
+                icon = Icons.Outlined.Notifications,
+                title = stringResource(R.string.notif_settings_title),
+                subtitle = stringResource(R.string.notif_settings_row_hint),
+                onClick = onNotifications,
+            )
             if (openLanguage != null) {
                 SettingsRow(
                     icon = Icons.Outlined.Language,

@@ -109,6 +109,7 @@ data class LeagueDetail(
     val completedCount: Int,
     val canStartKnockout: Boolean,
     val knockoutStarted: Boolean,
+    val isFollowing: Boolean = false,
 ) {
     fun setting(key: String): Int? = settings[key]?.jsonPrimitive?.intOrNull
     fun settingText(key: String): String? = settings[key]?.jsonPrimitive?.content
@@ -157,6 +158,7 @@ data class TeamDetail(
     val players: List<LeaguePlayer> = emptyList(),
     val form: List<String> = emptyList(),
     val matches: List<LeagueMatch> = emptyList(),
+    val isFollowing: Boolean = false,
 ) {
     val brief: TeamBrief get() = TeamBrief(id, name, shortName, color)
 }

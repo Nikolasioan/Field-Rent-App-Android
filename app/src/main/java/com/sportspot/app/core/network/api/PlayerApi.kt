@@ -1,5 +1,6 @@
 package com.sportspot.app.core.network.api
 
+import com.sportspot.app.core.integrity.RequiresIntegrity
 import com.sportspot.app.core.model.Booking
 import com.sportspot.app.core.model.BookingCreated
 import com.sportspot.app.core.model.CompanyDetail
@@ -62,6 +63,7 @@ interface CompanyApi {
 }
 
 interface BookingApi {
+    @RequiresIntegrity
     @POST("bookings")
     suspend fun create(
         @Body body: CreateBookingRequest,
@@ -97,6 +99,7 @@ interface ReviewApi {
     @GET("companies/{id}/reviews/summary")
     suspend fun summary(@Path("id") companyId: String): ReviewSummary
 
+    @RequiresIntegrity
     @PUT("companies/{id}/reviews/mine")
     suspend fun upsert(@Path("id") companyId: String, @Body body: ReviewRequest): Review
 

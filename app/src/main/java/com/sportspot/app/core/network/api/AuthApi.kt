@@ -1,5 +1,6 @@
 package com.sportspot.app.core.network.api
 
+import com.sportspot.app.core.integrity.RequiresIntegrity
 import com.sportspot.app.core.model.AuthTokens
 import com.sportspot.app.core.model.DeviceSession
 import com.sportspot.app.core.model.User
@@ -12,15 +13,19 @@ import retrofit2.http.Path
 
 interface AuthApi {
     // Sign up / sign in
+    @RequiresIntegrity
     @POST("auth/login")
     suspend fun login(@Body body: LoginRequest): AuthTokens
 
+    @RequiresIntegrity
     @POST("auth/register")
     suspend fun register(@Body body: RegisterRequest): AuthTokens
 
+    @RequiresIntegrity
     @POST("auth/google")
     suspend fun signInWithGoogle(@Body body: GoogleSignInRequest): AuthTokens
 
+    @RequiresIntegrity
     @POST("auth/facebook")
     suspend fun signInWithFacebook(@Body body: FacebookSignInRequest): AuthTokens
 
@@ -35,9 +40,11 @@ interface AuthApi {
     suspend fun resendVerification()
 
     // Forgotten password
+    @RequiresIntegrity
     @POST("auth/password/forgot")
     suspend fun forgotPassword(@Body body: ForgotPasswordRequest)
 
+    @RequiresIntegrity
     @POST("auth/password/reset")
     suspend fun resetPassword(@Body body: ResetPasswordRequest): AuthTokens
 

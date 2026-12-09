@@ -28,6 +28,49 @@ fun secret(name: String): String =
     (providers.gradleProperty(name).orNull ?: providers.environmentVariable(name).orNull ?: localProperties.getProperty(name))
         ?.trim().orEmpty()
 
+/**
+ * Firebase (push notifications) for one application id: read from app/google-services.json as
+ * downloaded from the Firebase console (register both com.sportspot.app and com.sportspot.app.debug
+ * there). No file, or no entry for this package: push notifications are simply off in that build.
+ * We read the file ourselves instead of applying the google-services plugin, so builds without it
+ * (CI, contributors) keep working.
+ */
+data class FirebaseClient(val appId: String, val apiKey: String, val projectId: String, val senderId: String)
+
+fun firebaseClient(packageName: String): FirebaseClient? {
+    val file = file("google-services.json")
+    if (!file.exists()) return null
+    @Suppress("UNCHECKED_CAST")
+    val json = groovy.json.JsonSlurper().parse(file) as Map<String, Any?>
+    val project = json["project_info"] as? Map<String, Any?> ?: return null
+    @Suppress("UNCHECKED_CAST")
+    val clients = json["client"] as? List<Map<String, Any?>> ?: return null
+    val client = clients.firstOrNull { entry ->
+        val info = entry["client_info"] as? Map<*, *>
+        (info?.get("android_client_info") as? Map<*, *>)?.get("package_name") == packageName
+    } ?: return null
+    val appId = (client["client_info"] as Map<*, *>)["mobilesdk_app_id"] as? String ?: return null
+    val apiKey = ((client["api_key"] as? List<*>)?.firstOrNull() as? Map<*, *>)?.get("current_key") as? String ?: return null
+    return FirebaseClient(
+        appId = appId,
+        apiKey = apiKey,
+        projectId = project["project_id"] as? String ?: return null,
+        senderId = project["project_number"] as? String ?: return null,
+    )
+}
+
+fun com.android.build.api.dsl.ApplicationBuildType.firebase(packageName: String) {
+    val client = firebaseClient(packageName)
+    buildConfigField("String", "FIREBASE_APP_ID", "\"${client?.appId.orEmpty()}\"")
+    buildConfigField("String", "FIREBASE_API_KEY", "\"${client?.apiKey.orEmpty()}\"")
+    buildConfigField("String", "FIREBASE_PROJECT_ID", "\"${client?.projectId.orEmpty()}\"")
+    buildConfigField("String", "FIREBASE_SENDER_ID", "\"${client?.senderId.orEmpty()}\"")
+}
+
+// Play Integrity: the Google Cloud project *number* linked in Play Console > App integrity.
+// Empty: the app sends no integrity tokens (fine while the API runs with PLAY_INTEGRITY_MODE=off).
+val cloudProjectNumber = secret("CLOUD_PROJECT_NUMBER").toLongOrNull() ?: 0L
+
 val googleWebClientId = secret("GOOGLE_WEB_CLIENT_ID")
 val facebookAppId = secret("FACEBOOK_APP_ID")
 val facebookClientToken = secret("FACEBOOK_CLIENT_TOKEN")
@@ -48,6 +91,7 @@ android {
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
         buildConfigField("String", "FACEBOOK_APP_ID", "\"$facebookAppId\"")
         buildConfigField("String", "FACEBOOK_CLIENT_TOKEN", "\"$facebookClientToken\"")
+        buildConfigField("long", "CLOUD_PROJECT_NUMBER", "${cloudProjectNumber}L")
         // Read by the Facebook SDK from the manifest.
         resValue("string", "facebook_app_id", facebookAppId)
         resValue("string", "facebook_client_token", facebookClientToken)
@@ -70,9 +114,11 @@ android {
             // 10.0.2.2 is the host machine as seen from the Android emulator.
             buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8000/api/v1/\"")
             applicationIdSuffix = ".debug"
+            firebase("com.sportspot.app.debug")
         }
         release {
             buildConfigField("String", "API_BASE_URL", "\"https://api.sportspot.app/api/v1/\"")
+            firebase("com.sportspot.app")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -150,6 +196,9 @@ dependencies {
     implementation(libs.androidx.credentials.play.services)
     implementation(libs.google.id)
     implementation(libs.facebook.login)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
+    implementation(libs.play.integrity)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

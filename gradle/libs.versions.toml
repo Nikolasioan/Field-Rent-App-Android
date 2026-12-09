@@ -22,6 +22,8 @@ playServicesLocation = "21.3.0"
 credentials = "1.6.0"
 googleId = "1.1.1"
 facebook = "19.0.1"
+firebaseBom = "35.2.0"
+playIntegrity = "1.6.0"
 junit = "4.13.2"
 robolectric = "4.18.1"
 roborazzi = "1.81.0"
@@ -63,6 +65,9 @@ androidx-credentials = { group = "androidx.credentials", name = "credentials", v
 androidx-credentials-play-services = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
 google-id = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleId" }
 facebook-login = { group = "com.facebook.android", name = "facebook-login", version.ref = "facebook" }
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
+play-integrity = { group = "com.google.android.play", name = "integrity", version.ref = "playIntegrity" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }

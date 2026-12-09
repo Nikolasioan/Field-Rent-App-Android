@@ -47,6 +47,7 @@ class ReviewsViewModel @Inject constructor(
     private val _state = MutableStateFlow(ReviewsUiState(ownerMode = route.ownerMode, signedIn = session.currentUser != null))
     val state: StateFlow<ReviewsUiState> = _state.asStateFlow()
     private var listJob: Job? = null
+    private var promptHandled = false
 
     init {
         refresh()
@@ -54,7 +55,12 @@ class ReviewsViewModel @Inject constructor(
 
     fun refresh() {
         viewModelScope.launch {
-            repository.summary(route.companyId).getOrNull()?.let { summary -> _state.update { it.copy(summary = summary) } }
+            repository.summary(route.companyId).getOrNull()?.let { summary ->
+                // Opened from the review prompt: go straight to writing, once, if a review is still possible.
+                val write = route.write && !promptHandled && summary.canReview && summary.myReview == null
+                promptHandled = true
+                _state.update { it.copy(summary = summary, editorOpen = it.editorOpen || write) }
+            }
         }
         load(refresh = true)
     }

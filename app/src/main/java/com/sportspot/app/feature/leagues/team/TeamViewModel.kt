@@ -13,6 +13,7 @@ import com.sportspot.app.core.network.ApiResult
 import com.sportspot.app.core.network.AppError
 import com.sportspot.app.core.network.api.PlayerRequest
 import com.sportspot.app.core.network.api.TeamRequest
+import com.sportspot.app.core.session.SessionManager
 import com.sportspot.app.core.ui.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -37,16 +38,18 @@ data class TeamUiState(
     val sheet: TeamSheet? = null,
     val busy: Boolean = false,
     val message: UiText? = null,
+    val canFollow: Boolean = false,
 )
 
 @HiltViewModel
 class TeamViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: LeagueRepository,
+    private val session: SessionManager,
 ) : ViewModel() {
 
     private val teamId = savedStateHandle.toRoute<LeagueTeamRoute>().teamId
-    private val _state = MutableStateFlow(TeamUiState())
+    private val _state = MutableStateFlow(TeamUiState(canFollow = session.currentUser != null))
     val state: StateFlow<TeamUiState> = _state.asStateFlow()
 
     private val _deleted = Channel<Unit>(Channel.BUFFERED)
@@ -97,6 +100,24 @@ class TeamViewModel @Inject constructor(
     }
 
     fun deletePlayer(player: LeaguePlayer) = perform(R.string.player_removed) { repository.deletePlayer(it, player.id) }
+
+    /** Optimistic: the bell flips at once and flips back if the server says no. */
+    fun toggleFollow() {
+        val team = _state.value.team ?: return
+        if (session.currentUser == null) return
+        val follow = !team.isFollowing
+        _state.update { it.copy(team = team.copy(isFollowing = follow)) }
+        viewModelScope.launch {
+            when (val result = repository.setTeamFollowed(teamId, follow)) {
+                is ApiResult.Success -> _state.update {
+                    it.copy(message = UiText.Res(if (follow) R.string.follow_team_on else R.string.follow_off))
+                }
+                is ApiResult.Failure -> _state.update { s ->
+                    s.copy(team = s.team?.copy(isFollowing = !follow), message = UiText.Error(result.error))
+                }
+            }
+        }
+    }
 
     fun deleteTeam() {
         val leagueId = _state.value.team?.leagueId ?: return
