@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.network.AppError
+import com.sportspot.app.core.ui.messageForErrorCode
 
 @Composable
 fun LoadingState(modifier: Modifier = Modifier) {
@@ -85,15 +86,15 @@ fun ErrorState(error: AppError, onRetry: () -> Unit, modifier: Modifier = Modifi
     )
 }
 
-/** Human readable message for any error. Server messages are shown as-is (they are user-facing). */
+/**
+ * Human readable message for any error: a translated message for known codes, otherwise the server's
+ * own (user-facing) message.
+ */
 @Composable
 fun errorMessage(error: AppError): String = when (error) {
     is AppError.Network -> stringResource(R.string.error_offline_message)
     is AppError.Unauthorized -> stringResource(R.string.error_session_expired)
-    is AppError.Api -> when (error.code) {
-        // Codes the app can explain better (and in the user's language) than the server's English message.
-        "email_not_verified" -> stringResource(R.string.error_email_not_verified)
-        else -> error.message.ifBlank { stringResource(R.string.error_generic_message) }
-    }
+    is AppError.Api -> messageForErrorCode(error.code)?.let { stringResource(it) }
+        ?: error.message.ifBlank { stringResource(R.string.error_generic_message) }
     is AppError.Unknown -> stringResource(R.string.error_generic_message)
 }

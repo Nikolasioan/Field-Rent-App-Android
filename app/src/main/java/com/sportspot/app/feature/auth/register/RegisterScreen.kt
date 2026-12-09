@@ -30,6 +30,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.TextButton
 import com.sportspot.app.R
 import com.sportspot.app.core.auth.SocialProvider
 import com.sportspot.app.core.auth.rememberSocialSignIn
@@ -52,6 +54,8 @@ fun RegisterScreen(
     onNeedsVerification: () -> Unit,
     onSignedIn: (SignInOutcome) -> Unit,
     onBack: () -> Unit,
+    onSignInInstead: () -> Unit,
+    onForgotPassword: () -> Unit,
     viewModel: RegisterViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -78,6 +82,8 @@ fun RegisterScreen(
             social.launch(provider)
         },
         onBack = onBack,
+        onSignInInstead = onSignInInstead,
+        onForgotPassword = onForgotPassword,
     )
 }
 
@@ -93,6 +99,8 @@ fun RegisterContent(
     onSubmit: () -> Unit,
     onSocial: (SocialProvider) -> Unit,
     onBack: () -> Unit,
+    onSignInInstead: () -> Unit = {},
+    onForgotPassword: () -> Unit = {},
 ) {
     val focus = LocalFocusManager.current
     AuthScaffold(onNavigate = onBack) {
@@ -131,6 +139,13 @@ fun RegisterContent(
                 maxLength = 254,
                 enabled = !state.busy,
             )
+            if (state.emailError == R.string.validation_email_taken) {
+                // Most often the person already signed up some time ago: offer the ways back in.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    TextButton(onClick = onSignInInstead) { Text(stringResource(R.string.register_sign_in_instead)) }
+                    TextButton(onClick = onForgotPassword) { Text(stringResource(R.string.login_forgot_password)) }
+                }
+            }
             AppTextField(
                 value = state.phone,
                 onValueChange = onPhoneChange,

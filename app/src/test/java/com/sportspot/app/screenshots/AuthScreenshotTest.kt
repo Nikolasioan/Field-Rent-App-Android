@@ -1,6 +1,7 @@
 package com.sportspot.app.screenshots
 
 import android.app.Application
+import com.sportspot.app.R
 import com.sportspot.app.core.auth.SocialProvider
 import com.sportspot.app.core.ui.UiText
 import com.sportspot.app.feature.auth.forgotpassword.ForgotPasswordContent
@@ -61,6 +62,22 @@ class AuthScreenshotTest {
         RegisterContent(
             state = RegisterUiState(isOwner = true, fullName = "Maria Papadopoulou"),
             providers = providers,
+            onOwnerChange = {},
+            onNameChange = {},
+            onEmailChange = {},
+            onPhoneChange = {},
+            onPasswordChange = {},
+            onSubmit = {},
+            onSocial = {},
+            onBack = {},
+        )
+    }
+
+    @Test
+    fun registerEmailTaken() = captureAllVariants("register_email_taken") {
+        RegisterContent(
+            state = RegisterUiState(fullName = "Maria", email = "maria@example.com", emailError = R.string.validation_email_taken),
+            providers = emptyList(),
             onOwnerChange = {},
             onNameChange = {},
             onEmailChange = {},

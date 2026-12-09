@@ -887,7 +887,7 @@
     <string name="verify_no_email">Didn\'t get it? Check your spam folder or ask for a new code.</string>
     <string name="verify_resend_in">Send a new code in %1$ds</string>
     <string name="verify_later">I\'ll do it later</string>
-    <string name="verify_invalid_code">That code is wrong or has expired.</string>
+    <string name="verify_invalid_code">That code is wrong or has expired. Check the latest email or ask for a new code.</string>
     <string name="verify_code_sent">A new code is on its way.</string>
     <string name="verify_banner_title">Confirm your email</string>
     <string name="verify_banner_message">You need a confirmed email to book, review, add venues and create leagues.</string>
@@ -939,4 +939,29 @@
     <string name="legal_privacy">Privacy Policy</string>
     <string name="legal_consent_sign_up">By signing up you accept the %1$s and the %2$s.</string>
     <string name="legal_consent_social">Signing up with Google or Facebook means you accept the %1$s and the %2$s.</string>
+
+    <!-- Sign-in and account errors (translated versions of the API's error codes) -->
+    <string name="login_invalid_credentials">Incorrect email or password.</string>
+    <string name="login_invalid_credentials_social">Incorrect email or password. If you signed up with Google or Facebook, continue with it above.</string>
+    <string name="register_sign_in_instead">Sign in instead</string>
+    <string name="error_wrong_password">That password isn\'t right.</string>
+    <string name="error_account_inactive">This account has been deleted or suspended.</string>
+    <string name="error_account_exists">You already have an account with this email. Sign in the way you usually do, then connect Facebook in Sign-in &amp; security.</string>
+    <string name="error_provider_email_missing">We couldn\'t get a confirmed email address from this account. Please sign up with your email instead.</string>
+    <string name="error_provider_token">We couldn\'t confirm this sign-in. Please try again.</string>
+    <string name="error_provider_not_configured">This sign-in option isn\'t available right now. Please use your email.</string>
+    <string name="error_provider_unavailable">The sign-in service isn\'t responding. Please try again in a moment.</string>
+    <string name="error_identity_in_use">This account is already connected to a different SportSpot account.</string>
+    <string name="error_provider_already_linked">Disconnect the account that\'s connected now first.</string>
+    <string name="error_identity_not_found">This account isn\'t connected.</string>
+    <string name="error_last_sign_in_method">Add a password first, so you can still sign in after disconnecting.</string>
+    <string name="error_sign_in_conflict">Something went wrong. Please try signing in again.</string>
+    <string name="error_code_required">Enter the code we emailed you.</string>
+    <string name="error_same_password">Your new password must be different from the current one.</string>
+    <string name="error_terms_not_accepted">Please accept the Terms of Service to create an account.</string>
+    <string name="error_rate_limited">Too many attempts. Please wait a few minutes and try again.</string>
+    <string name="error_has_upcoming_bookings">Cancel your upcoming bookings before deleting your account.</string>
+    <string name="error_has_companies">Deactivate your venues before deleting your account.</string>
+    <string name="error_session_not_found">This device is already signed out.</string>
+    <string name="error_validation">Some details aren\'t valid. Please check them and try again.</string>
 </resources>

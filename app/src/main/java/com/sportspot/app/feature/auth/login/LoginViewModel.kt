@@ -2,13 +2,16 @@ package com.sportspot.app.feature.auth.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.sportspot.app.R
 import com.sportspot.app.core.auth.SocialProvider
 import com.sportspot.app.core.auth.SocialSignInResult
 import com.sportspot.app.core.data.AuthRepository
 import com.sportspot.app.core.data.SignInOutcome
 import com.sportspot.app.core.network.ApiResult
+import com.sportspot.app.core.network.AppError
 import com.sportspot.app.core.ui.UiText
 import com.sportspot.app.feature.auth.components.Validation
+import com.sportspot.app.feature.auth.components.availableProviders
 import com.sportspot.app.feature.auth.components.failureMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -77,8 +80,19 @@ class LoginViewModel @Inject constructor(private val auth: AuthRepository) : Vie
                 _signedIn.send(result.data)
             }
             is ApiResult.Failure -> _state.update {
-                it.copy(isLoading = false, socialLoading = null, error = UiText.Error(result.error))
+                it.copy(isLoading = false, socialLoading = null, error = signInError(result.error))
             }
         }
+    }
+
+    /**
+     * The same message whether the email is unknown, the password wrong or the account has no password
+     * (signed up with Google or Facebook), so the page can't be used to find out who has an account.
+     */
+    private fun signInError(error: AppError): UiText = when {
+        error is AppError.Api && error.code == "invalid_credentials" -> UiText.Res(
+            if (availableProviders.isEmpty()) R.string.login_invalid_credentials else R.string.login_invalid_credentials_social,
+        )
+        else -> UiText.Error(error)
     }
 }
