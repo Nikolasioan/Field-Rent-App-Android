@@ -16,11 +16,16 @@ import com.sportspot.app.core.notifications.DeepLink
  * Venue-owner screens only open for owners; anything else falls back to the inbox.
  */
 fun NavHostController.openDeepLink(link: DeepLink, isOwner: Boolean) {
+    if (link == DeepLink.OwnerBookings && isOwner) {
+        navigateToTab(TopLevelDestination.OWNER_BOOKINGS) // "3 new bookings": the bookings tab
+        return
+    }
     val route: Any = when {
         link.ownerOnly && !isOwner -> NotificationsRoute
         else -> when (link) {
             is DeepLink.Booking -> BookingDetailRoute(link.bookingId)
             is DeepLink.OwnerBooking -> OwnerBookingDetailRoute(link.bookingId)
+            DeepLink.OwnerBookings -> NotificationsRoute // only reached by non-owners, handled above
             is DeepLink.Reviews -> ReviewsRoute(link.companyId, write = link.write)
             is DeepLink.OwnerReviews -> ReviewsRoute(link.companyId, ownerMode = true)
             is DeepLink.VenueEditor -> CompanyEditorRoute(link.companyId)

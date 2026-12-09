@@ -990,6 +990,10 @@
     <string name="error_validation">Some details aren\'t valid. Please check them and try again.</string>
     <!-- Notifications -->
     <string name="notifications_title">Notifications</string>
+    <string name="notifications_section_today">Today</string>
+    <string name="notifications_section_yesterday">Yesterday</string>
+    <string name="notifications_section_this_week">This week</string>
+    <string name="notifications_section_earlier">Earlier</string>
     <string name="notifications_mark_all_read">Mark all as read</string>
     <string name="notifications_empty_title">You\'re all caught up</string>
     <string name="notifications_empty_message">Booking updates, reminders and league news will show up here.</string>

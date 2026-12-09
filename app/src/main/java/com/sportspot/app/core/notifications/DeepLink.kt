@@ -10,6 +10,7 @@ import javax.inject.Singleton
 sealed interface DeepLink {
     data class Booking(val bookingId: String) : DeepLink
     data class OwnerBooking(val bookingId: String) : DeepLink
+    data object OwnerBookings : DeepLink
     data class Reviews(val companyId: String, val write: Boolean) : DeepLink
     data class OwnerReviews(val companyId: String) : DeepLink
     data class VenueEditor(val companyId: String) : DeepLink
@@ -19,7 +20,8 @@ sealed interface DeepLink {
     data object Inbox : DeepLink
 
     /** Venue-owner screens: only opened when the signed-in account manages venues. */
-    val ownerOnly: Boolean get() = this is OwnerBooking || this is OwnerReviews || this is VenueEditor
+    val ownerOnly: Boolean
+        get() = this is OwnerBooking || this == OwnerBookings || this is OwnerReviews || this is VenueEditor
 
     companion object {
         private const val SCHEME = "sportspot://"
@@ -34,6 +36,7 @@ sealed interface DeepLink {
             return when {
                 parts.size == 2 && parts[0] == "bookings" -> id(1)?.let(::Booking)
                 parts.size == 3 && parts[0] == "owner" && parts[1] == "bookings" -> id(2)?.let(::OwnerBooking)
+                path == "owner/bookings" -> OwnerBookings
                 parts.size == 3 && parts[0] == "venues" && parts[2] == "reviews" -> id(1)?.let { Reviews(it, write) }
                 parts.size == 4 && parts[0] == "owner" && parts[1] == "venues" && parts[3] == "reviews" ->
                     id(2)?.let(::OwnerReviews)

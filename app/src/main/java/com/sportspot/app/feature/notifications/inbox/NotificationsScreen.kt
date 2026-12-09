@@ -33,6 +33,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -48,6 +50,7 @@ import com.sportspot.app.core.ui.OnNearEnd
 import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.notifications.components.NotificationInvite
 import com.sportspot.app.feature.notifications.components.NotificationRow
+import java.time.Instant
 
 @Composable
 fun NotificationsScreen(
@@ -130,14 +133,28 @@ fun NotificationsContent(
                 }
                 else -> LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = Spacing.xl)) {
                     item(key = "invite") { Column(Modifier.padding(vertical = Spacing.sm)) { invite() } }
-                    items(list.items, key = { it.id }) { notification ->
-                        NotificationRow(
-                            notification = notification,
-                            time = relativeTime(notification.createdAt, nowMillis),
-                            onClick = { onOpen(notification) },
-                            modifier = Modifier.animateItem(),
-                        )
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                    inboxSections(list.items, Instant.ofEpochMilli(nowMillis)).forEach { (section, entries) ->
+                        item(key = "section:${section.name}", contentType = "section") {
+                            Text(
+                                stringResource(section.label),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .animateItem()
+                                    .semantics { heading() }
+                                    .padding(horizontal = Layout.gutter)
+                                    .padding(top = Spacing.md, bottom = Spacing.xs),
+                            )
+                        }
+                        items(entries, key = { it.id }, contentType = { "notification" }) { notification ->
+                            NotificationRow(
+                                notification = notification,
+                                time = relativeTime(notification.createdAt, nowMillis),
+                                onClick = { onOpen(notification) },
+                                modifier = Modifier.animateItem(),
+                            )
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                        }
                     }
                     if (list.isLoading) {
                         item { Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { CircularProgressIndicator() } }

@@ -13,6 +13,8 @@ data class AppNotification(
     val link: String? = null,
     val createdAt: String,
     val read: Boolean,
+    /** The tag of the phone notification for this entry, to clear it once read in the app. */
+    val tag: String? = null,
 )
 
 @Serializable
