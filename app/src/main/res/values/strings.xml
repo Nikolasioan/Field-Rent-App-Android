@@ -933,4 +933,10 @@
     <string name="field_new_email">New email</string>
     <string name="validation_email_same">This is already your email</string>
     <string name="profile_delete_message_code">Your upcoming bookings will be cancelled and your personal data removed. This can\'t be undone. We\'ll email you a code to confirm.</string>
+
+    <!-- Legal -->
+    <string name="legal_terms">Terms of Service</string>
+    <string name="legal_privacy">Privacy Policy</string>
+    <string name="legal_consent_sign_up">By signing up you accept the %1$s and the %2$s.</string>
+    <string name="legal_consent_social">Signing up with Google or Facebook means you accept the %1$s and the %2$s.</string>
 </resources>

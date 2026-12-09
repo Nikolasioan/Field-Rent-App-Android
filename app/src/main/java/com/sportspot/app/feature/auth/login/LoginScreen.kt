@@ -34,6 +34,7 @@ import com.sportspot.app.feature.auth.components.AuthHeader
 import com.sportspot.app.feature.auth.components.AuthNavIcon
 import com.sportspot.app.feature.auth.components.AuthScaffold
 import com.sportspot.app.feature.auth.components.FormError
+import com.sportspot.app.feature.auth.components.TermsNotice
 import com.sportspot.app.feature.auth.components.availableProviders
 
 @Composable
@@ -136,5 +137,7 @@ fun LoginContent(
             Text(stringResource(R.string.login_no_account), style = MaterialTheme.typography.bodyMedium)
             TextButton(onClick = onRegister) { Text(stringResource(R.string.action_create_account)) }
         }
+        // Google and Facebook can create an account from this page too.
+        if (providers.isNotEmpty()) TermsNotice(R.string.legal_consent_social, Modifier.fillMaxWidth())
     }
 }
