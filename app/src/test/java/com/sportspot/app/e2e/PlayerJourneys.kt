@@ -1,5 +1,7 @@
 package com.sportspot.app.e2e
 
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import com.sportspot.app.R
 import org.junit.Test
 import java.time.LocalDate
@@ -77,8 +79,16 @@ abstract class PlayerJourneys(private val device: E2eDevice) : E2eTest(device) {
     fun playerFollowsLeaguesAndFavorites() {
         signIn(E2eConfig.PLAYER_EMAIL)
         tab(R.string.tab_explore)
-        waitForText("Glyfada Padel Club")
-        clickDescription(str(R.string.cd_add_favorite)) // the first venue in the list
+        // Favorite Glyfada from its page (an earlier device in the same run may already have).
+        click("Glyfada Padel Club")
+        val add = str(R.string.cd_add_favorite)
+        val remove = str(R.string.cd_remove_favorite)
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasContentDescription(add) or hasContentDescription(remove)).fetchSemanticsNodes().isNotEmpty()
+        }
+        if (compose.onAllNodesWithContentDescription(add).fetchSemanticsNodes().isNotEmpty()) clickDescription(add)
+        waitForDescription(remove)
+        back()
         tab(R.string.tab_favorites)
         waitForText("Glyfada Padel Club")
         shot("favorites")

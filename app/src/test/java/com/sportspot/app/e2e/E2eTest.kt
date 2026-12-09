@@ -137,9 +137,13 @@ abstract class E2eTest(private val device: E2eDevice) {
     }
 
     protected fun clickDescription(description: String) {
-        compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty() }
+        waitForDescription(description)
         compose.onAllNodesWithContentDescription(description).onFirst().performClick()
         compose.waitForIdle()
+    }
+
+    protected fun waitForDescription(description: String) {
+        compose.waitUntil(15_000) { compose.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty() }
     }
 
     protected fun back() {
