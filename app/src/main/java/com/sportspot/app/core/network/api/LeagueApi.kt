@@ -1,0 +1,199 @@
+package com.sportspot.app.core.network.api
+
+import com.sportspot.app.core.model.LeagueDetail
+import com.sportspot.app.core.model.LeagueFormat
+import com.sportspot.app.core.model.LeagueMatch
+import com.sportspot.app.core.model.LeaguePlayer
+import com.sportspot.app.core.model.LeagueStats
+import com.sportspot.app.core.model.LeagueSummary
+import com.sportspot.app.core.model.LeagueTeam
+import com.sportspot.app.core.model.MatchDetail
+import com.sportspot.app.core.model.MatchEventType
+import com.sportspot.app.core.model.MatchStatus
+import com.sportspot.app.core.model.Page
+import com.sportspot.app.core.model.Side
+import com.sportspot.app.core.model.Sport
+import com.sportspot.app.core.model.Standings
+import com.sportspot.app.core.model.TeamDetail
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
+import retrofit2.http.Body
+import retrofit2.http.DELETE
+import retrofit2.http.GET
+import retrofit2.http.PATCH
+import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
+import retrofit2.http.Query
+
+interface LeagueApi {
+    @GET("leagues")
+    suspend fun leagues(
+        @Query("sport") sport: String? = null,
+        @Query("q") query: String? = null,
+        @Query("mine") mine: Boolean? = null,
+        @Query("company_id") companyId: String? = null,
+        @Query("page") page: Int = 1,
+        @Query("page_size") pageSize: Int = 20,
+    ): Page<LeagueSummary>
+
+    @POST("leagues")
+    suspend fun create(@Body body: LeagueCreateRequest): LeagueDetail
+
+    @GET("leagues/{id}")
+    suspend fun league(@Path("id") id: String): LeagueDetail
+
+    @PATCH("leagues/{id}")
+    suspend fun update(@Path("id") id: String, @Body body: LeagueUpdateRequest): LeagueDetail
+
+    @DELETE("leagues/{id}")
+    suspend fun delete(@Path("id") id: String)
+
+    @GET("leagues/{id}/standings")
+    suspend fun standings(@Path("id") id: String): Standings
+
+    @GET("leagues/{id}/stats")
+    suspend fun stats(@Path("id") id: String): LeagueStats
+
+    @GET("leagues/{id}/matches")
+    suspend fun matches(@Path("id") id: String, @Query("team_id") teamId: String? = null): List<LeagueMatch>
+
+    @POST("leagues/{id}/matches")
+    suspend fun createMatch(@Path("id") id: String, @Body body: MatchCreateRequest): LeagueMatch
+
+    @POST("leagues/{id}/schedule")
+    suspend fun generateSchedule(@Path("id") id: String, @Body body: ScheduleRequest): List<LeagueMatch>
+
+    @POST("leagues/{id}/knockout")
+    suspend fun startKnockout(@Path("id") id: String, @Body body: ScheduleRequest): List<LeagueMatch>
+
+    @POST("leagues/{id}/teams")
+    suspend fun addTeam(@Path("id") leagueId: String, @Body body: TeamRequest): LeagueTeam
+
+    @GET("league-teams/{id}")
+    suspend fun team(@Path("id") id: String): TeamDetail
+
+    @PATCH("league-teams/{id}")
+    suspend fun updateTeam(@Path("id") id: String, @Body body: TeamRequest): LeagueTeam
+
+    @DELETE("league-teams/{id}")
+    suspend fun deleteTeam(@Path("id") id: String)
+
+    @POST("league-teams/{id}/players")
+    suspend fun addPlayer(@Path("id") teamId: String, @Body body: PlayerRequest): LeaguePlayer
+
+    @PATCH("league-players/{id}")
+    suspend fun updatePlayer(@Path("id") id: String, @Body body: PlayerRequest): LeaguePlayer
+
+    @DELETE("league-players/{id}")
+    suspend fun deletePlayer(@Path("id") id: String)
+
+    @GET("league-matches/{id}")
+    suspend fun match(@Path("id") id: String): MatchDetail
+
+    @PATCH("league-matches/{id}")
+    suspend fun updateMatch(@Path("id") id: String, @Body body: MatchUpdateRequest): LeagueMatch
+
+    @DELETE("league-matches/{id}")
+    suspend fun deleteMatch(@Path("id") id: String)
+
+    @PUT("league-matches/{id}/result")
+    suspend fun submitResult(@Path("id") id: String, @Body body: ResultRequest): LeagueMatch
+
+    @POST("league-matches/{id}/walkover")
+    suspend fun walkover(@Path("id") id: String, @Body body: WalkoverRequest): LeagueMatch
+
+    @DELETE("league-matches/{id}/result")
+    suspend fun clearResult(@Path("id") id: String): LeagueMatch
+}
+
+@Serializable
+data class LeagueCreateRequest(
+    val name: String,
+    val season: String?,
+    val description: String?,
+    val sport: Sport,
+    val format: LeagueFormat,
+    val isPublic: Boolean,
+    val companyId: String?,
+    val timezone: String,
+    val settings: JsonObject,
+)
+
+@Serializable
+data class LeagueUpdateRequest(
+    val name: String,
+    val season: String?,
+    val description: String?,
+    val isPublic: Boolean,
+    val companyId: String?,
+    val settings: JsonObject,
+)
+
+@Serializable
+data class ScheduleRequest(
+    val startDate: String?,
+    val daysBetweenRounds: Int,
+    val kickoffTime: String?,
+    val shuffle: Boolean,
+)
+
+@Serializable
+data class TeamRequest(
+    val name: String,
+    val shortName: String?,
+    val color: String?,
+    val captainName: String?,
+    val contactPhone: String?,
+)
+
+@Serializable
+data class PlayerRequest(val name: String, val number: Int?, val position: String?)
+
+@Serializable
+data class MatchCreateRequest(
+    val homeTeamId: String,
+    val awayTeamId: String,
+    val round: Int,
+    val knockout: Boolean,
+    val scheduledAt: String?,
+    val fieldId: String?,
+    val location: String?,
+)
+
+@Serializable
+data class MatchUpdateRequest(
+    val scheduledAt: String?,
+    val fieldId: String?,
+    val location: String?,
+    val status: MatchStatus?,
+)
+
+@Serializable
+data class ScorePair(val home: Int, val away: Int)
+
+@Serializable
+data class EventRequest(
+    val type: MatchEventType,
+    val teamId: String,
+    val playerId: String?,
+    val assistPlayerId: String?,
+    val minute: Int?,
+)
+
+@Serializable
+data class PlayerStatRequest(val playerId: String, val stats: Map<String, Int>)
+
+@Serializable
+data class ResultRequest(
+    val homeScore: Int? = null,
+    val awayScore: Int? = null,
+    val periods: List<ScorePair>? = null,
+    val sets: List<ScorePair>? = null,
+    val penalties: ScorePair? = null,
+    val events: List<EventRequest> = emptyList(),
+    val playerStats: List<PlayerStatRequest> = emptyList(),
+)
+
+@Serializable
+data class WalkoverRequest(val winner: Side)

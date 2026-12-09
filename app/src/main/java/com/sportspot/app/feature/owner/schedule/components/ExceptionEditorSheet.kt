@@ -24,9 +24,9 @@ import com.sportspot.app.core.designsystem.components.textfield.AppTextField
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.UiText
 import com.sportspot.app.core.util.Formatters
-import com.sportspot.app.feature.owner.components.DateField
-import com.sportspot.app.feature.owner.components.SwitchRow
-import com.sportspot.app.feature.owner.components.TimeField
+import com.sportspot.app.core.designsystem.components.form.DateField
+import com.sportspot.app.core.designsystem.components.form.SwitchRow
+import com.sportspot.app.core.designsystem.components.form.TimeField
 import com.sportspot.app.feature.owner.schedule.ExceptionDraft
 import java.time.LocalDate
 

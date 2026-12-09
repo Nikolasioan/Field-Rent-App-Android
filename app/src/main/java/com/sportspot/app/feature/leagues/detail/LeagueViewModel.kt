@@ -1,0 +1,172 @@
+package com.sportspot.app.feature.leagues.detail
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
+import com.sportspot.app.R
+import com.sportspot.app.core.data.LeagueRepository
+import com.sportspot.app.core.model.LeagueDetail
+import com.sportspot.app.core.model.LeagueFormat
+import com.sportspot.app.core.model.LeagueMatch
+import com.sportspot.app.core.model.LeagueStats
+import com.sportspot.app.core.model.MatchStage
+import com.sportspot.app.core.model.MatchStatus
+import com.sportspot.app.core.model.Standings
+import com.sportspot.app.core.navigation.LeagueRoute
+import com.sportspot.app.core.network.ApiResult
+import com.sportspot.app.core.network.AppError
+import com.sportspot.app.core.network.api.MatchCreateRequest
+import com.sportspot.app.core.network.api.ScheduleRequest
+import com.sportspot.app.core.network.api.TeamRequest
+import com.sportspot.app.core.network.getOrNull
+import com.sportspot.app.core.ui.UiText
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.async
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+enum class LeagueTab { TABLE, GROUPS, BRACKET, FIXTURES, STATS, TEAMS }
+
+enum class FixtureFilter { ALL, UPCOMING, RESULTS }
+
+/** Organizer sheets opened from the league page. */
+enum class LeagueSheet { ADD_TEAM, SCHEDULE, KNOCKOUT, ADD_MATCH }
+
+fun tabsFor(format: LeagueFormat): List<LeagueTab> = when (format) {
+    LeagueFormat.ROUND_ROBIN, LeagueFormat.CUSTOM -> listOf(LeagueTab.TABLE, LeagueTab.FIXTURES, LeagueTab.STATS, LeagueTab.TEAMS)
+    LeagueFormat.KNOCKOUT -> listOf(LeagueTab.BRACKET, LeagueTab.FIXTURES, LeagueTab.STATS, LeagueTab.TEAMS)
+    LeagueFormat.GROUPS_KNOCKOUT -> listOf(LeagueTab.GROUPS, LeagueTab.BRACKET, LeagueTab.FIXTURES, LeagueTab.STATS, LeagueTab.TEAMS)
+}
+
+data class LeagueUiState(
+    val league: LeagueDetail? = null,
+    val standings: Standings? = null,
+    val matches: List<LeagueMatch> = emptyList(),
+    val stats: LeagueStats? = null,
+    val tab: LeagueTab? = null,
+    val fixtureFilter: FixtureFilter = FixtureFilter.ALL,
+    val loading: Boolean = true,
+    val refreshing: Boolean = false,
+    val loadError: AppError? = null,
+    val sheet: LeagueSheet? = null,
+    val busy: Boolean = false,
+    val message: UiText? = null,
+) {
+    val tabs: List<LeagueTab> get() = league?.let { tabsFor(it.format) }.orEmpty()
+    val selectedTab: LeagueTab? get() = tab?.takeIf { it in tabs } ?: tabs.firstOrNull()
+    val knockoutMatches: List<LeagueMatch> get() = matches.filter { it.stage == MatchStage.KNOCKOUT }
+    val knockoutRounds: Int get() = knockoutMatches.maxOfOrNull { it.round } ?: 0
+
+    val visibleMatches: List<LeagueMatch>
+        get() = when (fixtureFilter) {
+            FixtureFilter.ALL -> matches
+            FixtureFilter.UPCOMING -> matches.filter { it.status == MatchStatus.SCHEDULED || it.status == MatchStatus.POSTPONED }
+            FixtureFilter.RESULTS -> matches.filter { it.status == MatchStatus.COMPLETED }.reversed()
+        }
+}
+
+@HiltViewModel
+class LeagueViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    private val repository: LeagueRepository,
+) : ViewModel() {
+
+    private val leagueId = savedStateHandle.toRoute<LeagueRoute>().leagueId
+    private val _state = MutableStateFlow(LeagueUiState())
+    val state: StateFlow<LeagueUiState> = _state.asStateFlow()
+
+    private val _deleted = Channel<Unit>(Channel.BUFFERED)
+    val deleted = _deleted.receiveAsFlow()
+
+    init {
+        load()
+        viewModelScope.launch {
+            repository.changes.filter { it == leagueId }.collect { load(silent = true) }
+        }
+    }
+
+    fun refresh() {
+        _state.update { it.copy(refreshing = true) }
+        load(silent = true)
+    }
+
+    fun load(silent: Boolean = false) {
+        if (!silent) _state.update { it.copy(loading = it.league == null, loadError = null) }
+        viewModelScope.launch {
+            val league = async { repository.league(leagueId) }
+            val standings = async { repository.standings(leagueId) }
+            val matches = async { repository.matches(leagueId) }
+            val stats = async { repository.stats(leagueId) }
+            when (val result = league.await()) {
+                is ApiResult.Success -> _state.update { s ->
+                    val detail = result.data
+                    s.copy(
+                        league = detail,
+                        standings = standings.await().getOrNull() ?: s.standings,
+                        matches = matches.await().getOrNull() ?: s.matches,
+                        stats = stats.await().getOrNull() ?: s.stats,
+                        // A new league opens where the organizer has work to do: the team list.
+                        tab = s.tab ?: if (detail.isOrganizer && !detail.hasSchedule) LeagueTab.TEAMS else null,
+                        loading = false,
+                        refreshing = false,
+                        loadError = null,
+                    )
+                }
+                is ApiResult.Failure -> _state.update {
+                    it.copy(loading = false, refreshing = false, loadError = if (it.league == null) result.error else null)
+                }
+            }
+        }
+    }
+
+    fun selectTab(tab: LeagueTab) = _state.update { it.copy(tab = tab) }
+    fun setFixtureFilter(filter: FixtureFilter) = _state.update { it.copy(fixtureFilter = filter) }
+    fun openSheet(sheet: LeagueSheet?) = _state.update { it.copy(sheet = sheet) }
+    fun messageShown() = _state.update { it.copy(message = null) }
+
+    private fun perform(success: Int, block: suspend () -> ApiResult<*>) {
+        if (_state.value.busy) return
+        _state.update { it.copy(busy = true) }
+        viewModelScope.launch {
+            when (val result = block()) {
+                is ApiResult.Success -> _state.update { it.copy(busy = false, sheet = null, message = UiText.Res(success)) }
+                is ApiResult.Failure -> _state.update { it.copy(busy = false, message = UiText.Error(result.error)) }
+            }
+        }
+    }
+
+    fun addTeam(request: TeamRequest) = perform(R.string.league_team_added) { repository.addTeam(leagueId, request) }
+
+    fun generateSchedule(request: ScheduleRequest) = perform(R.string.league_schedule_created) {
+        repository.generateSchedule(leagueId, request).also { result ->
+            if (result is ApiResult.Success) _state.update { it.copy(tab = LeagueTab.FIXTURES) }
+        }
+    }
+
+    fun startKnockout(request: ScheduleRequest) = perform(R.string.league_knockout_created) {
+        repository.startKnockout(leagueId, request).also { result ->
+            if (result is ApiResult.Success) _state.update { it.copy(tab = LeagueTab.BRACKET) }
+        }
+    }
+
+    fun createMatch(request: MatchCreateRequest) = perform(R.string.league_match_added) { repository.createMatch(leagueId, request) }
+
+    fun deleteLeague() {
+        if (_state.value.busy) return
+        _state.update { it.copy(busy = true) }
+        viewModelScope.launch {
+            when (val result = repository.delete(leagueId)) {
+                is ApiResult.Success -> _deleted.trySend(Unit)
+                is ApiResult.Failure -> _state.update { it.copy(busy = false, message = UiText.Error(result.error)) }
+            }
+        }
+    }
+}

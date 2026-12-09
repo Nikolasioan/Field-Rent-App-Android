@@ -28,6 +28,7 @@ import com.sportspot.app.core.session.SessionManager
 import com.sportspot.app.core.session.SessionState
 import com.sportspot.app.navigation.graphs.accountGraph
 import com.sportspot.app.navigation.graphs.authGraph
+import com.sportspot.app.navigation.graphs.leagueGraph
 import com.sportspot.app.navigation.graphs.ownerGraph
 import com.sportspot.app.navigation.graphs.playerGraph
 
@@ -78,6 +79,7 @@ fun SportSpotApp(session: SessionManager) {
                 authGraph(navController)
                 playerGraph(navController, isSignedIn)
                 accountGraph(navController)
+                leagueGraph(navController, isSignedIn)
                 if (mode == AppMode.OWNER) ownerGraph(navController)
             }
         }

@@ -1,4 +1,4 @@
-package com.sportspot.app.feature.owner.components
+package com.sportspot.app.core.designsystem.components.form
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

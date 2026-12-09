@@ -1,0 +1,99 @@
+package com.sportspot.app.feature.leagues.list
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.sportspot.app.core.data.LeagueRepository
+import com.sportspot.app.core.model.LeagueSummary
+import com.sportspot.app.core.model.Sport
+import com.sportspot.app.core.session.SessionManager
+import com.sportspot.app.core.session.SessionState
+import com.sportspot.app.core.ui.PagedState
+import com.sportspot.app.core.ui.load
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+enum class LeaguesTab { DISCOVER, MINE }
+
+data class LeaguesUiState(
+    val tab: LeaguesTab = LeaguesTab.DISCOVER,
+    val query: String = "",
+    val sport: Sport? = null,
+    val signedIn: Boolean = false,
+    val list: PagedState<LeagueSummary> = PagedState(),
+)
+
+@HiltViewModel
+class LeaguesViewModel @Inject constructor(
+    private val repository: LeagueRepository,
+    private val session: SessionManager,
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(LeaguesUiState())
+    val state: StateFlow<LeaguesUiState> = _state.asStateFlow()
+    private var loadJob: Job? = null
+    private var searchJob: Job? = null
+
+    init {
+        viewModelScope.launch {
+            session.state.collect { s ->
+                val signedIn = s is SessionState.SignedIn
+                if (signedIn != _state.value.signedIn) {
+                    _state.update { it.copy(signedIn = signedIn) }
+                    refresh()
+                }
+            }
+        }
+        viewModelScope.launch {
+            // A league created, renamed or deleted elsewhere shows up here straight away.
+            repository.changes.collect { refresh() }
+        }
+        refresh()
+    }
+
+    fun selectTab(tab: LeaguesTab) {
+        if (tab == _state.value.tab) return
+        _state.update { it.copy(tab = tab, list = PagedState()) }
+        refresh()
+    }
+
+    fun selectSport(sport: Sport?) {
+        _state.update { it.copy(sport = sport) }
+        refresh()
+    }
+
+    fun search(query: String) {
+        _state.update { it.copy(query = query) }
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            delay(SEARCH_DEBOUNCE_MS)
+            refresh()
+        }
+    }
+
+    fun refresh() = load(refresh = true)
+    fun loadMore() = load(refresh = false)
+
+    private fun load(refresh: Boolean) {
+        val s = _state.value
+        if (s.tab == LeaguesTab.MINE && !s.signedIn) return
+        if (refresh) loadJob?.cancel() else if (loadJob?.isActive == true) return
+        val current = if (refresh) s.list.copy(isLoading = false) else s.list
+        loadJob = viewModelScope.launch {
+            current.load(
+                refresh,
+                { page -> repository.leagues(page, s.sport, s.query, mine = s.tab == LeaguesTab.MINE) },
+            ) { list -> _state.update { it.copy(list = list) } }
+        }
+    }
+
+    private companion object {
+        const val SEARCH_DEBOUNCE_MS = 350L
+    }
+}

@@ -45,3 +45,11 @@ data class CheckoutRoute(
 @Serializable data class FieldEditorRoute(val companyId: String, val fieldId: String? = null)
 @Serializable data class ScheduleRoute(val fieldId: String, val companyId: String)
 @Serializable data class OwnerBookingDetailRoute(val bookingId: String)
+
+// Leagues (both roles)
+@Serializable data object LeaguesRoute
+@Serializable data class LeagueRoute(val leagueId: String)
+@Serializable data class LeagueEditorRoute(val leagueId: String? = null)
+@Serializable data class LeagueTeamRoute(val teamId: String)
+@Serializable data class LeagueMatchRoute(val matchId: String)
+@Serializable data class ResultEntryRoute(val matchId: String)

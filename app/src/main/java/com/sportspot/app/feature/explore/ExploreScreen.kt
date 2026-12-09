@@ -45,9 +45,9 @@ import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
-import com.sportspot.app.feature.explore.components.SearchField
+import com.sportspot.app.core.designsystem.components.filter.SearchField
 import com.sportspot.app.feature.explore.components.SortMenu
-import com.sportspot.app.feature.explore.components.SportFilterRow
+import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 
 @Composable
 fun ExploreScreen(

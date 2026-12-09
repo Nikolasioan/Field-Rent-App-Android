@@ -6,6 +6,7 @@ import com.sportspot.app.core.network.TokenAuthenticator
 import com.sportspot.app.core.network.api.AuthApi
 import com.sportspot.app.core.network.api.BookingApi
 import com.sportspot.app.core.network.api.CompanyApi
+import com.sportspot.app.core.network.api.LeagueApi
 import com.sportspot.app.core.network.api.OwnerApi
 import com.sportspot.app.core.network.api.RefreshApi
 import com.sportspot.app.core.network.api.ReviewApi
@@ -101,4 +102,8 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideOwnerApi(retrofit: Retrofit): OwnerApi = retrofit.create(OwnerApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideLeagueApi(retrofit: Retrofit): LeagueApi = retrofit.create(LeagueApi::class.java)
 }

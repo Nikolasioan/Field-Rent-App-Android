@@ -1,4 +1,4 @@
-package com.sportspot.app.feature.explore.components
+package com.sportspot.app.core.designsystem.components.filter
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues

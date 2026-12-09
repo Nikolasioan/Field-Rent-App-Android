@@ -6,7 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabsIntent
 
-/** Opens other apps (dialer, email, maps, browser). Never fails silently with a crash. */
+/** Opens other apps (dialer, email, maps, browser, share sheet). Never fails silently with a crash. */
 object ExternalActions {
 
     fun dial(context: Context, phone: String) =
@@ -35,6 +35,11 @@ object ExternalActions {
         if (uri.scheme != "https" && uri.scheme != "http") return
         runCatching { CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(context, uri) }
             .onFailure { launch(context, Intent(Intent.ACTION_VIEW, uri)) }
+    }
+
+    fun share(context: Context, text: String) {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+        launch(context, Intent.createChooser(send, null))
     }
 
     private fun launch(context: Context, intent: Intent): Boolean = try {

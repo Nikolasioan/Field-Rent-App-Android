@@ -50,8 +50,8 @@ import com.sportspot.app.core.designsystem.labels.label
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.Sport
 import com.sportspot.app.core.model.Surface as FieldSurface
-import com.sportspot.app.feature.owner.components.FormSection
-import com.sportspot.app.feature.owner.components.SwitchRow
+import com.sportspot.app.core.designsystem.components.form.FormSection
+import com.sportspot.app.core.designsystem.components.form.SwitchRow
 import com.sportspot.app.feature.owner.fieldeditor.components.PhotoStrip
 
 @Composable

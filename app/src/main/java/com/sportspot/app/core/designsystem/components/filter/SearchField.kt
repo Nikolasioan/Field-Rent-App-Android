@@ -1,4 +1,4 @@
-package com.sportspot.app.feature.explore.components
+package com.sportspot.app.core.designsystem.components.filter
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
@@ -20,13 +20,18 @@ import androidx.compose.ui.text.input.ImeAction
 import com.sportspot.app.R
 
 @Composable
-fun SearchField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier) {
+fun SearchField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String? = null,
+) {
     val focus = LocalFocusManager.current
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text(stringResource(R.string.explore_search_hint)) },
+        placeholder = { Text(placeholder ?: stringResource(R.string.explore_search_hint)) },
         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
         trailingIcon = if (value.isNotEmpty()) {
             {

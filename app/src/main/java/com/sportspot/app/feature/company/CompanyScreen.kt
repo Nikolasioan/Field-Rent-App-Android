@@ -58,7 +58,7 @@ import com.sportspot.app.feature.company.components.AmenityList
 import com.sportspot.app.feature.company.components.ContactActions
 import com.sportspot.app.feature.company.components.FieldCard
 import com.sportspot.app.feature.company.components.PolicyCard
-import com.sportspot.app.feature.explore.components.SportFilterRow
+import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 import com.sportspot.app.feature.reviews.components.RatingSummary
 import com.sportspot.app.feature.reviews.components.ReviewItem
 

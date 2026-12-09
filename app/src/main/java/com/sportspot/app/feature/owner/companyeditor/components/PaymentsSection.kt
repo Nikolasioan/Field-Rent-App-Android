@@ -20,8 +20,8 @@ import com.sportspot.app.core.designsystem.components.button.SecondaryButton
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.designsystem.theme.SuccessColor
 import com.sportspot.app.core.designsystem.theme.WarningColor
-import com.sportspot.app.feature.owner.components.FormSection
-import com.sportspot.app.feature.owner.components.SwitchRow
+import com.sportspot.app.core.designsystem.components.form.FormSection
+import com.sportspot.app.core.designsystem.components.form.SwitchRow
 
 @Composable
 fun PaymentsSection(

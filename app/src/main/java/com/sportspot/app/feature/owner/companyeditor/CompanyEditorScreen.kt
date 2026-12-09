@@ -62,8 +62,8 @@ import com.sportspot.app.core.model.Amenity
 import com.sportspot.app.core.util.ExternalActions
 import com.sportspot.app.feature.owner.companyeditor.components.ImageHeader
 import com.sportspot.app.feature.owner.companyeditor.components.PaymentsSection
-import com.sportspot.app.feature.owner.components.FormSection
-import com.sportspot.app.feature.owner.components.SwitchRow
+import com.sportspot.app.core.designsystem.components.form.FormSection
+import com.sportspot.app.core.designsystem.components.form.SwitchRow
 
 private val CANCELLATION_OPTIONS = listOf(0, 2, 6, 12, 24, 48)
 
