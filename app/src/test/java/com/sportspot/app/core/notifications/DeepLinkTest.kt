@@ -23,6 +23,8 @@ class DeepLinkTest {
         assertEquals(DeepLink.Match(id), DeepLink.parse("sportspot://matches/$id"))
         assertEquals(DeepLink.LeagueRequests(id), DeepLink.parse("sportspot://leagues/$id/requests"))
         assertEquals(DeepLink.LeagueInvitations, DeepLink.parse("sportspot://leagues/invitations"))
+        assertEquals(DeepLink.LeagueMembers(id), DeepLink.parse("sportspot://leagues/$id/members"))
+        assertEquals(DeepLink.Leagues, DeepLink.parse("sportspot://leagues"))
         assertEquals(DeepLink.Security, DeepLink.parse("sportspot://account/security"))
         assertEquals(DeepLink.Inbox, DeepLink.parse("sportspot://notifications"))
     }
@@ -38,7 +40,8 @@ class DeepLinkTest {
             "sportspot://bookings/../../etc",
             "sportspot://admin/users",
             "sportspot://leagues/not-an-id/requests",
-            "sportspot://leagues/$id/members",
+            "sportspot://leagues/$id/settings",
+            "sportspot://leagues/not-an-id/members",
         ).forEach { assertEquals(it.toString(), DeepLink.Inbox, DeepLink.parse(it)) }
     }
 
