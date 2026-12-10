@@ -19,6 +19,7 @@ class DeepLinkTest {
         assertEquals(DeepLink.Reviews(id, write = true), DeepLink.parse("sportspot://venues/$id/reviews?write=1"))
         assertEquals(DeepLink.OwnerReviews(id), DeepLink.parse("sportspot://owner/venues/$id/reviews"))
         assertEquals(DeepLink.VenueEditor(id), DeepLink.parse("sportspot://owner/venues/$id/edit"))
+        assertEquals(DeepLink.Venue(id), DeepLink.parse("sportspot://venues/$id"))
         assertEquals(DeepLink.League(id), DeepLink.parse("sportspot://leagues/$id"))
         assertEquals(DeepLink.Match(id), DeepLink.parse("sportspot://matches/$id"))
         assertEquals(DeepLink.LeagueRequests(id), DeepLink.parse("sportspot://leagues/$id/requests"))

@@ -32,6 +32,7 @@ interface CompanyApi {
         @Query("radius_km") radiusKm: Double? = null,
         @Query("min_rating") minRating: Double? = null,
         @Query("sort") sort: String? = null,
+        @Query("deals_only") dealsOnly: Boolean? = null,
         @Query("page") page: Int = 1,
         @Query("page_size") pageSize: Int = 20,
     ): Page<CompanySummary>

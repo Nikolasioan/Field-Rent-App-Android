@@ -35,6 +35,8 @@ data class CompanyFilter(
     /** "Near me" only shows venues within this distance of [latitude], [longitude]. */
     val radiusKm: Int = NearMeRadius.DEFAULT_KM,
     val minRating: Double? = null,
+    /** Only venues with a running deal ("Deals near you"). */
+    val dealsOnly: Boolean = false,
 ) {
     val nearMe: Boolean get() = latitude != null && longitude != null
 }
@@ -56,6 +58,7 @@ class CompanyRepository @Inject constructor(private val api: CompanyApi) {
             radiusKm = if (filter.nearMe) filter.radiusKm.toDouble() else null,
             minRating = filter.minRating,
             sort = sort.apiValue,
+            dealsOnly = filter.dealsOnly.takeIf { it },
             page = page,
         )
     }

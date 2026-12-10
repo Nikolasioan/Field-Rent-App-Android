@@ -18,6 +18,8 @@ data class Slot(
     val localEnd: String,
     val priceCents: Int,
     val status: SlotStatus,
+    /** The price before a deal, when [priceCents] already has one. */
+    val originalPriceCents: Int? = null,
 )
 
 @Serializable
@@ -29,6 +31,8 @@ data class DayAvailability(
     val closed: Boolean,
     val note: String? = null,
     val slots: List<Slot>,
+    /** A deal applies only to bookings of at least this many minutes (longer than one slot). */
+    val dealMinMinutes: Int? = null,
 )
 
 @Serializable

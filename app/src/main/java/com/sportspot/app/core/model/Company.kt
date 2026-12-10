@@ -29,6 +29,8 @@ data class CompanySummary(
     val longitude: Double? = null,
     val distanceKm: Double? = null,
     val isFavorite: Boolean = false,
+    /** The venue's biggest running deal, for the "Deal" badge. */
+    val deal: Deal? = null,
     /** Only in the "Recommended" order: why the venue is suggested to this person. */
     val recommendation: Recommendation? = null,
 )
@@ -66,6 +68,7 @@ data class CompanyDetail(
     val allowOnSitePayment: Boolean,
     val onlinePaymentAvailable: Boolean,
     val fields: List<FieldInfo> = emptyList(),
+    val deals: List<Deal> = emptyList(),
     // Owner-only (present on /owner endpoints)
     val isActive: Boolean = true,
     val allowOnlinePayment: Boolean = false,

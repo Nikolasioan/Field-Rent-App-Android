@@ -14,6 +14,7 @@ import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.MarkChatUnread
+import androidx.compose.material.icons.outlined.LocalOffer
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.AddBusiness
 import androidx.compose.material.icons.outlined.Euro
@@ -50,6 +51,7 @@ import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.theme.DealText
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.designsystem.theme.StarColor
 import com.sportspot.app.core.designsystem.theme.SuccessColor
@@ -60,6 +62,7 @@ import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.auth.components.VerifyEmailBanner
 import com.sportspot.app.feature.owner.components.CompanySwitcher
 import com.sportspot.app.feature.owner.dashboard.components.ActionRow
+import com.sportspot.app.feature.owner.insights.components.PromotionLinks
 import com.sportspot.app.feature.owner.dashboard.components.UnpaidSheet
 import com.sportspot.app.feature.owner.insights.InsightsContent
 import com.sportspot.app.feature.owner.insights.InsightsViewModel
@@ -76,6 +79,7 @@ fun OwnerDashboardScreen(
     onVerifyEmail: () -> Unit,
     onNotifications: () -> Unit,
     onNewBooking: (companyId: String) -> Unit,
+    promotions: PromotionLinks,
     viewModel: OwnerDashboardViewModel = hiltViewModel(),
     insightsViewModel: InsightsViewModel = hiltViewModel(),
 ) {
@@ -119,6 +123,7 @@ fun OwnerDashboardScreen(
                         viewModel = insightsViewModel,
                         onOpenReviews = onReviews,
                         onOpenUnpaid = viewModel::openUnpaid,
+                        promotionsCard = promotions.card,
                     )
                     DashboardView.TODAY -> PullToRefreshBox(
                         isRefreshing = state.refreshing,
@@ -167,6 +172,16 @@ fun OwnerDashboardScreen(
                                         text = stringResource(R.string.owner_new_booking),
                                         onClick = { onNewBooking(company.id) },
                                         icon = Icons.Outlined.Add,
+                                    )
+                                }
+                                item(key = "promotions") {
+                                    ActionRow(
+                                        icon = Icons.Outlined.LocalOffer,
+                                        tint = DealText,
+                                        title = stringResource(R.string.promo_title),
+                                        subtitle = stringResource(R.string.dashboard_promotions_hint),
+                                        onClick = { promotions.onOpenAll(company.id) },
+                                        modifier = Modifier.padding(top = Spacing.sm),
                                     )
                                 }
                             }

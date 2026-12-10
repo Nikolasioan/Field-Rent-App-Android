@@ -36,6 +36,7 @@ class BookingRepository @Inject constructor(private val api: BookingApi) {
         notes: String?,
         contactPhone: String?,
         idempotencyKey: String,
+        promoCode: String? = null,
     ): ApiResult<BookingCreated> = apiCall {
         api.create(
             CreateBookingRequest(
@@ -45,6 +46,7 @@ class BookingRepository @Inject constructor(private val api: BookingApi) {
                 paymentMethod = paymentMethod,
                 notes = notes?.trim()?.ifBlank { null },
                 contactPhone = contactPhone?.trim()?.ifBlank { null },
+                promoCode = promoCode?.trim()?.ifBlank { null },
             ),
             idempotencyKey,
         ).also { _changes.tryEmit(Unit) }

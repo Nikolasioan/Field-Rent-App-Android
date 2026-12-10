@@ -40,6 +40,10 @@ enum class NotificationCategory(
         "reviews", R.string.notif_cat_reviews, R.string.notif_cat_reviews_desc,
         NotificationManager.IMPORTANCE_LOW, ChannelGroup.PLAYING, NotificationCompat.CATEGORY_SOCIAL,
     ),
+    DEALS(
+        "deals", R.string.notif_cat_deals, R.string.notif_cat_deals_desc,
+        NotificationManager.IMPORTANCE_LOW, ChannelGroup.PLAYING, NotificationCompat.CATEGORY_PROMO,
+    ),
     VENUE_BOOKINGS(
         "venue_bookings", R.string.notif_cat_venue_bookings, R.string.notif_cat_venue_bookings_desc,
         NotificationManager.IMPORTANCE_HIGH, ChannelGroup.VENUES, NotificationCompat.CATEGORY_EVENT,

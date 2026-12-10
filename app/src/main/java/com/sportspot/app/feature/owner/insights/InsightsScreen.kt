@@ -15,12 +15,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.feature.owner.insights.components.PromotionLinks
 
 /** Insights for one venue and period on their own page, e.g. from the Monday summary notification. */
 @Composable
 fun InsightsScreen(
     onBack: () -> Unit,
     onOpenReviews: (companyId: String) -> Unit,
+    promotions: PromotionLinks,
     viewModel: InsightsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -39,6 +41,7 @@ fun InsightsScreen(
             viewModel = viewModel,
             onOpenReviews = onOpenReviews,
             onOpenUnpaid = null,
+            promotionsCard = promotions.card,
             modifier = Modifier.padding(padding),
         )
     }

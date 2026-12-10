@@ -91,6 +91,35 @@ data class CreateBookingRequest(
     val paymentMethod: PaymentMethod,
     val notes: String?,
     val contactPhone: String?,
+    /** A discount code typed at checkout. The server works out the price either way. */
+    val promoCode: String? = null,
+)
+
+@Serializable
+data class QuoteRequest(
+    val fieldId: String,
+    val startAt: String,
+    val slotCount: Int,
+    val promoCode: String?,
+)
+
+@Serializable
+data class PromotionRequest(
+    val kind: com.sportspot.app.core.model.PromotionKind,
+    val name: String,
+    val code: String?,
+    val discountType: com.sportspot.app.core.model.DiscountType,
+    val discountValue: Int,
+    val startsOn: String,
+    val endsOn: String?,
+    val weekdays: List<Int>?,
+    val startTime: String?,
+    val endTime: String?,
+    val fieldIds: List<String>?,
+    val maxUses: Int?,
+    val oncePerPlayer: Boolean,
+    val newCustomersOnly: Boolean,
+    val minMinutes: Int?,
 )
 
 @Serializable

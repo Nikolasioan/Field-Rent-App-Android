@@ -61,6 +61,7 @@ import com.sportspot.app.core.designsystem.layout.cardRows
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
 import com.sportspot.app.feature.auth.components.VerifyEmailBanner
+import com.sportspot.app.feature.explore.components.DealsRow
 import com.sportspot.app.feature.explore.components.NearMeChip
 import com.sportspot.app.feature.explore.components.SortMenu
 
@@ -180,6 +181,15 @@ fun ExploreScreen(
                                 modifier = Modifier.padding(horizontal = Layout.gutter),
                             )
                         }
+                    }
+                }
+                if (state.showDeals) {
+                    item(key = "deals") {
+                        DealsRow(
+                            deals = state.deals,
+                            onCompanyClick = onCompanyClick,
+                            onToggleFavorite = viewModel::toggleFavorite,
+                        )
                     }
                 }
                 when {

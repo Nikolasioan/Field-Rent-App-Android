@@ -85,6 +85,9 @@ data class Booking(
     val paymentMethod: PaymentMethod,
     val paymentStatus: PaymentStatus,
     val priceCents: Int,
+    /** Taken off by a promotion: the price before it was priceCents + discountCents. */
+    val discountCents: Int = 0,
+    val promotion: BookingPromotion? = null,
     val currency: String,
     val startAt: String,
     val endAt: String,

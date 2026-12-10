@@ -52,6 +52,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
+import com.sportspot.app.core.designsystem.components.promotion.PriceBreakdown
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
@@ -61,6 +62,7 @@ import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.PaymentMethod
 import com.sportspot.app.core.util.Formatters
+import com.sportspot.app.feature.booking.checkout.components.PromoCodeBox
 import com.sportspot.app.feature.payment.rememberStripePayment
 
 @Composable
@@ -99,7 +101,10 @@ fun CheckoutScreen(onBack: () -> Unit, onBooked: (String) -> Unit, viewModel: Ch
                             text = when {
                                 state.pendingBooking != null -> stringResource(R.string.checkout_complete_payment)
                                 state.paymentMethod == PaymentMethod.ONLINE ->
-                                    stringResource(R.string.checkout_pay, Formatters.money(viewModel.route.priceCents, company.currency))
+                                    stringResource(
+                                        R.string.checkout_pay,
+                                        Formatters.money(state.quote?.priceCents ?: viewModel.route.priceCents, company.currency),
+                                    )
                                 else -> stringResource(R.string.checkout_confirm)
                             },
                             onClick = viewModel::confirm,
@@ -141,16 +146,30 @@ fun CheckoutScreen(onBack: () -> Unit, onBooked: (String) -> Unit, viewModel: Ch
                                 Formatters.duration(Formatters.durationMinutes(route.startAt, route.endAt)),
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(R.string.checkout_total), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                            Text(
-                                Formatters.money(route.priceCents, company.currency),
-                                style = MaterialTheme.typography.headlineSmall.merge(NumericStyle),
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
+                        val quote = state.quote
+                        PriceBreakdown(
+                            priceCents = quote?.priceCents ?: route.priceCents,
+                            discountCents = quote?.discountCents ?: 0,
+                            currency = company.currency,
+                            promotionName = quote?.promotion?.let { it.code ?: it.name },
+                            totalColor = MaterialTheme.colorScheme.primary,
+                        )
                     }
                 }
+
+                PromoCodeBox(
+                    open = state.codeOpen,
+                    input = state.codeInput,
+                    appliedCode = state.appliedCode,
+                    checking = state.codeChecking,
+                    error = state.codeError?.asString(),
+                    betterDealKept = state.betterDealKept,
+                    enabled = state.pendingBooking == null,
+                    onOpen = viewModel::openCode,
+                    onChange = viewModel::onCodeChange,
+                    onApply = viewModel::applyCode,
+                    onRemove = viewModel::removeCode,
+                )
 
                 SectionHeader(stringResource(R.string.checkout_payment_method))
                 Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {

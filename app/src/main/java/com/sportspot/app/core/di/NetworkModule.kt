@@ -10,6 +10,7 @@ import com.sportspot.app.core.network.api.CompanyApi
 import com.sportspot.app.core.network.api.LeagueApi
 import com.sportspot.app.core.network.api.NotificationApi
 import com.sportspot.app.core.network.api.OwnerApi
+import com.sportspot.app.core.network.api.PromotionApi
 import com.sportspot.app.core.network.api.RefreshApi
 import com.sportspot.app.core.network.api.ReviewApi
 import dagger.Module
@@ -109,6 +110,10 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideOwnerApi(retrofit: Retrofit): OwnerApi = retrofit.create(OwnerApi::class.java)
+
+    @Provides
+    @Singleton
+    fun providePromotionApi(retrofit: Retrofit): PromotionApi = retrofit.create(PromotionApi::class.java)
 
     @Provides
     @Singleton

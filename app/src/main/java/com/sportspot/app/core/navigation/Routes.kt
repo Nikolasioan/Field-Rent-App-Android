@@ -60,6 +60,12 @@ data class CheckoutRoute(
 /** A phone or walk-in booking entered by the venue. [date] is an ISO local date. */
 @Serializable data class OwnerNewBookingRoute(val companyId: String, val fieldId: String? = null, val date: String? = null)
 
+/** A venue's deals and discount codes. */
+@Serializable data class OwnerPromotionsRoute(val companyId: String)
+@Serializable data class PromotionEditorRoute(val companyId: String, val promotionId: String? = null)
+/** One promotion and what it did for the venue. */
+@Serializable data class PromotionDetailRoute(val promotionId: String)
+
 // Leagues (both roles)
 @Serializable data object LeaguesRoute
 @Serializable data class LeagueRoute(val leagueId: String)
