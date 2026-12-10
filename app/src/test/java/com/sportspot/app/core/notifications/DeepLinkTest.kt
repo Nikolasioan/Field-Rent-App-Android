@@ -13,12 +13,15 @@ class DeepLinkTest {
     fun `parses every link the server sends`() {
         assertEquals(DeepLink.Booking(id), DeepLink.parse("sportspot://bookings/$id"))
         assertEquals(DeepLink.OwnerBooking(id), DeepLink.parse("sportspot://owner/bookings/$id"))
+        assertEquals(DeepLink.OwnerBookings, DeepLink.parse("sportspot://owner/bookings"))
         assertEquals(DeepLink.Reviews(id, write = false), DeepLink.parse("sportspot://venues/$id/reviews"))
         assertEquals(DeepLink.Reviews(id, write = true), DeepLink.parse("sportspot://venues/$id/reviews?write=1"))
         assertEquals(DeepLink.OwnerReviews(id), DeepLink.parse("sportspot://owner/venues/$id/reviews"))
         assertEquals(DeepLink.VenueEditor(id), DeepLink.parse("sportspot://owner/venues/$id/edit"))
         assertEquals(DeepLink.League(id), DeepLink.parse("sportspot://leagues/$id"))
         assertEquals(DeepLink.Match(id), DeepLink.parse("sportspot://matches/$id"))
+        assertEquals(DeepLink.LeagueRequests(id), DeepLink.parse("sportspot://leagues/$id/requests"))
+        assertEquals(DeepLink.LeagueInvitations, DeepLink.parse("sportspot://leagues/invitations"))
         assertEquals(DeepLink.Security, DeepLink.parse("sportspot://account/security"))
         assertEquals(DeepLink.Inbox, DeepLink.parse("sportspot://notifications"))
     }
@@ -33,6 +36,8 @@ class DeepLinkTest {
             "sportspot://bookings/$id/extra",
             "sportspot://bookings/../../etc",
             "sportspot://admin/users",
+            "sportspot://leagues/not-an-id/requests",
+            "sportspot://leagues/$id/members",
         ).forEach { assertEquals(it.toString(), DeepLink.Inbox, DeepLink.parse(it)) }
     }
 
@@ -40,6 +45,7 @@ class DeepLinkTest {
     fun `owner screens are marked owner only`() {
         assertTrue(DeepLink.OwnerBooking(id).ownerOnly)
         assertTrue(DeepLink.VenueEditor(id).ownerOnly)
+        assertTrue(DeepLink.OwnerBookings.ownerOnly)
         assertFalse(DeepLink.Booking(id).ownerOnly)
         assertFalse(DeepLink.Security.ownerOnly)
     }

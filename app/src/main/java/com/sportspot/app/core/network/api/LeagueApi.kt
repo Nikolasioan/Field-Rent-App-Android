@@ -1,6 +1,15 @@
 package com.sportspot.app.core.network.api
 
+import com.sportspot.app.core.model.InviteCode
+import com.sportspot.app.core.model.JoinRequest
+import com.sportspot.app.core.model.JoinRequestBrief
+import com.sportspot.app.core.model.JoinRequestPlayer
 import com.sportspot.app.core.model.LeagueDetail
+import com.sportspot.app.core.model.LeagueInvitation
+import com.sportspot.app.core.model.LeagueMembers
+import com.sportspot.app.core.model.LeagueRole
+import com.sportspot.app.core.model.LeaguePreview
+import com.sportspot.app.core.model.SentInvite
 import com.sportspot.app.core.model.LeagueFormat
 import com.sportspot.app.core.model.LeagueMatch
 import com.sportspot.app.core.model.LeaguePlayer
@@ -117,7 +126,95 @@ interface LeagueApi {
 
     @DELETE("league-matches/{id}/result")
     suspend fun clearResult(@Path("id") id: String): LeagueMatch
+
+    // ------------------------------------------------------------ joining
+
+    @PATCH("leagues/{id}")
+    suspend fun setAcceptsRequests(@Path("id") id: String, @Body body: JoinSettingsRequest): LeagueDetail
+
+    @POST("leagues/{id}/join-requests")
+    suspend fun requestToJoin(@Path("id") id: String, @Body body: JoinRequestCreate): JoinRequestBrief
+
+    @GET("leagues/{id}/join-requests")
+    suspend fun joinRequests(@Path("id") id: String, @Query("status") status: String = "pending"): List<JoinRequest>
+
+    @POST("league-join-requests/{id}/approve")
+    suspend fun approveRequest(@Path("id") id: String): JoinRequestBrief
+
+    @POST("league-join-requests/{id}/decline")
+    suspend fun declineRequest(@Path("id") id: String, @Body body: DeclineRequest): JoinRequestBrief
+
+    @DELETE("league-join-requests/{id}")
+    suspend fun withdrawRequest(@Path("id") id: String)
+
+    @GET("leagues/{id}/members")
+    suspend fun members(@Path("id") id: String): LeagueMembers
+
+    @POST("leagues/{id}/invites")
+    suspend fun invite(@Path("id") id: String, @Body body: InviteRequest): SentInvite
+
+    @DELETE("league-invites/{id}")
+    suspend fun cancelInvite(@Path("id") id: String)
+
+    @PATCH("leagues/{id}/members/{userId}")
+    suspend fun changeRole(@Path("id") id: String, @Path("userId") userId: String, @Body body: RoleChangeRequest)
+
+    @DELETE("leagues/{id}/members/{userId}")
+    suspend fun removeMember(@Path("id") id: String, @Path("userId") userId: String)
+
+    @DELETE("leagues/{id}/membership")
+    suspend fun leave(@Path("id") id: String)
+
+    @POST("leagues/{id}/invite-code")
+    suspend fun resetInviteCode(@Path("id") id: String): InviteCode
+
+    @DELETE("leagues/{id}/invite-code")
+    suspend fun disableInviteCode(@Path("id") id: String): InviteCode
+
+    @GET("league-invites")
+    suspend fun myInvitations(): List<LeagueInvitation>
+
+    @POST("league-invites/{id}/accept")
+    suspend fun acceptInvitation(@Path("id") id: String): LeagueDetail
+
+    @POST("league-invites/{id}/decline")
+    suspend fun declineInvitation(@Path("id") id: String)
+
+    @POST("league-invites/code/preview")
+    suspend fun previewCode(@Body body: CodeRequest): LeaguePreview
+
+    @POST("league-invites/code/join")
+    suspend fun joinByCode(@Body body: CodeRequest): LeagueDetail
 }
+
+@Serializable
+data class JoinSettingsRequest(val acceptsRequests: Boolean)
+
+@Serializable
+data class JoinRequestCreate(
+    val teamName: String,
+    val shortName: String?,
+    val color: String?,
+    val contactPhone: String?,
+    val message: String?,
+    val players: List<JoinRequestPlayer>,
+)
+
+@Serializable
+data class DeclineRequest(val reason: String?)
+
+@Serializable
+data class InviteRequest(
+    /** Someone new, by email... */
+    val email: String? = null,
+    /** ...or someone already in the league, by id (to make them a coordinator). */
+    val userId: String? = null,
+    val role: LeagueRole = LeagueRole.MEMBER,
+)
+
+/** Lowering a role: stepping down, or a main coordinator taking a coordinator's role away. */
+@Serializable
+data class RoleChangeRequest(val role: LeagueRole)
 
 @Serializable
 data class LeagueCreateRequest(

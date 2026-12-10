@@ -204,8 +204,8 @@ private fun TeamContent(
         item(key = "players-title") {
             SectionHeader(
                 title = stringResource(R.string.team_players),
-                actionLabel = if (team.isOrganizer) stringResource(R.string.player_add) else null,
-                onAction = if (team.isOrganizer) onAddPlayer else null,
+                actionLabel = if (team.canEditPlayers) stringResource(R.string.player_add) else null,
+                onAction = if (team.canEditPlayers) onAddPlayer else null,
                 modifier = Modifier.padding(horizontal = Layout.gutter),
             )
         }
@@ -220,14 +220,14 @@ private fun TeamContent(
                         Icon(Icons.Outlined.PersonAdd, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.width(Spacing.md))
                         Text(
-                            stringResource(if (team.isOrganizer) R.string.team_no_players_organizer else R.string.team_no_players),
+                            stringResource(if (team.canEditPlayers) R.string.team_no_players_organizer else R.string.team_no_players),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
                 team.players.forEachIndexed { index, player ->
-                    PlayerRow(player, team.sport, color, onClick = if (team.isOrganizer) ({ onPlayerClick(player) }) else null)
+                    PlayerRow(player, team.sport, color, onClick = if (team.canEditPlayers) ({ onPlayerClick(player) }) else null)
                     if (index < team.players.lastIndex) {
                         HorizontalDivider(Modifier.padding(start = 64.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                     }

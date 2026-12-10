@@ -65,6 +65,15 @@ class AppNotifier @Inject constructor(@ApplicationContext private val context: C
         )
     }
 
+    /** Read in the app: take it off the phone's notification shade too. */
+    fun dismiss(tag: String, category: String) {
+        manager.cancel(tag, NOTIFICATION_ID)
+        NotificationCategory.from(category)?.let(::updateGroupSummary)
+    }
+
+    /** Everything was marked read in the app. */
+    fun dismissAll() = manager.cancelAll()
+
     /** Once a category has two or more notifications, a summary keeps them tidy in the shade. */
     private fun updateGroupSummary(category: NotificationCategory) {
         val system = context.getSystemService(NotificationManager::class.java) ?: return

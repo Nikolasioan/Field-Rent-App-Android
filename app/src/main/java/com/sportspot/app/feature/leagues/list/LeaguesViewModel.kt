@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.sportspot.app.core.data.LeagueRepository
 import com.sportspot.app.core.model.LeagueSummary
 import com.sportspot.app.core.model.Sport
+import com.sportspot.app.core.network.getOrNull
 import com.sportspot.app.core.session.SessionManager
 import com.sportspot.app.core.session.SessionState
 import com.sportspot.app.core.ui.PagedState
@@ -27,6 +28,8 @@ data class LeaguesUiState(
     val sport: Sport? = null,
     val signedIn: Boolean = false,
     val list: PagedState<LeagueSummary> = PagedState(),
+    /** Invitations to private leagues waiting for an answer. */
+    val invitations: Int = 0,
 )
 
 @HiltViewModel
@@ -46,15 +49,15 @@ class LeaguesViewModel @Inject constructor(
                 val signedIn = s is SessionState.SignedIn
                 if (signedIn != _state.value.signedIn) {
                     _state.update { it.copy(signedIn = signedIn) }
-                    refresh()
+                    refreshAll()
                 }
             }
         }
         viewModelScope.launch {
             // A league created, renamed or deleted elsewhere shows up here straight away.
-            repository.changes.collect { refresh() }
+            repository.changes.collect { refreshAll() }
         }
-        refresh()
+        refreshAll()
     }
 
     fun selectTab(tab: LeaguesTab) {
@@ -78,6 +81,22 @@ class LeaguesViewModel @Inject constructor(
     }
 
     fun refresh() = load(refresh = true)
+
+    /** Pull to refresh: the list and the invitations. */
+    fun refreshAll() {
+        refresh()
+        loadInvitations()
+    }
+
+    private fun loadInvitations() {
+        if (!_state.value.signedIn) {
+            _state.update { it.copy(invitations = 0) }
+            return
+        }
+        viewModelScope.launch {
+            repository.myInvitations().getOrNull()?.let { list -> _state.update { it.copy(invitations = list.size) } }
+        }
+    }
     fun loadMore() = load(refresh = false)
 
     private fun load(refresh: Boolean) {

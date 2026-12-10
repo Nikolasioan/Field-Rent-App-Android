@@ -1,8 +1,10 @@
 package com.sportspot.app.core.network
 
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import retrofit2.HttpException
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
@@ -15,6 +17,8 @@ sealed interface AppError {
         val code: String,
         override val message: String,
         val fieldErrors: Map<String, String> = emptyMap(),
+        /** The raw "details" of the error, for the few codes that carry more than field errors. */
+        val details: JsonElement? = null,
     ) : AppError
 
     data object Network : AppError {
@@ -61,13 +65,21 @@ private data class ErrorEnvelope(val error: ErrorBody)
 private data class ErrorBody(
     val code: String,
     val message: String,
-    val details: kotlinx.serialization.json.JsonElement? = null,
+    val details: JsonElement? = null,
 )
 
 @Serializable
 private data class FieldError(val field: String, val message: String)
 
 private val errorJson = Json { ignoreUnknownKeys = true }
+
+/** Reads the details of an error with code [code] as [T]; null for any other error or shape. */
+fun <T> AppError.detailsOf(code: String, serializer: KSerializer<T>): T? {
+    val api = this as? AppError.Api ?: return null
+    if (api.code != code) return null
+    val details = api.details ?: return null
+    return runCatching { errorJson.decodeFromJsonElement(serializer, details) }.getOrNull()
+}
 
 private val SESSION_ERRORS = setOf("invalid_token", "unauthorized")
 
@@ -103,5 +115,5 @@ private fun parseHttpError(e: HttpException): AppError {
         envelope.error.details?.let { errorJson.decodeFromJsonElement(ListSerializer(FieldError.serializer()), it) }
             ?.associate { it.field.substringAfterLast('.') to it.message }
     }.getOrNull().orEmpty()
-    return AppError.Api(e.code(), envelope.error.code, envelope.error.message, fieldErrors)
+    return AppError.Api(e.code(), envelope.error.code, envelope.error.message, fieldErrors, envelope.error.details)
 }
