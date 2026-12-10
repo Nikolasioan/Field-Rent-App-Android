@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
+/** [unread] is the badge: notifications that arrived since the inbox was last opened. */
 data class BellState(val visible: Boolean = false, val unread: Int = 0)
 
 @HiltViewModel
@@ -20,8 +21,8 @@ class NotificationBellViewModel @Inject constructor(
     session: SessionManager,
 ) : ViewModel() {
 
-    val state: StateFlow<BellState> = combine(session.state, repository.unread) { s, unread ->
-        BellState(visible = s is SessionState.SignedIn, unread = unread)
+    val state: StateFlow<BellState> = combine(session.state, repository.badge) { s, badge ->
+        BellState(visible = s is SessionState.SignedIn, unread = badge)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), BellState())
 
     fun refresh() = repository.refreshUnread()

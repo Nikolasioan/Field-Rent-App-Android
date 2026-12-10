@@ -999,8 +999,8 @@
     <string name="notifications_empty_title">You\'re all caught up</string>
     <string name="notifications_empty_message">Booking updates, reminders and league news will show up here.</string>
     <plurals name="cd_notifications_unread">
-        <item quantity="one">Notifications, %1$d unread</item>
-        <item quantity="other">Notifications, %1$d unread</item>
+        <item quantity="one">Notifications, %1$d new</item>
+        <item quantity="other">Notifications, %1$d new</item>
     </plurals>
     <plurals name="notif_summary_count">
         <item quantity="one">%1$d new update</item>

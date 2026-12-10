@@ -35,6 +35,9 @@ interface NotificationApi {
     @POST("me/notifications/{id}/read")
     suspend fun markRead(@Path("id") id: String)
 
+    @POST("me/notifications/seen")
+    suspend fun markSeen()
+
     @POST("me/notifications/read-all")
     suspend fun markAllRead()
 }

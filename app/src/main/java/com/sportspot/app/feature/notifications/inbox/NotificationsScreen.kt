@@ -37,6 +37,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.state.EmptyState
@@ -63,6 +65,7 @@ fun NotificationsScreen(
     val snackbar = remember { SnackbarHostState() }
     val message = state.message?.asString()
     LaunchedEffect(Unit) { viewModel.open.collect(onOpen) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onVisible() }
     LaunchedEffect(message) {
         if (message != null) {
             snackbar.showSnackbar(message)
