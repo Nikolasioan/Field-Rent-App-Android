@@ -27,6 +27,21 @@ class DeepLinkTest {
         assertEquals(DeepLink.Leagues, DeepLink.parse("sportspot://leagues"))
         assertEquals(DeepLink.Security, DeepLink.parse("sportspot://account/security"))
         assertEquals(DeepLink.Inbox, DeepLink.parse("sportspot://notifications"))
+        assertEquals(
+            DeepLink.OwnerInsights(id, "week", "2026-12-07"),
+            DeepLink.parse("sportspot://owner/insights?company=$id&period=week&date=2026-12-07"),
+        )
+    }
+
+    @Test
+    fun `insights links drop anything they don't expect`() {
+        assertEquals(
+            DeepLink.OwnerInsights(id, "week", null),
+            DeepLink.parse("sportspot://owner/insights?company=$id&period=decade&date=../../x"),
+        )
+        assertEquals(DeepLink.Inbox, DeepLink.parse("sportspot://owner/insights?company=not-an-id"))
+        assertEquals(DeepLink.Inbox, DeepLink.parse("sportspot://owner/insights"))
+        assertTrue(DeepLink.OwnerInsights(id, "month", null).ownerOnly)
     }
 
     @Test

@@ -11,7 +11,7 @@ import com.sportspot.app.core.designsystem.components.form.FormSection
 import com.sportspot.app.core.designsystem.components.form.SwitchRow
 import com.sportspot.app.core.model.LeagueFormat
 import com.sportspot.app.core.model.Sport
-import com.sportspot.app.feature.leagues.components.NumberStepper
+import com.sportspot.app.core.designsystem.components.stepper.NumberStepper
 import com.sportspot.app.feature.leagues.editor.LeagueSettingsForm
 
 private val POINTS = 0..10

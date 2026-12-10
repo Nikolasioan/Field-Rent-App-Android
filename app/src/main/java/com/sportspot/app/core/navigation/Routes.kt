@@ -54,6 +54,12 @@ data class CheckoutRoute(
 @Serializable data class ScheduleRoute(val fieldId: String, val companyId: String)
 @Serializable data class OwnerBookingDetailRoute(val bookingId: String)
 
+/** A venue's insights for one period, opened from a notification. [date] is any day in the period. */
+@Serializable data class OwnerInsightsRoute(val companyId: String, val period: String = "week", val date: String? = null)
+
+/** A phone or walk-in booking entered by the venue. [date] is an ISO local date. */
+@Serializable data class OwnerNewBookingRoute(val companyId: String, val fieldId: String? = null, val date: String? = null)
+
 // Leagues (both roles)
 @Serializable data object LeaguesRoute
 @Serializable data class LeagueRoute(val leagueId: String)

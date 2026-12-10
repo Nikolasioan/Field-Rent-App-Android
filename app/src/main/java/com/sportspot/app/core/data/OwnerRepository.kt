@@ -6,7 +6,12 @@ import com.sportspot.app.core.model.AvailabilityException
 import com.sportspot.app.core.model.AvailabilityRule
 import com.sportspot.app.core.model.Booking
 import com.sportspot.app.core.model.CompanyDetail
-import com.sportspot.app.core.model.Dashboard
+import com.sportspot.app.core.model.Customer
+import com.sportspot.app.core.model.Insights
+import com.sportspot.app.core.model.InsightsPeriod
+import com.sportspot.app.core.model.SeriesCreated
+import com.sportspot.app.core.model.SeriesPreview
+import com.sportspot.app.core.model.TodaySummary
 import com.sportspot.app.core.model.DayAvailability
 import com.sportspot.app.core.model.FieldInfo
 import com.sportspot.app.core.model.Schedule
@@ -24,6 +29,9 @@ import com.sportspot.app.core.network.api.InternalNotesRequest
 import com.sportspot.app.core.network.api.OwnerApi
 import com.sportspot.app.core.network.api.OwnerBookingRequest
 import com.sportspot.app.core.network.api.OwnerCancelRequest
+import com.sportspot.app.core.network.api.CancelScope
+import com.sportspot.app.core.network.api.OwnerBookingEditRequest
+import com.sportspot.app.core.network.api.OwnerSeriesRequest
 import com.sportspot.app.core.network.api.PaymentAccountStatus
 import com.sportspot.app.core.network.api.RuleRequest
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -95,7 +103,9 @@ class OwnerRepository @Inject constructor(
         apiCall { api.setCompanyActive(id, CompanyActiveRequest(active, cancelBookings, reason?.trim()?.ifBlank { null })) }
             .onSuccess(::cache)
             .onSuccess { if (cancelBookings) _bookingChanges.tryEmit(Unit) }
-    suspend fun dashboard(companyId: String): ApiResult<Dashboard> = apiCall { api.dashboard(companyId) }
+    suspend fun today(companyId: String): ApiResult<TodaySummary> = apiCall { api.today(companyId) }
+    suspend fun insights(companyId: String, period: InsightsPeriod, date: LocalDate?, fieldId: String?): ApiResult<Insights> =
+        apiCall { api.insights(companyId, period.apiValue, date?.toString(), fieldId) }
 
     suspend fun uploadCompanyImage(companyId: String, kind: String, uri: Uri): ApiResult<CompanyDetail> {
         val part = imagePart(uri) ?: return ApiResult.Failure(AppError.Api(422, "invalid_image", ""))
@@ -142,8 +152,19 @@ class OwnerRepository @Inject constructor(
     suspend fun booking(id: String) = apiCall { api.booking(id) }
     suspend fun createBooking(fieldId: String, body: OwnerBookingRequest) =
         apiCall { api.createBooking(fieldId, body) }.onSuccess { _bookingChanges.tryEmit(Unit) }
-    suspend fun cancelBooking(id: String, reason: String) =
-        apiCall { api.cancelBooking(id, OwnerCancelRequest(reason.trim())) }.onSuccess { _bookingChanges.tryEmit(Unit) }
+    suspend fun previewSeries(fieldId: String, body: OwnerSeriesRequest): ApiResult<SeriesPreview> =
+        apiCall { api.previewSeries(fieldId, body) }
+    suspend fun createSeries(fieldId: String, body: OwnerSeriesRequest): ApiResult<SeriesCreated> =
+        apiCall { api.createSeries(fieldId, body) }.onSuccess { _bookingChanges.tryEmit(Unit) }
+    suspend fun customers(companyId: String, query: String): ApiResult<List<Customer>> =
+        apiCall { api.customers(companyId, query) }
+    suspend fun unpaidBookings(companyId: String): ApiResult<List<Booking>> = apiCall { api.unpaidBookings(companyId) }
+    suspend fun cancelBooking(id: String, reason: String, scope: CancelScope = CancelScope.THIS) =
+        apiCall { api.cancelBooking(id, OwnerCancelRequest(reason.trim(), scope)) }.onSuccess { _bookingChanges.tryEmit(Unit) }
+    suspend fun editBooking(id: String, body: OwnerBookingEditRequest) =
+        apiCall { api.editBooking(id, body) }.onSuccess { _bookingChanges.tryEmit(Unit) }
+    suspend fun setNoShow(id: String, noShow: Boolean) =
+        apiCall { if (noShow) api.markNoShow(id) else api.clearNoShow(id) }.onSuccess { _bookingChanges.tryEmit(Unit) }
     suspend fun setPaid(id: String, paid: Boolean) =
         apiCall { if (paid) api.markPaid(id) else api.markUnpaid(id) }.onSuccess { _bookingChanges.tryEmit(Unit) }
     suspend fun updateNotes(id: String, notes: String?) =

@@ -1,6 +1,5 @@
 package com.sportspot.app.feature.owner.dashboard
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,31 +11,39 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalance
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.MarkChatUnread
+import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.AddBusiness
-import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Euro
-import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.SportsSoccer
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Today
 import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.size
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
 import com.sportspot.app.feature.notifications.bell.NotificationBell
 import com.sportspot.app.core.designsystem.components.banner.AlertBanner
 import com.sportspot.app.core.designsystem.components.booking.BookingCard
+import com.sportspot.app.core.designsystem.components.button.SecondaryButton
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.stat.StatCard
 import com.sportspot.app.core.designsystem.components.state.EmptyState
@@ -48,10 +55,14 @@ import com.sportspot.app.core.designsystem.theme.StarColor
 import com.sportspot.app.core.designsystem.theme.SuccessColor
 import com.sportspot.app.core.designsystem.theme.WarningColor
 import com.sportspot.app.core.model.CompanyDetail
-import com.sportspot.app.core.model.Dashboard
+import com.sportspot.app.core.model.TodaySummary
 import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.auth.components.VerifyEmailBanner
 import com.sportspot.app.feature.owner.components.CompanySwitcher
+import com.sportspot.app.feature.owner.dashboard.components.ActionRow
+import com.sportspot.app.feature.owner.dashboard.components.UnpaidSheet
+import com.sportspot.app.feature.owner.insights.InsightsContent
+import com.sportspot.app.feature.owner.insights.InsightsViewModel
 import kotlin.math.roundToInt
 
 @Composable
@@ -64,9 +75,12 @@ fun OwnerDashboardScreen(
     onReviews: (String) -> Unit,
     onVerifyEmail: () -> Unit,
     onNotifications: () -> Unit,
+    onNewBooking: (companyId: String) -> Unit,
     viewModel: OwnerDashboardViewModel = hiltViewModel(),
+    insightsViewModel: InsightsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val insights by insightsViewModel.state.collectAsStateWithLifecycle()
     val company = state.companies.selected
 
     Column(Modifier.fillMaxSize()) {
@@ -97,39 +111,104 @@ fun OwnerDashboardScreen(
             )
             state.error != null && state.dashboard == null -> ErrorState(state.error!!, viewModel::refresh)
             company == null || state.loading && state.dashboard == null -> LoadingState()
-            else -> PullToRefreshBox(
-                isRefreshing = state.refreshing,
-                onRefresh = viewModel::refresh,
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.screen),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.md),
-                ) {
-                    item { Alerts(company, onEditVenue, onAddField) }
-                    state.dashboard?.let { stats -> item { StatsGrid(stats, onReviews = { onReviews(company.id) }) } }
-                    item {
-                        SectionHeader(
-                            title = stringResource(R.string.owner_today),
-                            actionLabel = stringResource(R.string.action_see_all),
-                            onAction = onOpenBookings,
-                            modifier = Modifier.padding(top = Spacing.sm),
-                        )
-                    }
-                    if (state.today.isEmpty()) {
-                        item {
-                            Text(
-                                stringResource(R.string.owner_today_empty),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+            else -> Column(Modifier.fillMaxSize()) {
+                ViewSwitcher(state.view, viewModel::showView)
+                when (state.view) {
+                    DashboardView.INSIGHTS -> InsightsContent(
+                        state = insights,
+                        viewModel = insightsViewModel,
+                        onOpenReviews = onReviews,
+                        onOpenUnpaid = viewModel::openUnpaid,
+                    )
+                    DashboardView.TODAY -> PullToRefreshBox(
+                        isRefreshing = state.refreshing,
+                        onRefresh = viewModel::refresh,
+                        modifier = Modifier.fillMaxSize(),
+                    ) {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(horizontal = Layout.gutter, vertical = Spacing.md),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.md),
+                        ) {
+                            item { Alerts(company, onEditVenue, onAddField) }
+                            state.dashboard?.let { stats ->
+                                item { TodayStats(stats) }
+                                item {
+                                    ToDo(
+                                        stats = stats,
+                                        onCollect = viewModel::openUnpaid,
+                                        onReviews = { onReviews(company.id) },
+                                    )
+                                }
+                            }
+                            item {
+                                SectionHeader(
+                                    title = stringResource(R.string.owner_today),
+                                    actionLabel = stringResource(R.string.action_see_all),
+                                    onAction = onOpenBookings,
+                                    modifier = Modifier.padding(top = Spacing.sm),
+                                )
+                            }
+                            if (state.today.isEmpty()) {
+                                item {
+                                    Text(
+                                        stringResource(R.string.owner_today_empty),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                            items(state.today, key = { it.id }) { booking ->
+                                BookingCard(booking, onClick = { onBookingClick(booking.id) }, showCustomer = true)
+                            }
+                            if (company.fields.any { it.isActive }) {
+                                item {
+                                    SecondaryButton(
+                                        text = stringResource(R.string.owner_new_booking),
+                                        onClick = { onNewBooking(company.id) },
+                                        icon = Icons.Outlined.Add,
+                                    )
+                                }
+                            }
                         }
                     }
-                    items(state.today, key = { it.id }) { booking ->
-                        BookingCard(booking, onClick = { onBookingClick(booking.id) }, showCustomer = true)
-                    }
                 }
+            }
+        }
+    }
+
+    if (state.unpaidOpen) {
+        UnpaidSheet(
+            bookings = state.unpaid,
+            payingId = state.payingId,
+            onDismiss = viewModel::closeUnpaid,
+            onMarkPaid = viewModel::markPaid,
+            onOpen = { id ->
+                viewModel.closeUnpaid()
+                onBookingClick(id)
+            },
+        )
+    }
+}
+
+@Composable
+private fun ViewSwitcher(view: DashboardView, onSelect: (DashboardView) -> Unit) {
+    val views = DashboardView.entries
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter).padding(bottom = Spacing.xs)) {
+        views.forEachIndexed { index, v ->
+            SegmentedButton(
+                selected = v == view,
+                onClick = { onSelect(v) },
+                shape = SegmentedButtonDefaults.itemShape(index, views.size),
+                icon = {
+                    Icon(
+                        if (v == DashboardView.TODAY) Icons.Outlined.Today else Icons.Outlined.Insights,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                },
+            ) {
+                Text(stringResource(if (v == DashboardView.TODAY) R.string.dashboard_view_today else R.string.dashboard_view_insights))
             }
         }
     }
@@ -172,55 +251,64 @@ private fun Alerts(company: CompanyDetail, onEditVenue: (String) -> Unit, onAddF
 }
 
 @Composable
-private fun StatsGrid(stats: Dashboard, onReviews: () -> Unit) {
+private fun TodayStats(stats: TodaySummary) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             StatCard(
                 label = stringResource(R.string.owner_stat_today),
                 value = stats.todayBookings.toString(),
                 icon = Icons.Outlined.Today,
+                caption = pluralStringResource(R.plurals.dashboard_next_7_days, stats.upcomingWeek, stats.upcomingWeek),
                 modifier = Modifier.weight(1f),
             )
             StatCard(
-                label = stringResource(R.string.owner_stat_week),
-                value = stats.upcomingWeek.toString(),
-                icon = Icons.Outlined.CalendarMonth,
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            StatCard(
-                label = stringResource(R.string.owner_stat_revenue),
-                value = Formatters.money(stats.revenueMonthCents, stats.currency),
+                label = stringResource(R.string.dashboard_revenue_today),
+                value = Formatters.money(stats.todayRevenueCents, stats.currency),
                 icon = Icons.Outlined.Euro,
                 accent = SuccessColor,
-                caption = pluralStringResource(R.plurals.owner_stat_bookings_month, stats.bookingsMonth, stats.bookingsMonth),
-                modifier = Modifier.weight(1f),
-            )
-            StatCard(
-                label = stringResource(R.string.owner_stat_occupancy),
-                value = "${stats.occupancyWeekPercent.roundToInt()}%",
-                icon = Icons.Outlined.PieChart,
-                caption = stringResource(R.string.owner_stat_occupancy_caption),
                 modifier = Modifier.weight(1f),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            StatCard(
+                label = stringResource(R.string.dashboard_full_today),
+                value = "${stats.todayOccupancyPercent.roundToInt()}%",
+                icon = Icons.Outlined.PieChart,
+                caption = pluralStringResource(R.plurals.dashboard_free_slots, stats.todayFreeSlots, stats.todayFreeSlots),
+                modifier = Modifier.weight(1f),
+            )
             StatCard(
                 label = stringResource(R.string.owner_stat_rating),
                 value = if (stats.ratingCount == 0) "–" else Formatters.rating(stats.ratingAvg),
                 icon = Icons.Outlined.Star,
                 accent = StarColor,
                 caption = pluralStringResource(R.plurals.reviews_count, stats.ratingCount, stats.ratingCount),
-                modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.large).clickable(onClick = onReviews),
-            )
-            StatCard(
-                label = stringResource(R.string.owner_stat_cancellations),
-                value = stats.cancellationsMonth.toString(),
-                icon = Icons.Outlined.EventBusy,
-                accent = MaterialTheme.colorScheme.error,
-                caption = stringResource(R.string.owner_stat_this_month),
                 modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+/** What needs the owner now: money to collect and reviews waiting for a reply. */
+@Composable
+private fun ToDo(stats: TodaySummary, onCollect: () -> Unit, onReviews: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        if (stats.toCollectCount > 0) {
+            ActionRow(
+                icon = Icons.Outlined.Payments,
+                tint = WarningColor,
+                title = stringResource(R.string.dashboard_to_collect, Formatters.money(stats.toCollectCents, stats.currency)),
+                subtitle = pluralStringResource(R.plurals.dashboard_to_collect_from, stats.toCollectCount, stats.toCollectCount),
+                onClick = onCollect,
+            )
+        }
+        if (stats.reviewsAwaitingReply > 0) {
+            ActionRow(
+                icon = Icons.Outlined.MarkChatUnread,
+                tint = MaterialTheme.colorScheme.primary,
+                title = pluralStringResource(R.plurals.dashboard_reviews_waiting, stats.reviewsAwaitingReply, stats.reviewsAwaitingReply),
+                subtitle = stringResource(R.string.dashboard_reviews_waiting_hint),
+                onClick = onReviews,
             )
         }
     }

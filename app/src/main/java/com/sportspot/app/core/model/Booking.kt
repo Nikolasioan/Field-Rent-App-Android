@@ -31,6 +31,14 @@ enum class CancelledBy {
     @SerialName("system") SYSTEM,
 }
 
+/** How a booking reached the venue. */
+@Serializable
+enum class BookingSource {
+    @SerialName("app") APP,
+    @SerialName("phone") PHONE,
+    @SerialName("walk_in") WALK_IN,
+}
+
 @Serializable
 enum class BookingScope(val apiValue: String) {
     UPCOMING("upcoming"),
@@ -96,6 +104,11 @@ data class Booking(
     // Owner view only
     val internalNotes: String? = null,
     val createdByCompany: Boolean = false,
+    val source: BookingSource = BookingSource.APP,
+    val seriesId: String? = null,
+    val seriesRemaining: Int = 0, // later active weeks of the same weekly series
+    val noShow: Boolean = false,
+    val canMarkNoShow: Boolean = false,
 )
 
 @Serializable
@@ -110,17 +123,4 @@ data class PaymentSheetParams(
 data class BookingCreated(
     val booking: Booking,
     val payment: PaymentSheetParams? = null,
-)
-
-@Serializable
-data class Dashboard(
-    val todayBookings: Int,
-    val upcomingWeek: Int,
-    val bookingsMonth: Int,
-    val revenueMonthCents: Int,
-    val cancellationsMonth: Int,
-    val occupancyWeekPercent: Double,
-    val currency: String,
-    val ratingAvg: Double,
-    val ratingCount: Int,
 )

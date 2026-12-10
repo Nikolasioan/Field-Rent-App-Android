@@ -1230,4 +1230,212 @@
         <item quantity="one">Ακύρωση %1$d επόμενης κράτησης;</item>
         <item quantity="other">Ακύρωση %1$d επόμενων κρατήσεων;</item>
     </plurals>
+
+    <!-- Booking sources, no-shows -->
+    <string name="source_app">Στην εφαρμογή</string>
+    <string name="source_phone">Τηλεφωνικά</string>
+    <string name="source_walk_in">Στο γήπεδο</string>
+    <string name="source_weekly">Εβδομαδιαία</string>
+    <string name="booking_no_show">Δεν ήρθε</string>
+    <string name="action_edit">Επεξεργασία</string>
+
+    <!-- New booking (phone or walk-in) -->
+    <string name="new_booking_section_time">Γήπεδο και ώρα</string>
+    <string name="new_booking_section_repeat">Επανάληψη</string>
+    <string name="new_booking_past_customers">Έχουν κλείσει ξανά εδώ</string>
+    <string name="new_booking_email_optional">Email (προαιρετικό)</string>
+    <string name="new_booking_send_confirmation">Αποστολή επιβεβαίωσης με email</string>
+    <string name="new_booking_send_confirmation_hint">Ο πελάτης λαμβάνει ημερομηνία, ώρα, τιμή και τα στοιχεία επικοινωνίας σας.</string>
+    <string name="new_booking_repeat_weekly">Κάθε εβδομάδα αυτή την ώρα</string>
+    <string name="new_booking_repeat_weekly_hint">Για σταθερές ομάδες. Κάθε εβδομάδα είναι ξεχωριστή κράτηση, οπότε μπορεί να ακυρωθεί μόνη της.</string>
+    <string name="new_booking_weeks">Αριθμός εβδομάδων</string>
+    <string name="new_booking_pick_time_first">Διάλεξε ώρα παραπάνω για να δεις ποιες εβδομάδες είναι ελεύθερες.</string>
+    <string name="new_booking_weeks_some_busy">%1$d από %2$d εβδομάδες είναι ελεύθερες</string>
+    <string name="new_booking_week_taken">Κλεισμένη</string>
+    <string name="new_booking_week_closed">Κλειστά</string>
+    <string name="new_booking_week_past">Παρελθόν</string>
+    <string name="new_booking_agreed_price">Συμφωνημένη τιμή</string>
+    <string name="new_booking_agreed_price_hint">Χρέωσε διαφορετική τιμή από τη συνηθισμένη.</string>
+    <string name="new_booking_list_price">Συνηθισμένη τιμή: %1$s</string>
+    <string name="new_booking_price">Τιμή</string>
+    <string name="new_booking_price_per_week">Τιμή ανά εβδομάδα</string>
+    <string name="new_booking_paid_hint_weekly">Σημειώνει όλες τις εβδομάδες ως πληρωμένες, για ομάδες που πληρώνουν από πριν.</string>
+    <string name="new_booking_create_weeks">Κράτηση %1$d εβδομάδων · %2$s</string>
+    <string name="new_booking_skip_confirm">Κράτηση των ελεύθερων</string>
+    <string name="new_booking_no_show_hint">Μπορείς να ζητήσεις πληρωμή από πριν.</string>
+    <plurals name="new_booking_weeks_all_free">
+        <item quantity="one">Η εβδομάδα είναι ελεύθερη</item>
+        <item quantity="other">Και οι %1$d εβδομάδες είναι ελεύθερες</item>
+    </plurals>
+    <plurals name="new_booking_skip_title">
+        <item quantity="one">%1$d εβδομάδα δεν είναι ελεύθερη</item>
+        <item quantity="other">%1$d εβδομάδες δεν είναι ελεύθερες</item>
+    </plurals>
+    <plurals name="new_booking_skip_message">
+        <item quantity="one">Να γίνει κράτηση της %1$d ελεύθερης εβδομάδας και να παραλειφθούν οι άλλες;</item>
+        <item quantity="other">Να γίνει κράτηση των %1$d ελεύθερων εβδομάδων και να παραλειφθούν οι άλλες;</item>
+    </plurals>
+    <plurals name="new_booking_no_show_warning">
+        <item quantity="one">Δεν ήρθε %1$d φορά στο παρελθόν</item>
+        <item quantity="other">Δεν ήρθε %1$d φορές στο παρελθόν</item>
+    </plurals>
+    <plurals name="customer_bookings">
+        <item quantity="one">%1$d κράτηση</item>
+        <item quantity="other">%1$d κρατήσεις</item>
+    </plurals>
+    <plurals name="customer_no_shows">
+        <item quantity="one">%1$d φορά δεν ήρθε</item>
+        <item quantity="other">%1$d φορές δεν ήρθε</item>
+    </plurals>
+
+    <!-- Owner booking details -->
+    <string name="owner_booked_by_phone">Τηλεφωνική κράτηση (καταχωρήθηκε από το γήπεδο)</string>
+    <string name="owner_booked_walk_in">Στο γήπεδο (καταχωρήθηκε από το γήπεδο)</string>
+    <string name="owner_series_last">Τελευταία εβδομάδα εβδομαδιαίας κράτησης</string>
+    <plurals name="owner_series_remaining">
+        <item quantity="one">Εβδομαδιαία κράτηση · ακόμη %1$d εβδομάδα μετά από αυτή</item>
+        <item quantity="other">Εβδομαδιαία κράτηση · ακόμη %1$d εβδομάδες μετά από αυτή</item>
+    </plurals>
+    <plurals name="owner_cancel_later_weeks">
+        <item quantity="one">Ακύρωση και της %1$d επόμενης εβδομάδας</item>
+        <item quantity="other">Ακύρωση και των %1$d επόμενων εβδομάδων</item>
+    </plurals>
+    <string name="owner_mark_no_show">Δεν ήρθε</string>
+    <string name="owner_undo_no_show">Αναίρεση «δεν ήρθε»</string>
+    <string name="owner_no_show_hint">Όσοι δεν ήρθαν εμφανίζονται δίπλα στο όνομά τους όταν τους ξανακλείσεις, και στον πίνακα ελέγχου.</string>
+    <string name="owner_no_show_marked">Σημειώθηκε ότι δεν ήρθε</string>
+    <string name="owner_edit_booking">Επεξεργασία κράτησης</string>
+    <string name="owner_edit_price_paid">Έχει ήδη πληρωθεί. Σημείωσέ τη ως απλήρωτη για να αλλάξεις την τιμή.</string>
+    <string name="owner_booking_updated">Η κράτηση ενημερώθηκε</string>
+
+    <!-- Dashboard: Today -->
+    <string name="dashboard_view_today">Σήμερα</string>
+    <string name="dashboard_view_insights">Στατιστικά</string>
+    <string name="dashboard_revenue_today">Έσοδα σήμερα</string>
+    <string name="dashboard_full_today">Πληρότητα σήμερα</string>
+    <plurals name="dashboard_next_7_days">
+        <item quantity="one">%1$d τις επόμενες 7 ημέρες</item>
+        <item quantity="other">%1$d τις επόμενες 7 ημέρες</item>
+    </plurals>
+    <plurals name="dashboard_free_slots">
+        <item quantity="one">%1$d ελεύθερη ώρα ακόμη</item>
+        <item quantity="other">%1$d ελεύθερες ώρες ακόμη</item>
+    </plurals>
+    <string name="dashboard_to_collect">%1$s προς είσπραξη</string>
+    <plurals name="dashboard_to_collect_from">
+        <item quantity="one">Από %1$d κράτηση που έγινε και δεν σημειώθηκε πληρωμένη</item>
+        <item quantity="other">Από %1$d κρατήσεις που έγιναν και δεν σημειώθηκαν πληρωμένες</item>
+    </plurals>
+    <string name="dashboard_to_collect_title">Προς είσπραξη</string>
+    <string name="dashboard_to_collect_hint">Κρατήσεις με πληρωμή στο γήπεδο των τελευταίων 90 ημερών που δεν σημειώθηκαν πληρωμένες.</string>
+    <string name="dashboard_to_collect_done">Όλα εισπράχθηκαν. Μπράβο!</string>
+    <string name="dashboard_mark_paid_short">Πληρώθηκε</string>
+    <plurals name="dashboard_reviews_waiting">
+        <item quantity="one">%1$d κριτική περιμένει απάντηση</item>
+        <item quantity="other">%1$d κριτικές περιμένουν απάντηση</item>
+    </plurals>
+    <string name="dashboard_reviews_waiting_hint">Οι απαντήσεις δείχνουν στους παίκτες ότι νοιάζεσαι.</string>
+
+    <!-- Dashboard: Insights -->
+    <string name="insights_title">Στατιστικά</string>
+    <string name="insights_period_week">Εβδομάδα</string>
+    <string name="insights_period_month">Μήνας</string>
+    <string name="insights_period_quarter">Τρίμηνο</string>
+    <string name="insights_period_year">Έτος</string>
+    <string name="insights_this_week">Αυτή την εβδομάδα</string>
+    <string name="insights_this_month">Αυτόν τον μήνα</string>
+    <string name="insights_this_quarter">Αυτό το τρίμηνο</string>
+    <string name="insights_this_year">Φέτος</string>
+    <string name="insights_week_of">Εβδομάδα από %1$s</string>
+    <string name="insights_quarter_title">%1$dο τρίμηνο %2$d</string>
+    <string name="insights_so_far">Μέχρι τώρα</string>
+    <string name="insights_previous_period">Προηγούμενη περίοδος</string>
+    <string name="insights_next_period">Επόμενη περίοδος</string>
+    <string name="insights_back_to_now">Πίσω στο σήμερα</string>
+    <string name="insights_revenue">Έσοδα</string>
+    <string name="insights_bookings">Κρατήσεις</string>
+    <string name="insights_occupancy">Πληρότητα</string>
+    <string name="insights_avg_booking">Μέση κράτηση</string>
+    <string name="insights_cancellation_rate">Ακυρώσεις</string>
+    <string name="insights_no_show_rate">Δεν ήρθαν</string>
+    <plurals name="insights_cancellations_caption">
+        <item quantity="one">%1$d κράτηση · %2$d από παίκτες</item>
+        <item quantity="other">%1$d κρατήσεις · %2$d από παίκτες</item>
+    </plurals>
+    <plurals name="insights_no_shows_caption">
+        <item quantity="one">%1$d κράτηση</item>
+        <item quantity="other">%1$d κρατήσεις</item>
+    </plurals>
+    <string name="insights_change_flat">Ίδιο</string>
+    <string name="insights_change_up_points">+%1$s μον.</string>
+    <string name="insights_change_down_points">−%1$s μον.</string>
+    <string name="cd_change_up">Αύξηση: %1$s</string>
+    <string name="cd_change_down">Μείωση: %1$s</string>
+    <string name="cd_change_flat">%1$s όπως πριν</string>
+    <string name="insights_compare_week_so_far">Τα βέλη συγκρίνουν με τις ίδιες ημέρες της προηγούμενης εβδομάδας.</string>
+    <string name="insights_compare_week">Τα βέλη συγκρίνουν με την προηγούμενη εβδομάδα.</string>
+    <string name="insights_compare_month_so_far">Τα βέλη συγκρίνουν με τις ίδιες ημέρες του προηγούμενου μήνα.</string>
+    <string name="insights_compare_month">Τα βέλη συγκρίνουν με τον προηγούμενο μήνα.</string>
+    <string name="insights_compare_quarter_so_far">Τα βέλη συγκρίνουν με τις ίδιες ημέρες του προηγούμενου τριμήνου.</string>
+    <string name="insights_compare_quarter">Τα βέλη συγκρίνουν με το προηγούμενο τρίμηνο.</string>
+    <string name="insights_compare_year_so_far">Τα βέλη συγκρίνουν με τις ίδιες ημέρες πέρσι.</string>
+    <string name="insights_compare_year">Τα βέλη συγκρίνουν με την προηγούμενη χρονιά.</string>
+    <string name="insights_hours_booked">%1$d ώρες παιχνιδιού.</string>
+    <string name="insights_ahead_title">%1$s ήδη κλεισμένα</string>
+    <plurals name="insights_ahead_message">
+        <item quantity="one">%1$d κράτηση μένει να παιχτεί σε αυτή την περίοδο.</item>
+        <item quantity="other">%1$d κρατήσεις μένουν να παιχτούν σε αυτή την περίοδο.</item>
+    </plurals>
+    <string name="insights_empty_title">Καμία κράτηση σε αυτή την περίοδο</string>
+    <string name="insights_empty_message">Διάλεξε άλλη περίοδο ή έλεγξε ότι τα γήπεδά σου είναι ορατά και έχουν ωράριο.</string>
+    <string name="insights_revenue_over_time">Έσοδα ανά περίοδο</string>
+    <string name="insights_revenue_over_time_hint">Τι έφερε κάθε ημέρα, εβδομάδα ή μήνας.</string>
+    <string name="insights_tap_bar">Πάτα μια μπάρα για να δεις τα νούμερά της.</string>
+    <string name="insights_bar_earned">%1$s έσοδα</string>
+    <string name="insights_bar_ahead">%1$s ήδη κλεισμένα</string>
+    <string name="insights_legend_earned">Έσοδα</string>
+    <string name="insights_legend_ahead">Ήδη κλεισμένα</string>
+    <string name="cd_revenue_chart">Γράφημα εσόδων. Σύνολο %1$s. Καλύτερη: %2$s με %3$s.</string>
+    <string name="insights_busy_hours">Πιο γεμάτες ώρες</string>
+    <string name="insights_busy_hours_hint">Πόσο γεμάτη ήταν κάθε ώρα. Χρησιμοποίησέ το για τιμές αιχμής και εκτός αιχμής.</string>
+    <string name="insights_tap_cell">Πάτα ένα τετράγωνο για να δεις πόσο γεμάτη ήταν εκείνη η ώρα.</string>
+    <string name="insights_cell_detail">%1$s · %2$d%% πληρότητα</string>
+    <string name="insights_heatmap_full">Γεμάτο</string>
+    <string name="insights_heatmap_empty">Δεν υπάρχουν ακόμη ωράρια ή κρατήσεις για να εμφανιστούν.</string>
+    <string name="insights_busiest">Πιο γεμάτη: %1$s (%2$d%%)</string>
+    <string name="insights_quietest">Πιο άδεια: %1$s (%2$d%%)</string>
+    <string name="cd_heatmap">Γράφημα πληρότητας. Πιο γεμάτη %1$s, %2$d τοις εκατό. Πιο άδεια %3$s, %4$d τοις εκατό.</string>
+    <string name="insights_payments">Πληρωμές</string>
+    <string name="insights_payments_hint">Πού βρίσκονται τα χρήματα από τις κρατήσεις που έγιναν.</string>
+    <string name="insights_paid_online">Πληρωμή στην εφαρμογή</string>
+    <string name="insights_paid_at_venue">Πληρωμή στο γήπεδο</string>
+    <string name="insights_to_collect">Προς είσπραξη</string>
+    <string name="insights_lost_no_shows">Χαμένα από όσους δεν ήρθαν</string>
+    <string name="insights_see_unpaid">Δες ποιοι χρωστούν</string>
+    <string name="insights_channels">Πώς έκλεισαν</string>
+    <string name="insights_channels_hint">Στην εφαρμογή, τηλεφωνικά ή στο γήπεδο.</string>
+    <string name="insights_fields">Τα γήπεδά σου</string>
+    <string name="insights_fields_hint">Από αυτό με τα περισσότερα έσοδα.</string>
+    <string name="insights_field_line">%1$s · %2$d%% πληρότητα</string>
+    <string name="insights_customers">Πελάτες</string>
+    <string name="insights_customers_total">Έπαιξαν</string>
+    <string name="insights_customers_new">Νέοι</string>
+    <string name="insights_customers_returning">Ξαναήρθαν</string>
+    <string name="insights_regulars">Οι τακτικοί σου</string>
+    <string name="insights_reviews">Κριτικές</string>
+    <string name="insights_no_reviews">Δεν υπάρχουν κριτικές ακόμη.</string>
+    <plurals name="insights_period_reviews">
+        <item quantity="one">%1$d νέα κριτική σε αυτή την περίοδο, %2$s ★</item>
+        <item quantity="other">%1$d νέες κριτικές σε αυτή την περίοδο, μέσος όρος %2$s ★</item>
+    </plurals>
+    <plurals name="insights_awaiting_reply">
+        <item quantity="one">%1$d κριτική περιμένει την απάντησή σου</item>
+        <item quantity="other">%1$d κριτικές περιμένουν την απάντησή σου</item>
+    </plurals>
+    <string name="insights_no_reply_yet">Χωρίς απάντηση</string>
+    <string name="insights_open_reviews">Διάβασε και απάντησε</string>
+    <plurals name="owner_stat_bookings_count">
+        <item quantity="one">%1$d κράτηση</item>
+        <item quantity="other">%1$d κρατήσεις</item>
+    </plurals>
 </resources>

@@ -13,6 +13,8 @@ import com.sportspot.app.core.model.PaymentStatus
 import com.sportspot.app.core.navigation.OwnerBookingDetailRoute
 import com.sportspot.app.core.network.AppError
 import com.sportspot.app.core.network.ApiResult
+import com.sportspot.app.core.network.api.CancelScope
+import com.sportspot.app.core.network.api.OwnerBookingEditRequest
 import com.sportspot.app.core.ui.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,7 +34,11 @@ data class OwnerBookingDetailUiState(
     val savingNotes: Boolean = false,
     val busy: Boolean = false,
     val message: UiText? = null,
+    val editing: Boolean = false,
 ) {
+    /** Phone and walk-in bookings: the venue typed the details, so it can correct them. */
+    val canEdit: Boolean get() = booking?.let { it.createdByCompany && it.status == BookingStatus.CONFIRMED } == true
+
     val notesChanged: Boolean get() = notesDraft.trim() != booking?.internalNotes.orEmpty()
 
     val canTogglePaid: Boolean
@@ -92,7 +98,22 @@ class OwnerBookingDetailViewModel @Inject constructor(
 
     fun setPaid(paid: Boolean) = runAction { repository.setPaid(bookingId, paid) }
 
-    fun cancel(reason: String) = runAction(success = R.string.owner_booking_cancelled) { repository.cancelBooking(bookingId, reason) }
+    fun cancel(reason: String, alsoLaterWeeks: Boolean) = runAction(success = R.string.owner_booking_cancelled) {
+        repository.cancelBooking(bookingId, reason, if (alsoLaterWeeks) CancelScope.FOLLOWING else CancelScope.THIS)
+    }
+
+    fun setNoShow(noShow: Boolean) = runAction(success = if (noShow) R.string.owner_no_show_marked else null) {
+        repository.setNoShow(bookingId, noShow)
+    }
+
+    fun startEditing() = _state.update { it.copy(editing = true) }
+    fun stopEditing() = _state.update { it.copy(editing = false) }
+
+    fun saveEdit(body: OwnerBookingEditRequest) = runAction(success = R.string.owner_booking_updated) {
+        repository.editBooking(bookingId, body).also { result ->
+            if (result is ApiResult.Success) _state.update { it.copy(editing = false) }
+        }
+    }
 
     fun messageShown() = _state.update { it.copy(message = null) }
 

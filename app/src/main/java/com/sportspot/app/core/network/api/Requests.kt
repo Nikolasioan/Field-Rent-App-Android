@@ -1,9 +1,11 @@
 package com.sportspot.app.core.network.api
 
 import com.sportspot.app.core.model.Amenity
+import com.sportspot.app.core.model.BookingSource
 import com.sportspot.app.core.model.PaymentMethod
 import com.sportspot.app.core.model.Sport
 import com.sportspot.app.core.model.Surface
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 // Request bodies. Field names are converted to snake_case by the Json naming strategy.
@@ -185,14 +187,55 @@ data class CopyRulesResult(val copied: Int)
 data class OwnerBookingRequest(
     val startAt: String,
     val slotCount: Int,
+    val source: BookingSource,
     val customerName: String,
     val customerPhone: String?,
+    val customerEmail: String?,
     val notes: String?,
     val markPaid: Boolean,
+    val priceCents: Int?, // null: the field's own prices for that time
+    val sendConfirmation: Boolean,
+)
+
+/** The same booking every week; [skipUnavailable] creates the free weeks when some are taken. */
+@Serializable
+data class OwnerSeriesRequest(
+    val startAt: String,
+    val slotCount: Int,
+    val source: BookingSource,
+    val customerName: String,
+    val customerPhone: String?,
+    val customerEmail: String?,
+    val notes: String?,
+    val markPaid: Boolean,
+    val priceCents: Int?,
+    val sendConfirmation: Boolean,
+    val weeks: Int,
+    val skipUnavailable: Boolean,
+)
+
+fun OwnerBookingRequest.weekly(weeks: Int, skipUnavailable: Boolean) = OwnerSeriesRequest(
+    startAt, slotCount, source, customerName, customerPhone, customerEmail, notes, markPaid, priceCents,
+    sendConfirmation, weeks, skipUnavailable,
 )
 
 @Serializable
-data class OwnerCancelRequest(val reason: String)
+enum class CancelScope {
+    @SerialName("this") THIS,
+    @SerialName("following") FOLLOWING,
+}
+
+@Serializable
+data class OwnerCancelRequest(val reason: String, val scope: CancelScope = CancelScope.THIS)
+
+/** Corrections to a booking the venue entered itself. */
+@Serializable
+data class OwnerBookingEditRequest(
+    val customerName: String,
+    val customerPhone: String?,
+    val customerEmail: String?,
+    val priceCents: Int,
+)
 
 @Serializable
 data class InternalNotesRequest(val internalNotes: String?)
