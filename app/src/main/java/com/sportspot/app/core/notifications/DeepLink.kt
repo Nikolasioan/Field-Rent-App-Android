@@ -17,6 +17,10 @@ sealed interface DeepLink {
     data class VenueEditor(val companyId: String) : DeepLink
     data class League(val leagueId: String) : DeepLink
     data class LeagueRequests(val leagueId: String) : DeepLink
+    data class LeagueMembers(val leagueId: String) : DeepLink
+
+    /** The Leagues tab, e.g. after being taken out of a private league that can't be opened any more. */
+    data object Leagues : DeepLink
     data object LeagueInvitations : DeepLink
     data class Match(val matchId: String) : DeepLink
     data object Security : DeepLink
@@ -64,8 +68,10 @@ sealed interface DeepLink {
                 parts.size == 4 && parts[0] == "owner" && parts[1] == "venues" && parts[3] == "edit" ->
                     id(2)?.let(::VenueEditor)
                 path == "leagues/invitations" -> LeagueInvitations
+                path == "leagues" -> Leagues
                 parts.size == 2 && parts[0] == "leagues" -> id(1)?.let(::League)
                 parts.size == 3 && parts[0] == "leagues" && parts[2] == "requests" -> id(1)?.let(::LeagueRequests)
+                parts.size == 3 && parts[0] == "leagues" && parts[2] == "members" -> id(1)?.let(::LeagueMembers)
                 parts.size == 2 && parts[0] == "matches" -> id(1)?.let(::Match)
                 path == "account/security" -> Security
                 else -> null

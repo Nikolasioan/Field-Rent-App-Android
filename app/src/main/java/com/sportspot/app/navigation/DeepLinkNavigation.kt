@@ -6,6 +6,7 @@ import com.sportspot.app.core.navigation.BookingDetailRoute
 import com.sportspot.app.core.navigation.CompanyEditorRoute
 import com.sportspot.app.core.navigation.LeagueInvitationsRoute
 import com.sportspot.app.core.navigation.LeagueMatchRoute
+import com.sportspot.app.core.navigation.LeagueMembersRoute
 import com.sportspot.app.core.navigation.LeagueRequestsRoute
 import com.sportspot.app.core.navigation.LeagueRoute
 import com.sportspot.app.core.navigation.NotificationsRoute
@@ -22,6 +23,10 @@ fun NavHostController.openDeepLink(link: DeepLink, isOwner: Boolean) {
         navigateToTab(TopLevelDestination.OWNER_BOOKINGS) // "3 new bookings": the bookings tab
         return
     }
+    if (link == DeepLink.Leagues) {
+        navigateToTab(TopLevelDestination.LEAGUES)
+        return
+    }
     val route: Any = when {
         link.ownerOnly && !isOwner -> NotificationsRoute
         else -> when (link) {
@@ -33,7 +38,9 @@ fun NavHostController.openDeepLink(link: DeepLink, isOwner: Boolean) {
             is DeepLink.VenueEditor -> CompanyEditorRoute(link.companyId)
             is DeepLink.League -> LeagueRoute(link.leagueId)
             is DeepLink.LeagueRequests -> LeagueRequestsRoute(link.leagueId)
+            is DeepLink.LeagueMembers -> LeagueMembersRoute(link.leagueId)
             DeepLink.LeagueInvitations -> LeagueInvitationsRoute
+            DeepLink.Leagues -> NotificationsRoute // handled above
             is DeepLink.Match -> LeagueMatchRoute(link.matchId)
             DeepLink.Security -> AccountSecurityRoute
             DeepLink.Inbox -> NotificationsRoute
