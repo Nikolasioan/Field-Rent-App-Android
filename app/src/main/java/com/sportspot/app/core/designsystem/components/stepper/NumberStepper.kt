@@ -1,4 +1,4 @@
-package com.sportspot.app.feature.leagues.components
+package com.sportspot.app.core.designsystem.components.stepper
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row

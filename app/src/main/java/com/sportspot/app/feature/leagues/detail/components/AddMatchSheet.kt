@@ -37,7 +37,7 @@ import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueTeam
 import com.sportspot.app.core.network.api.MatchCreateRequest
-import com.sportspot.app.feature.leagues.components.NumberStepper
+import com.sportspot.app.core.designsystem.components.stepper.NumberStepper
 import com.sportspot.app.feature.leagues.components.TeamBadge
 import java.time.LocalDate
 import java.time.LocalDateTime

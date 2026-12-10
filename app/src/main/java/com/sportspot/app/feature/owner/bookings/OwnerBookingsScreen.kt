@@ -21,16 +21,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -46,24 +41,16 @@ import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.util.Formatters
-import com.sportspot.app.feature.owner.bookings.components.ManualBookingSheet
 import com.sportspot.app.feature.owner.components.CompanySwitcher
+import java.time.LocalDate
 
 @Composable
-fun OwnerBookingsScreen(onBookingClick: (String) -> Unit, viewModel: OwnerBookingsViewModel = hiltViewModel()) {
+fun OwnerBookingsScreen(
+    onBookingClick: (String) -> Unit,
+    onNewBooking: (companyId: String, fieldId: String?, date: LocalDate) -> Unit,
+    viewModel: OwnerBookingsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val snackbar = remember { SnackbarHostState() }
-    val context = LocalContext.current
-
-    LaunchedEffect(Unit) {
-        viewModel.events.collect { event ->
-            when (event) {
-                is OwnerBookingsEvent.Created -> snackbar.showSnackbar(
-                    context.getString(R.string.owner_booking_created, event.booking.customer.name),
-                )
-            }
-        }
-    }
 
     Scaffold(
         topBar = {
@@ -81,13 +68,16 @@ fun OwnerBookingsScreen(onBookingClick: (String) -> Unit, viewModel: OwnerBookin
         floatingActionButton = {
             if (state.fields.any { it.isActive }) {
                 ExtendedFloatingActionButton(
-                    onClick = viewModel::openSheet,
+                    onClick = {
+                        state.companies.selected?.let { company ->
+                            onNewBooking(company.id, state.fieldFilter, maxOf(state.selectedDate, state.today))
+                        }
+                    },
                     icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                     text = { Text(stringResource(R.string.owner_new_booking)) },
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbar) },
         contentWindowInsets = WindowInsets(0.dp),
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
@@ -150,24 +140,5 @@ fun OwnerBookingsScreen(onBookingClick: (String) -> Unit, viewModel: OwnerBookin
                 }
             }
         }
-    }
-
-    state.sheet?.let { sheet ->
-        ManualBookingSheet(
-            state = sheet,
-            fields = state.fields.filter { it.isActive },
-            dates = state.dates.filter { !it.isBefore(state.today) },
-            currency = state.companies.selected?.currency ?: "EUR",
-            onDismiss = viewModel::closeSheet,
-            onField = viewModel::sheetField,
-            onDate = viewModel::sheetDate,
-            onSlot = viewModel::sheetSlot,
-            onCount = viewModel::sheetCount,
-            onName = viewModel::sheetName,
-            onPhone = viewModel::sheetPhone,
-            onNotes = viewModel::sheetNotes,
-            onPaid = viewModel::sheetPaid,
-            onSubmit = viewModel::submitSheet,
-        )
     }
 }

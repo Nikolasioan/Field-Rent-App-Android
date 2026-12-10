@@ -1,6 +1,17 @@
 package com.sportspot.app.feature.owner.bookingdetail
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.PersonOff
+import androidx.compose.material3.Checkbox
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.Role
+import com.sportspot.app.core.designsystem.components.status.BookingSourcePill
+import com.sportspot.app.core.designsystem.components.status.NoShowPill
+import com.sportspot.app.core.model.BookingSource
+import com.sportspot.app.feature.owner.bookingdetail.components.EditBookingSheet
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -107,12 +118,13 @@ fun OwnerBookingDetailScreen(onBack: () -> Unit, viewModel: OwnerBookingDetailVi
                     .padding(horizontal = Layout.gutter, vertical = Spacing.md),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BookingStatusPill(booking.status)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (booking.noShow) NoShowPill() else BookingStatusPill(booking.status)
                     PaymentStatusPill(booking.paymentMethod, booking.paymentStatus)
+                    BookingSourcePill(booking.source, weekly = booking.seriesId != null)
                 }
                 SummaryCard(booking)
-                CustomerCard(booking)
+                CustomerCard(booking, onEdit = viewModel::startEditing.takeIf { state.canEdit })
                 booking.notes?.let {
                     SectionHeader(stringResource(R.string.owner_customer_notes))
                     Text(it, style = MaterialTheme.typography.bodyMedium)
@@ -152,6 +164,23 @@ fun OwnerBookingDetailScreen(onBack: () -> Unit, viewModel: OwnerBookingDetailVi
                         )
                     }
                 }
+                if (booking.canMarkNoShow) {
+                    if (booking.noShow) {
+                        SecondaryButton(stringResource(R.string.owner_undo_no_show), onClick = { viewModel.setNoShow(false) }, enabled = !state.busy)
+                    } else {
+                        SecondaryButton(
+                            stringResource(R.string.owner_mark_no_show),
+                            onClick = { viewModel.setNoShow(true) },
+                            enabled = !state.busy,
+                            icon = Icons.Outlined.PersonOff,
+                        )
+                        Text(
+                            stringResource(R.string.owner_no_show_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 if (state.canCancel) {
                     TextButton(onClick = { showCancel = true }, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.booking_cancel), color = MaterialTheme.colorScheme.error)
@@ -164,8 +193,14 @@ fun OwnerBookingDetailScreen(onBack: () -> Unit, viewModel: OwnerBookingDetailVi
         }
     }
 
+    val editing = state.booking
+    if (state.editing && editing != null) {
+        EditBookingSheet(booking = editing, saving = state.busy, onDismiss = viewModel::stopEditing, onSave = viewModel::saveEdit)
+    }
+
     if (showCancel) {
         var reason by rememberSaveable { mutableStateOf("") }
+        var alsoLater by rememberSaveable { mutableStateOf(false) }
         val booking = state.booking
         ConfirmDialog(
             title = stringResource(R.string.booking_cancel_title),
@@ -175,7 +210,7 @@ fun OwnerBookingDetailScreen(onBack: () -> Unit, viewModel: OwnerBookingDetailVi
             onConfirm = {
                 if (reason.isNotBlank()) {
                     showCancel = false
-                    viewModel.cancel(reason)
+                    viewModel.cancel(reason, alsoLater)
                 }
             },
             onDismiss = { showCancel = false },
@@ -192,6 +227,17 @@ fun OwnerBookingDetailScreen(onBack: () -> Unit, viewModel: OwnerBookingDetailVi
                         supportingText = stringResource(R.string.owner_cancel_reason_hint),
                         maxLength = 300,
                     )
+                    val later = booking?.seriesRemaining ?: 0
+                    if (later > 0) {
+                        Row(
+                            Modifier.fillMaxWidth().toggleable(value = alsoLater, role = Role.Checkbox, onValueChange = { alsoLater = it }),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = alsoLater, onCheckedChange = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(pluralStringResource(R.plurals.owner_cancel_later_weeks, later, later))
+                        }
+                    }
                 }
             },
         )
@@ -221,12 +267,26 @@ private fun SummaryCard(booking: Booking) {
 }
 
 @Composable
-private fun CustomerCard(booking: Booking) {
+private fun CustomerCard(booking: Booking, onEdit: (() -> Unit)?) {
     val context = LocalContext.current
     val customer = booking.customer
     Card(shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            Text(stringResource(R.string.owner_customer), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.owner_customer),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                if (onEdit != null) {
+                    TextButton(onClick = onEdit) {
+                        Icon(Icons.Outlined.Edit, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.action_edit))
+                    }
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(customer.name, style = MaterialTheme.typography.titleMedium)
                 if (customer.isRegistered) {
@@ -240,10 +300,27 @@ private fun CustomerCard(booking: Booking) {
                 }
             }
             Text(
-                stringResource(if (booking.createdByCompany) R.string.owner_booked_by_venue else R.string.owner_booked_in_app),
+                stringResource(
+                    when (booking.source) {
+                        BookingSource.PHONE -> R.string.owner_booked_by_phone
+                        BookingSource.WALK_IN -> R.string.owner_booked_walk_in
+                        BookingSource.APP -> R.string.owner_booked_in_app
+                    },
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (booking.seriesId != null) {
+                Text(
+                    if (booking.seriesRemaining > 0) {
+                        pluralStringResource(R.plurals.owner_series_remaining, booking.seriesRemaining, booking.seriesRemaining)
+                    } else {
+                        stringResource(R.string.owner_series_last)
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
             if (customer.phone != null || customer.email != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     customer.phone?.let { phone ->

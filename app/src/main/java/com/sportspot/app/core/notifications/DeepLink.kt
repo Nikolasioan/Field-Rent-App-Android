@@ -15,6 +15,9 @@ sealed interface DeepLink {
     data class Reviews(val companyId: String, val write: Boolean) : DeepLink
     data class OwnerReviews(val companyId: String) : DeepLink
     data class VenueEditor(val companyId: String) : DeepLink
+
+    /** A venue's dashboard insights for one period, e.g. last week from the Monday summary. */
+    data class OwnerInsights(val companyId: String, val period: String, val date: String?) : DeepLink
     data class League(val leagueId: String) : DeepLink
     data class LeagueRequests(val leagueId: String) : DeepLink
     data class LeagueMembers(val leagueId: String) : DeepLink
@@ -32,11 +35,15 @@ sealed interface DeepLink {
 
     /** Venue-owner screens: only opened when the signed-in account manages venues. */
     val ownerOnly: Boolean
-        get() = this is OwnerBooking || this == OwnerBookings || this is OwnerReviews || this is VenueEditor
+        get() = this is OwnerBooking || this == OwnerBookings || this is OwnerReviews || this is VenueEditor ||
+            this is OwnerInsights
 
     companion object {
         private const val SCHEME = "sportspot://"
         private val ID = Regex("^[0-9a-fA-F-]{36}$")
+
+        private val DATE = Regex("^\\d{4}-\\d{2}-\\d{2}$")
+        private val PERIODS = setOf("week", "month", "quarter", "year")
 
         private val SHARE_PATH = Regex("^/l/([0-9a-fA-F-]{36})/?$")
 
@@ -57,7 +64,10 @@ sealed interface DeepLink {
             val (path, query) = link.removePrefix(SCHEME).split('?', limit = 2).let { it[0] to it.getOrNull(1).orEmpty() }
             val parts = path.trim('/').split('/')
             fun id(index: Int): String? = parts.getOrNull(index)?.takeIf { ID.matches(it) }
-            val write = query.split('&').any { it == "write=1" }
+            val params = query.split('&').mapNotNull { pair ->
+                pair.split('=', limit = 2).takeIf { it.size == 2 }?.let { it[0] to it[1] }
+            }.toMap()
+            val write = params["write"] == "1"
             return when {
                 parts.size == 2 && parts[0] == "bookings" -> id(1)?.let(::Booking)
                 parts.size == 3 && parts[0] == "owner" && parts[1] == "bookings" -> id(2)?.let(::OwnerBooking)
@@ -67,6 +77,13 @@ sealed interface DeepLink {
                     id(2)?.let(::OwnerReviews)
                 parts.size == 4 && parts[0] == "owner" && parts[1] == "venues" && parts[3] == "edit" ->
                     id(2)?.let(::VenueEditor)
+                path == "owner/insights" -> params["company"]?.takeIf { ID.matches(it) }?.let { company ->
+                    OwnerInsights(
+                        companyId = company,
+                        period = params["period"]?.takeIf { it in PERIODS } ?: "week",
+                        date = params["date"]?.takeIf { DATE.matches(it) },
+                    )
+                }
                 path == "leagues/invitations" -> LeagueInvitations
                 path == "leagues" -> Leagues
                 parts.size == 2 && parts[0] == "leagues" -> id(1)?.let(::League)

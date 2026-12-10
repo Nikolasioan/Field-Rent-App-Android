@@ -10,6 +10,8 @@ import com.sportspot.app.core.navigation.NotificationsRoute
 import com.sportspot.app.core.navigation.OwnerBookingDetailRoute
 import com.sportspot.app.core.navigation.OwnerBookingsRoute
 import com.sportspot.app.core.navigation.OwnerDashboardRoute
+import com.sportspot.app.core.navigation.OwnerInsightsRoute
+import com.sportspot.app.core.navigation.OwnerNewBookingRoute
 import com.sportspot.app.core.navigation.OwnerVenuesRoute
 import com.sportspot.app.core.navigation.ReviewsRoute
 import com.sportspot.app.core.navigation.ScheduleRoute
@@ -19,6 +21,8 @@ import com.sportspot.app.feature.owner.bookings.OwnerBookingsScreen
 import com.sportspot.app.feature.owner.companyeditor.CompanyEditorScreen
 import com.sportspot.app.feature.owner.dashboard.OwnerDashboardScreen
 import com.sportspot.app.feature.owner.fieldeditor.FieldEditorScreen
+import com.sportspot.app.feature.owner.insights.InsightsScreen
+import com.sportspot.app.feature.owner.newbooking.NewBookingScreen
 import com.sportspot.app.feature.owner.schedule.ScheduleScreen
 import com.sportspot.app.feature.owner.venues.OwnerVenuesScreen
 import com.sportspot.app.navigation.TopLevelDestination
@@ -36,10 +40,33 @@ fun NavGraphBuilder.ownerGraph(navController: NavHostController) {
             onReviews = { navController.navigate(ReviewsRoute(it, ownerMode = true)) },
             onNotifications = { navController.navigate(NotificationsRoute) },
             onVerifyEmail = { navController.navigate(VerifyEmailRoute) },
+            onNewBooking = { companyId -> navController.navigate(OwnerNewBookingRoute(companyId)) },
+        )
+    }
+    composable<OwnerInsightsRoute> {
+        InsightsScreen(
+            onBack = { navController.popBackStack() },
+            onOpenReviews = { navController.navigate(ReviewsRoute(it, ownerMode = true)) },
         )
     }
     composable<OwnerBookingsRoute> {
-        OwnerBookingsScreen(onBookingClick = { navController.navigate(OwnerBookingDetailRoute(it)) })
+        OwnerBookingsScreen(
+            onBookingClick = { navController.navigate(OwnerBookingDetailRoute(it)) },
+            onNewBooking = { companyId, fieldId, date ->
+                navController.navigate(OwnerNewBookingRoute(companyId, fieldId, date.toString()))
+            },
+        )
+    }
+    composable<OwnerNewBookingRoute> {
+        NewBookingScreen(
+            onBack = { navController.popBackStack() },
+            // Show what was booked, with its actions; back goes to where the owner came from.
+            onCreated = { bookingId ->
+                navController.navigate(OwnerBookingDetailRoute(bookingId)) {
+                    popUpTo<OwnerNewBookingRoute> { inclusive = true }
+                }
+            },
+        )
     }
     composable<OwnerVenuesRoute> {
         OwnerVenuesScreen(

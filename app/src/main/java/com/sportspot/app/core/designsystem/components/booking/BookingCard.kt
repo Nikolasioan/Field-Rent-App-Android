@@ -23,7 +23,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.core.designsystem.components.sport.SportBadge
 import com.sportspot.app.core.designsystem.components.sport.color
+import com.sportspot.app.core.designsystem.components.status.BookingSourcePill
 import com.sportspot.app.core.designsystem.components.status.BookingStatusPill
+import com.sportspot.app.core.designsystem.components.status.NoShowPill
 import com.sportspot.app.core.designsystem.components.status.PaymentStatusPill
 import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.theme.NumericStyle
@@ -107,8 +109,9 @@ fun BookingCard(booking: Booking, onClick: () -> Unit, modifier: Modifier = Modi
                 Spacer(Modifier.height(8.dp))
                 // Pills wrap to a second line on narrow screens and with large text.
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    BookingStatusPill(booking.status)
+                    if (booking.noShow) NoShowPill() else BookingStatusPill(booking.status)
                     PaymentStatusPill(booking.paymentMethod, booking.paymentStatus)
+                    if (showCustomer) BookingSourcePill(booking.source, weekly = booking.seriesId != null)
                 }
             }
         }

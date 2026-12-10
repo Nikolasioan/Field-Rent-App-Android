@@ -1255,4 +1255,212 @@
         <item quantity="one">Cancel %1$d upcoming booking?</item>
         <item quantity="other">Cancel %1$d upcoming bookings?</item>
     </plurals>
+
+    <!-- Booking sources, no-shows -->
+    <string name="source_app">In the app</string>
+    <string name="source_phone">Phone call</string>
+    <string name="source_walk_in">Walk-in</string>
+    <string name="source_weekly">Weekly</string>
+    <string name="booking_no_show">No-show</string>
+    <string name="action_edit">Edit</string>
+
+    <!-- New booking (phone or walk-in) -->
+    <string name="new_booking_section_time">Field and time</string>
+    <string name="new_booking_section_repeat">Repeat</string>
+    <string name="new_booking_past_customers">Booked here before</string>
+    <string name="new_booking_email_optional">Email (optional)</string>
+    <string name="new_booking_send_confirmation">Email a confirmation</string>
+    <string name="new_booking_send_confirmation_hint">The customer gets the date, time, price and your contact details.</string>
+    <string name="new_booking_repeat_weekly">Every week at this time</string>
+    <string name="new_booking_repeat_weekly_hint">For regular teams. Each week is its own booking, so one can be cancelled alone.</string>
+    <string name="new_booking_weeks">Number of weeks</string>
+    <string name="new_booking_pick_time_first">Pick a time above to see which weeks are free.</string>
+    <string name="new_booking_weeks_some_busy">%1$d of %2$d weeks are free</string>
+    <string name="new_booking_week_taken">Taken</string>
+    <string name="new_booking_week_closed">Closed</string>
+    <string name="new_booking_week_past">Past</string>
+    <string name="new_booking_agreed_price">Agreed price</string>
+    <string name="new_booking_agreed_price_hint">Charge a different price than your usual one.</string>
+    <string name="new_booking_list_price">Usual price: %1$s</string>
+    <string name="new_booking_price">Price</string>
+    <string name="new_booking_price_per_week">Price per week</string>
+    <string name="new_booking_paid_hint_weekly">Marks every week as paid, for teams that pay up front.</string>
+    <string name="new_booking_create_weeks">Book %1$d weeks · %2$s</string>
+    <string name="new_booking_skip_confirm">Book the free weeks</string>
+    <string name="new_booking_no_show_hint">You could ask for payment up front.</string>
+    <plurals name="new_booking_weeks_all_free">
+        <item quantity="one">The week is free</item>
+        <item quantity="other">All %1$d weeks are free</item>
+    </plurals>
+    <plurals name="new_booking_skip_title">
+        <item quantity="one">%1$d week isn\'t free</item>
+        <item quantity="other">%1$d weeks aren\'t free</item>
+    </plurals>
+    <plurals name="new_booking_skip_message">
+        <item quantity="one">Book the %1$d free week and skip the others?</item>
+        <item quantity="other">Book the %1$d free weeks and skip the others?</item>
+    </plurals>
+    <plurals name="new_booking_no_show_warning">
+        <item quantity="one">Didn\'t come %1$d time before</item>
+        <item quantity="other">Didn\'t come %1$d times before</item>
+    </plurals>
+    <plurals name="customer_bookings">
+        <item quantity="one">%1$d booking</item>
+        <item quantity="other">%1$d bookings</item>
+    </plurals>
+    <plurals name="customer_no_shows">
+        <item quantity="one">%1$d no-show</item>
+        <item quantity="other">%1$d no-shows</item>
+    </plurals>
+
+    <!-- Owner booking details -->
+    <string name="owner_booked_by_phone">Booked by phone (entered by the venue)</string>
+    <string name="owner_booked_walk_in">Walk-in (entered by the venue)</string>
+    <string name="owner_series_last">Last week of a weekly booking</string>
+    <plurals name="owner_series_remaining">
+        <item quantity="one">Weekly booking · %1$d more week after this one</item>
+        <item quantity="other">Weekly booking · %1$d more weeks after this one</item>
+    </plurals>
+    <plurals name="owner_cancel_later_weeks">
+        <item quantity="one">Also cancel the %1$d later week</item>
+        <item quantity="other">Also cancel the %1$d later weeks</item>
+    </plurals>
+    <string name="owner_mark_no_show">Didn\'t come (no-show)</string>
+    <string name="owner_undo_no_show">Undo no-show</string>
+    <string name="owner_no_show_hint">No-shows show up next to this customer when you book them again, and in your dashboard.</string>
+    <string name="owner_no_show_marked">Marked as a no-show</string>
+    <string name="owner_edit_booking">Edit booking</string>
+    <string name="owner_edit_price_paid">Already paid. Mark it unpaid to change the price.</string>
+    <string name="owner_booking_updated">Booking updated</string>
+
+    <!-- Dashboard: Today -->
+    <string name="dashboard_view_today">Today</string>
+    <string name="dashboard_view_insights">Insights</string>
+    <string name="dashboard_revenue_today">Revenue today</string>
+    <string name="dashboard_full_today">Full today</string>
+    <plurals name="dashboard_next_7_days">
+        <item quantity="one">%1$d in the next 7 days</item>
+        <item quantity="other">%1$d in the next 7 days</item>
+    </plurals>
+    <plurals name="dashboard_free_slots">
+        <item quantity="one">%1$d free slot left</item>
+        <item quantity="other">%1$d free slots left</item>
+    </plurals>
+    <string name="dashboard_to_collect">%1$s to collect</string>
+    <plurals name="dashboard_to_collect_from">
+        <item quantity="one">From %1$d played booking not marked paid</item>
+        <item quantity="other">From %1$d played bookings not marked paid</item>
+    </plurals>
+    <string name="dashboard_to_collect_title">Money to collect</string>
+    <string name="dashboard_to_collect_hint">Pay-at-the-venue bookings from the last 90 days that aren\'t marked paid.</string>
+    <string name="dashboard_to_collect_done">All collected. Nice!</string>
+    <string name="dashboard_mark_paid_short">Paid</string>
+    <plurals name="dashboard_reviews_waiting">
+        <item quantity="one">%1$d review waiting for a reply</item>
+        <item quantity="other">%1$d reviews waiting for a reply</item>
+    </plurals>
+    <string name="dashboard_reviews_waiting_hint">Replies show players you care.</string>
+
+    <!-- Dashboard: Insights -->
+    <string name="insights_title">Insights</string>
+    <string name="insights_period_week">Week</string>
+    <string name="insights_period_month">Month</string>
+    <string name="insights_period_quarter">Quarter</string>
+    <string name="insights_period_year">Year</string>
+    <string name="insights_this_week">This week</string>
+    <string name="insights_this_month">This month</string>
+    <string name="insights_this_quarter">This quarter</string>
+    <string name="insights_this_year">This year</string>
+    <string name="insights_week_of">Week of %1$s</string>
+    <string name="insights_quarter_title">Q%1$d %2$d</string>
+    <string name="insights_so_far">So far</string>
+    <string name="insights_previous_period">Previous period</string>
+    <string name="insights_next_period">Next period</string>
+    <string name="insights_back_to_now">Back to now</string>
+    <string name="insights_revenue">Revenue</string>
+    <string name="insights_bookings">Bookings</string>
+    <string name="insights_occupancy">How full</string>
+    <string name="insights_avg_booking">Average booking</string>
+    <string name="insights_cancellation_rate">Cancelled</string>
+    <string name="insights_no_show_rate">No-shows</string>
+    <plurals name="insights_cancellations_caption">
+        <item quantity="one">%1$d booking · %2$d by players</item>
+        <item quantity="other">%1$d bookings · %2$d by players</item>
+    </plurals>
+    <plurals name="insights_no_shows_caption">
+        <item quantity="one">%1$d booking</item>
+        <item quantity="other">%1$d bookings</item>
+    </plurals>
+    <string name="insights_change_flat">Same</string>
+    <string name="insights_change_up_points">+%1$s pts</string>
+    <string name="insights_change_down_points">−%1$s pts</string>
+    <string name="cd_change_up">Up: %1$s</string>
+    <string name="cd_change_down">Down: %1$s</string>
+    <string name="cd_change_flat">%1$s as before</string>
+    <string name="insights_compare_week_so_far">Arrows compare with the same days last week.</string>
+    <string name="insights_compare_week">Arrows compare with the week before.</string>
+    <string name="insights_compare_month_so_far">Arrows compare with the same days last month.</string>
+    <string name="insights_compare_month">Arrows compare with the month before.</string>
+    <string name="insights_compare_quarter_so_far">Arrows compare with the same days last quarter.</string>
+    <string name="insights_compare_quarter">Arrows compare with the quarter before.</string>
+    <string name="insights_compare_year_so_far">Arrows compare with the same days last year.</string>
+    <string name="insights_compare_year">Arrows compare with the year before.</string>
+    <string name="insights_hours_booked">%1$d hours played.</string>
+    <string name="insights_ahead_title">%1$s already booked ahead</string>
+    <plurals name="insights_ahead_message">
+        <item quantity="one">%1$d booking still to play in this period.</item>
+        <item quantity="other">%1$d bookings still to play in this period.</item>
+    </plurals>
+    <string name="insights_empty_title">No bookings in this period</string>
+    <string name="insights_empty_message">Pick another period, or check that your fields are visible and have opening hours.</string>
+    <string name="insights_revenue_over_time">Revenue over time</string>
+    <string name="insights_revenue_over_time_hint">What each day, week or month earned.</string>
+    <string name="insights_tap_bar">Tap a bar to see its numbers.</string>
+    <string name="insights_bar_earned">%1$s earned</string>
+    <string name="insights_bar_ahead">%1$s booked ahead</string>
+    <string name="insights_legend_earned">Earned</string>
+    <string name="insights_legend_ahead">Booked ahead</string>
+    <string name="cd_revenue_chart">Revenue chart. Total %1$s. Best: %2$s with %3$s.</string>
+    <string name="insights_busy_hours">Busiest times</string>
+    <string name="insights_busy_hours_hint">How full each hour was. Use it to set peak and off-peak prices.</string>
+    <string name="insights_tap_cell">Tap a square to see how full that hour was.</string>
+    <string name="insights_cell_detail">%1$s · %2$d%% full</string>
+    <string name="insights_heatmap_full">Full</string>
+    <string name="insights_heatmap_empty">No opening hours or bookings to show yet.</string>
+    <string name="insights_busiest">Busiest: %1$s (%2$d%% full)</string>
+    <string name="insights_quietest">Quietest: %1$s (%2$d%% full)</string>
+    <string name="cd_heatmap">Busiest hours chart. Busiest %1$s, %2$d percent full. Quietest %3$s, %4$d percent full.</string>
+    <string name="insights_payments">Payments</string>
+    <string name="insights_payments_hint">Where the money from played bookings is.</string>
+    <string name="insights_paid_online">Paid in the app</string>
+    <string name="insights_paid_at_venue">Paid at the venue</string>
+    <string name="insights_to_collect">Still to collect</string>
+    <string name="insights_lost_no_shows">Lost to no-shows</string>
+    <string name="insights_see_unpaid">See who still has to pay</string>
+    <string name="insights_channels">How people booked</string>
+    <string name="insights_channels_hint">In the app, by phone or at the desk.</string>
+    <string name="insights_fields">Your fields</string>
+    <string name="insights_fields_hint">From the one that earned most.</string>
+    <string name="insights_field_line">%1$s · %2$d%% full</string>
+    <string name="insights_customers">Customers</string>
+    <string name="insights_customers_total">Played</string>
+    <string name="insights_customers_new">New</string>
+    <string name="insights_customers_returning">Came back</string>
+    <string name="insights_regulars">Your regulars</string>
+    <string name="insights_reviews">Reviews</string>
+    <string name="insights_no_reviews">No reviews yet.</string>
+    <plurals name="insights_period_reviews">
+        <item quantity="one">%1$d new review in this period, %2$s ★</item>
+        <item quantity="other">%1$d new reviews in this period, average %2$s ★</item>
+    </plurals>
+    <plurals name="insights_awaiting_reply">
+        <item quantity="one">%1$d review waiting for your reply</item>
+        <item quantity="other">%1$d reviews waiting for your reply</item>
+    </plurals>
+    <string name="insights_no_reply_yet">No reply yet</string>
+    <string name="insights_open_reviews">Read and reply</string>
+    <plurals name="owner_stat_bookings_count">
+        <item quantity="one">%1$d booking</item>
+        <item quantity="other">%1$d bookings</item>
+    </plurals>
 </resources>

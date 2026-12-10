@@ -46,7 +46,7 @@ import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueFormat
 import com.sportspot.app.core.model.Sport
-import com.sportspot.app.feature.leagues.components.NumberStepper
+import com.sportspot.app.core.designsystem.components.stepper.NumberStepper
 import com.sportspot.app.feature.leagues.editor.components.FixtureFormatSection
 import com.sportspot.app.feature.leagues.editor.components.FormatOption
 import com.sportspot.app.feature.leagues.editor.components.OptionChips

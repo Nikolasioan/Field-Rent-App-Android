@@ -5,10 +5,14 @@ import com.sportspot.app.core.model.AvailabilityException
 import com.sportspot.app.core.model.AvailabilityRule
 import com.sportspot.app.core.model.Booking
 import com.sportspot.app.core.model.CompanyDetail
-import com.sportspot.app.core.model.Dashboard
+import com.sportspot.app.core.model.Customer
 import com.sportspot.app.core.model.DayAvailability
 import com.sportspot.app.core.model.FieldInfo
+import com.sportspot.app.core.model.Insights
 import com.sportspot.app.core.model.Schedule
+import com.sportspot.app.core.model.SeriesCreated
+import com.sportspot.app.core.model.SeriesPreview
+import com.sportspot.app.core.model.TodaySummary
 import okhttp3.MultipartBody
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -47,8 +51,17 @@ interface OwnerApi {
         @Part file: MultipartBody.Part,
     ): CompanyDetail
 
+    // Dashboard
     @GET("owner/companies/{id}/dashboard")
-    suspend fun dashboard(@Path("id") companyId: String): Dashboard
+    suspend fun today(@Path("id") companyId: String): TodaySummary
+
+    @GET("owner/companies/{id}/insights")
+    suspend fun insights(
+        @Path("id") companyId: String,
+        @Query("period") period: String,
+        @Query("date") date: String?,
+        @Query("field_id") fieldId: String?,
+    ): Insights
 
     // Payments (Stripe Connect)
     @POST("owner/companies/{id}/payments/onboarding")
@@ -112,14 +125,35 @@ interface OwnerApi {
         @Query("include_cancelled") includeCancelled: Boolean = false,
     ): List<Booking>
 
+    @GET("owner/companies/{id}/bookings/unpaid")
+    suspend fun unpaidBookings(@Path("id") companyId: String): List<Booking>
+
+    @GET("owner/companies/{id}/customers")
+    suspend fun customers(@Path("id") companyId: String, @Query("q") query: String): List<Customer>
+
     @POST("owner/fields/{id}/bookings")
     suspend fun createBooking(@Path("id") fieldId: String, @Body body: OwnerBookingRequest): Booking
+
+    @POST("owner/fields/{id}/bookings/series/preview")
+    suspend fun previewSeries(@Path("id") fieldId: String, @Body body: OwnerSeriesRequest): SeriesPreview
+
+    @POST("owner/fields/{id}/bookings/series")
+    suspend fun createSeries(@Path("id") fieldId: String, @Body body: OwnerSeriesRequest): SeriesCreated
 
     @GET("owner/bookings/{id}")
     suspend fun booking(@Path("id") bookingId: String): Booking
 
     @PATCH("owner/bookings/{id}")
     suspend fun updateBookingNotes(@Path("id") bookingId: String, @Body body: InternalNotesRequest): Booking
+
+    @PATCH("owner/bookings/{id}")
+    suspend fun editBooking(@Path("id") bookingId: String, @Body body: OwnerBookingEditRequest): Booking
+
+    @POST("owner/bookings/{id}/no-show")
+    suspend fun markNoShow(@Path("id") bookingId: String): Booking
+
+    @DELETE("owner/bookings/{id}/no-show")
+    suspend fun clearNoShow(@Path("id") bookingId: String): Booking
 
     @POST("owner/bookings/{id}/cancel")
     suspend fun cancelBooking(@Path("id") bookingId: String, @Body body: OwnerCancelRequest): Booking

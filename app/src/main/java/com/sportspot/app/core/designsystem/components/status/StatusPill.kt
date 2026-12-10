@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.theme.SuccessColor
 import com.sportspot.app.core.designsystem.theme.WarningColor
+import com.sportspot.app.core.model.BookingSource
 import com.sportspot.app.core.model.BookingStatus
 import com.sportspot.app.core.model.PaymentMethod
 import com.sportspot.app.core.model.PaymentStatus
@@ -52,4 +53,22 @@ fun PaymentStatusPill(method: PaymentMethod, status: PaymentStatus, modifier: Mo
                 MaterialTheme.colorScheme.onSurfaceVariant
     }
     StatusPill(stringResource(label), color, modifier)
+}
+
+/** How a booking reached the venue: only shown for the ones the venue entered (phone, walk-in), and
+ *  for weekly series. App bookings are the default and need no label. */
+@Composable
+fun BookingSourcePill(source: BookingSource, weekly: Boolean, modifier: Modifier = Modifier) {
+    val label = when {
+        weekly -> R.string.source_weekly
+        source == BookingSource.PHONE -> R.string.source_phone
+        source == BookingSource.WALK_IN -> R.string.source_walk_in
+        else -> return
+    }
+    StatusPill(stringResource(label), MaterialTheme.colorScheme.primary, modifier)
+}
+
+@Composable
+fun NoShowPill(modifier: Modifier = Modifier) {
+    StatusPill(stringResource(R.string.booking_no_show), MaterialTheme.colorScheme.error, modifier)
 }

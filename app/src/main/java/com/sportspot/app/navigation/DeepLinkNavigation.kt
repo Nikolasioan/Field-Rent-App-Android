@@ -11,6 +11,7 @@ import com.sportspot.app.core.navigation.LeagueRequestsRoute
 import com.sportspot.app.core.navigation.LeagueRoute
 import com.sportspot.app.core.navigation.NotificationsRoute
 import com.sportspot.app.core.navigation.OwnerBookingDetailRoute
+import com.sportspot.app.core.navigation.OwnerInsightsRoute
 import com.sportspot.app.core.navigation.ReviewsRoute
 import com.sportspot.app.core.notifications.DeepLink
 
@@ -36,6 +37,7 @@ fun NavHostController.openDeepLink(link: DeepLink, isOwner: Boolean) {
             is DeepLink.Reviews -> ReviewsRoute(link.companyId, write = link.write)
             is DeepLink.OwnerReviews -> ReviewsRoute(link.companyId, ownerMode = true)
             is DeepLink.VenueEditor -> CompanyEditorRoute(link.companyId)
+            is DeepLink.OwnerInsights -> OwnerInsightsRoute(link.companyId, link.period, link.date)
             is DeepLink.League -> LeagueRoute(link.leagueId)
             is DeepLink.LeagueRequests -> LeagueRequestsRoute(link.leagueId)
             is DeepLink.LeagueMembers -> LeagueMembersRoute(link.leagueId)

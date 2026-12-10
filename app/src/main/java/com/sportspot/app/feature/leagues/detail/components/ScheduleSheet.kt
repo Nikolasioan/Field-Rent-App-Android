@@ -30,7 +30,7 @@ import com.sportspot.app.core.designsystem.components.sheet.AppBottomSheet
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.network.api.ScheduleRequest
-import com.sportspot.app.feature.leagues.components.NumberStepper
+import com.sportspot.app.core.designsystem.components.stepper.NumberStepper
 import java.time.LocalDate
 import java.time.LocalTime
 

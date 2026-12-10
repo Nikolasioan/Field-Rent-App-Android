@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sportspot.app.core.data.OwnerRepository
 import com.sportspot.app.core.model.Booking
-import com.sportspot.app.core.model.Dashboard
+import com.sportspot.app.core.model.TodaySummary
 import com.sportspot.app.core.network.ApiResult
 import com.sportspot.app.core.network.AppError
 import com.sportspot.app.core.network.getOrNull
@@ -28,13 +28,20 @@ import javax.inject.Inject
 
 data class OwnerDashboardUiState(
     val companies: OwnerCompanies = OwnerCompanies(null, null),
-    val dashboard: Dashboard? = null,
+    val dashboard: TodaySummary? = null,
     val today: List<Booking> = emptyList(),
     val loading: Boolean = true,
     val refreshing: Boolean = false,
     val error: AppError? = null,
     val needsEmailVerification: Boolean = false,
+    val view: DashboardView = DashboardView.TODAY,
+    /** Played, pay-at-venue bookings not marked paid: shown in a sheet when open. */
+    val unpaid: List<Booking>? = null,
+    val unpaidOpen: Boolean = false,
+    val payingId: String? = null,
 )
+
+enum class DashboardView { TODAY, INSIGHTS }
 
 @HiltViewModel
 class OwnerDashboardViewModel @Inject constructor(
@@ -74,6 +81,37 @@ class OwnerDashboardViewModel @Inject constructor(
 
     fun select(companyId: String) = repository.selectCompany(companyId)
 
+    fun showView(view: DashboardView) = _state.update { it.copy(view = view) }
+
+    fun openUnpaid() {
+        _state.update { it.copy(unpaidOpen = true) }
+        loadUnpaid()
+    }
+
+    fun closeUnpaid() = _state.update { it.copy(unpaidOpen = false, unpaid = null) }
+
+    fun markPaid(bookingId: String) {
+        if (_state.value.payingId != null) return
+        _state.update { it.copy(payingId = bookingId) }
+        viewModelScope.launch {
+            val result = repository.setPaid(bookingId, true)
+            _state.update { s ->
+                s.copy(
+                    payingId = null,
+                    unpaid = if (result is ApiResult.Success) s.unpaid?.filterNot { it.id == bookingId } else s.unpaid,
+                )
+            }
+        }
+    }
+
+    private fun loadUnpaid() {
+        val companyId = repository.selectedCompanyId.value ?: return
+        viewModelScope.launch {
+            val result = repository.unpaidBookings(companyId)
+            _state.update { it.copy(unpaid = result.getOrNull() ?: emptyList()) }
+        }
+    }
+
     fun refresh() {
         _state.update { it.copy(refreshing = it.dashboard != null, loading = it.dashboard == null, error = null) }
         viewModelScope.launch {
@@ -92,7 +130,7 @@ class OwnerDashboardViewModel @Inject constructor(
         loadJob = viewModelScope.launch {
             val zone = _state.value.companies.all?.firstOrNull { it.id == companyId }?.timezone
             val today = LocalDate.now(zone?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: ZoneId.systemDefault())
-            val stats = async { repository.dashboard(companyId) }
+            val stats = async { repository.today(companyId) }
             val bookings = async { repository.bookings(companyId, today, today) }
             val statsResult = stats.await()
             val bookingsResult = bookings.await()
