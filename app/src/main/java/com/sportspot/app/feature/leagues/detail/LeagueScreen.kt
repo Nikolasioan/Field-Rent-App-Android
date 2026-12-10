@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.Add
@@ -19,6 +20,7 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.GroupAdd
+import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.TableChart
 import androidx.compose.material3.DropdownMenu
@@ -59,17 +61,21 @@ import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueDetail
 import com.sportspot.app.core.model.LeagueFormat
+import com.sportspot.app.core.model.formatInviteCode
 import com.sportspot.app.core.util.ExternalActions
 import com.sportspot.app.feature.leagues.components.TeamFormSheet
 import com.sportspot.app.feature.leagues.detail.components.AddMatchSheet
 import com.sportspot.app.feature.leagues.detail.components.BracketView
+import com.sportspot.app.feature.leagues.detail.components.JoinStatusCard
 import com.sportspot.app.feature.leagues.detail.components.LeagueHeader
 import com.sportspot.app.feature.leagues.detail.components.OrganizerCard
+import com.sportspot.app.feature.leagues.detail.components.OrganizerJoiningCard
 import com.sportspot.app.feature.leagues.detail.components.ScheduleSheet
 import com.sportspot.app.feature.leagues.detail.components.StandingsTable
 import com.sportspot.app.feature.leagues.detail.components.StatsSection
 import com.sportspot.app.feature.leagues.detail.components.TeamsSection
 import com.sportspot.app.feature.leagues.detail.components.fixtureItems
+import com.sportspot.app.feature.leagues.detail.components.hasJoinStatus
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -79,6 +85,10 @@ fun LeagueScreen(
     onTeamClick: (String) -> Unit,
     onMatchClick: (String) -> Unit,
     onVenueClick: (String) -> Unit,
+    onJoin: (String) -> Unit,
+    onRequests: (String) -> Unit,
+    onMembers: (String) -> Unit,
+    onSignIn: () -> Unit,
     viewModel: LeagueViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -89,6 +99,7 @@ fun LeagueScreen(
     val context = LocalContext.current
 
     LaunchedEffect(Unit) { viewModel.deleted.collect { onBack() } }
+    LaunchedEffect(Unit) { viewModel.left.collect { onBack() } }
     LaunchedEffect(message) {
         if (message != null) {
             snackbar.showSnackbar(message)
@@ -97,7 +108,14 @@ fun LeagueScreen(
     }
 
     val league = state.league
-    val shareText = league?.let { stringResource(R.string.league_share_text, it.name) }
+    // A private league isn't for following from outside: share its code, if the organizer made one.
+    val shareText = when {
+        league == null -> null
+        league.isPublic -> stringResource(R.string.league_share_text, league.name)
+        league.isOrganizer && league.inviteCode != null ->
+            stringResource(R.string.members_code_share_text, league.name, formatInviteCode(league.inviteCode))
+        else -> null
+    }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -114,14 +132,26 @@ fun LeagueScreen(
                             Icon(Icons.Outlined.Share, stringResource(R.string.cd_share))
                         }
                     }
-                    if (league != null && league.isOrganizer) {
+                    if (league != null && league.isMember && !league.isOrganizer) {
                         IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, stringResource(R.string.cd_more)) }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.league_edit)) },
-                                leadingIcon = { Icon(Icons.Outlined.Edit, null) },
-                                onClick = { menuOpen = false; onEdit(league.id) },
+                                text = { Text(stringResource(R.string.league_leave)) },
+                                leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Logout, null) },
+                                onClick = { menuOpen = false; viewModel.askLeave(true) },
                             )
+                        }
+                    }
+                    if (league != null && league.isOrganizer) {
+                        IconButton(onClick = { menuOpen = true }) { Icon(Icons.Filled.MoreVert, stringResource(R.string.cd_more)) }
+                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            if (league.isMainCoordinator) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.league_edit)) },
+                                    leadingIcon = { Icon(Icons.Outlined.Edit, null) },
+                                    onClick = { menuOpen = false; onEdit(league.id) },
+                                )
+                            }
                             if (!league.teamsLocked) {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.league_add_team)) },
@@ -145,10 +175,17 @@ fun LeagueScreen(
                                 )
                             }
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.league_delete)) },
-                                leadingIcon = { Icon(Icons.Outlined.Delete, null) },
-                                onClick = { menuOpen = false; confirmDelete = true },
+                                text = { Text(stringResource(R.string.members_title)) },
+                                leadingIcon = { Icon(Icons.Outlined.Groups, null) },
+                                onClick = { menuOpen = false; onMembers(league.id) },
                             )
+                            if (league.isMainCoordinator) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.league_delete)) },
+                                    leadingIcon = { Icon(Icons.Outlined.Delete, null) },
+                                    onClick = { menuOpen = false; confirmDelete = true },
+                                )
+                            }
                         }
                     }
                 },
@@ -171,6 +208,10 @@ fun LeagueScreen(
                     onTeamClick = onTeamClick,
                     onMatchClick = onMatchClick,
                     onVenueClick = onVenueClick,
+                    onJoin = { onJoin(league.id) },
+                    onRequests = { onRequests(league.id) },
+                    onMembers = { onMembers(league.id) },
+                    onSignIn = onSignIn,
                 )
             }
         }
@@ -201,6 +242,22 @@ fun LeagueScreen(
             null -> Unit
         }
     }
+    if (state.confirmLeave && league != null) {
+        ConfirmDialog(
+            title = stringResource(R.string.league_leave_title, league.name),
+            message = stringResource(
+                when {
+                    league.myTeam != null -> R.string.league_leave_message_team
+                    league.isPublic -> R.string.league_leave_message_public
+                    else -> R.string.league_leave_message
+                },
+            ),
+            confirmLabel = stringResource(R.string.league_leave),
+            destructive = true,
+            onConfirm = viewModel::leave,
+            onDismiss = { viewModel.askLeave(false) },
+        )
+    }
     if (confirmDelete) {
         ConfirmDialog(
             title = stringResource(R.string.league_delete_title),
@@ -222,6 +279,10 @@ private fun LeagueContent(
     onTeamClick: (String) -> Unit,
     onMatchClick: (String) -> Unit,
     onVenueClick: (String) -> Unit,
+    onJoin: () -> Unit,
+    onRequests: () -> Unit,
+    onMembers: () -> Unit,
+    onSignIn: () -> Unit,
 ) {
     val tab = state.selectedTab
     LazyColumn(
@@ -239,6 +300,26 @@ private fun LeagueContent(
                     onSchedule = { viewModel.openSheet(LeagueSheet.SCHEDULE) },
                     onAddMatch = { viewModel.openSheet(LeagueSheet.ADD_MATCH) },
                     onKnockout = { viewModel.openSheet(LeagueSheet.KNOCKOUT) },
+                )
+            }
+            item(key = "joining") {
+                OrganizerJoiningCard(
+                    league = league,
+                    onAcceptsRequestsChange = viewModel::setAcceptsRequests,
+                    onOpenRequests = onRequests,
+                    onOpenMembers = onMembers,
+                )
+            }
+        } else if (league.hasJoinStatus(state.signedIn)) {
+            item(key = "join-status") {
+                JoinStatusCard(
+                    league = league,
+                    signedIn = state.signedIn,
+                    busy = state.busy,
+                    onRequest = onJoin,
+                    onWithdraw = viewModel::withdrawRequest,
+                    onSignIn = onSignIn,
+                    onOpenTeam = onTeamClick,
                 )
             }
         }

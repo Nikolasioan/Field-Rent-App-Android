@@ -61,3 +61,11 @@ data class CheckoutRoute(
 @Serializable data class LeagueTeamRoute(val teamId: String)
 @Serializable data class LeagueMatchRoute(val matchId: String)
 @Serializable data class ResultEntryRoute(val matchId: String)
+/** A team asks to join a public league. */
+@Serializable data class JoinLeagueRoute(val leagueId: String)
+/** The organizer answers join requests. */
+@Serializable data class LeagueRequestsRoute(val leagueId: String)
+/** The organizer invites, and removes, the members of a private league. */
+@Serializable data class LeagueMembersRoute(val leagueId: String)
+/** Invitations the signed-in person received. */
+@Serializable data object LeagueInvitationsRoute

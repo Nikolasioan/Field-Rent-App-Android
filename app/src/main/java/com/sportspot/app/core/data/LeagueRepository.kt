@@ -1,6 +1,14 @@
 package com.sportspot.app.core.data
 
+import com.sportspot.app.core.model.InviteCode
+import com.sportspot.app.core.model.JoinRequest
+import com.sportspot.app.core.model.JoinRequestBrief
 import com.sportspot.app.core.model.LeagueDetail
+import com.sportspot.app.core.model.LeagueInvitation
+import com.sportspot.app.core.model.LeagueMembers
+import com.sportspot.app.core.model.LeagueRole
+import com.sportspot.app.core.model.LeaguePreview
+import com.sportspot.app.core.model.SentInvite
 import com.sportspot.app.core.model.LeagueMatch
 import com.sportspot.app.core.model.LeaguePlayer
 import com.sportspot.app.core.model.LeagueStats
@@ -14,6 +22,12 @@ import com.sportspot.app.core.model.Standings
 import com.sportspot.app.core.model.TeamDetail
 import com.sportspot.app.core.network.ApiResult
 import com.sportspot.app.core.network.apiCall
+import com.sportspot.app.core.network.api.CodeRequest
+import com.sportspot.app.core.network.api.DeclineRequest
+import com.sportspot.app.core.network.api.InviteRequest
+import com.sportspot.app.core.network.api.RoleChangeRequest
+import com.sportspot.app.core.network.api.JoinRequestCreate
+import com.sportspot.app.core.network.api.JoinSettingsRequest
 import com.sportspot.app.core.network.api.LeagueApi
 import com.sportspot.app.core.network.api.LeagueCreateRequest
 import com.sportspot.app.core.network.api.LeagueUpdateRequest
@@ -113,4 +127,65 @@ class LeagueRepository @Inject constructor(private val api: LeagueApi) {
 
     suspend fun clearResult(leagueId: String, matchId: String): ApiResult<LeagueMatch> =
         apiCall { api.clearResult(matchId) }.notify(leagueId)
+
+    // ------------------------------------------------------------ joining: requests (public leagues)
+
+    suspend fun setAcceptsRequests(leagueId: String, accepts: Boolean): ApiResult<LeagueDetail> =
+        apiCall { api.setAcceptsRequests(leagueId, JoinSettingsRequest(accepts)) }.notify(leagueId)
+
+    suspend fun requestToJoin(leagueId: String, request: JoinRequestCreate): ApiResult<JoinRequestBrief> =
+        apiCall { api.requestToJoin(leagueId, request) }.notify(leagueId)
+
+    suspend fun withdrawRequest(leagueId: String, requestId: String): ApiResult<Unit> =
+        apiCall { api.withdrawRequest(requestId) }.notify(leagueId)
+
+    suspend fun joinRequests(leagueId: String): ApiResult<List<JoinRequest>> = apiCall { api.joinRequests(leagueId) }
+
+    suspend fun approveRequest(leagueId: String, requestId: String): ApiResult<JoinRequestBrief> =
+        apiCall { api.approveRequest(requestId) }.notify(leagueId)
+
+    suspend fun declineRequest(leagueId: String, requestId: String, reason: String?): ApiResult<JoinRequestBrief> =
+        apiCall { api.declineRequest(requestId, DeclineRequest(reason?.trim()?.ifBlank { null })) }.notify(leagueId)
+
+    // ------------------------------------------------------------ joining: members (private leagues)
+
+    suspend fun members(leagueId: String): ApiResult<LeagueMembers> = apiCall { api.members(leagueId) }
+
+    suspend fun invite(leagueId: String, email: String, role: LeagueRole = LeagueRole.MEMBER): ApiResult<SentInvite> =
+        apiCall { api.invite(leagueId, InviteRequest(email = email.trim(), role = role)) }.notify(leagueId)
+
+    /** Asks someone already in the league to take a bigger role; it applies once they accept. */
+    suspend fun offerRole(leagueId: String, userId: String, role: LeagueRole): ApiResult<SentInvite> =
+        apiCall { api.invite(leagueId, InviteRequest(userId = userId, role = role)) }.notify(leagueId)
+
+    /** Lowers a role: stepping down, or a main coordinator taking a coordinator's role away. */
+    suspend fun changeRole(leagueId: String, userId: String, role: LeagueRole): ApiResult<Unit> =
+        apiCall { api.changeRole(leagueId, userId, RoleChangeRequest(role)) }.notify(leagueId)
+
+    suspend fun cancelInvite(leagueId: String, inviteId: String): ApiResult<Unit> =
+        apiCall { api.cancelInvite(inviteId) }.notify(leagueId)
+
+    suspend fun removeMember(leagueId: String, userId: String): ApiResult<Unit> =
+        apiCall { api.removeMember(leagueId, userId) }.notify(leagueId)
+
+    suspend fun leave(leagueId: String): ApiResult<Unit> = apiCall { api.leave(leagueId) }.notify(leagueId)
+
+    suspend fun resetInviteCode(leagueId: String): ApiResult<InviteCode> =
+        apiCall { api.resetInviteCode(leagueId) }.notify(leagueId)
+
+    suspend fun disableInviteCode(leagueId: String): ApiResult<InviteCode> =
+        apiCall { api.disableInviteCode(leagueId) }.notify(leagueId)
+
+    suspend fun myInvitations(): ApiResult<List<LeagueInvitation>> = apiCall { api.myInvitations() }
+
+    suspend fun acceptInvitation(inviteId: String): ApiResult<LeagueDetail> =
+        apiCall { api.acceptInvitation(inviteId) }.onSuccess { _changes.tryEmit(it.id) }
+
+    suspend fun declineInvitation(leagueId: String, inviteId: String): ApiResult<Unit> =
+        apiCall { api.declineInvitation(inviteId) }.notify(leagueId)
+
+    suspend fun previewCode(code: String): ApiResult<LeaguePreview> = apiCall { api.previewCode(CodeRequest(code.trim())) }
+
+    suspend fun joinByCode(code: String): ApiResult<LeagueDetail> =
+        apiCall { api.joinByCode(CodeRequest(code.trim())) }.onSuccess { _changes.tryEmit(it.id) }
 }

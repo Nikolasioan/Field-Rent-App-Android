@@ -35,5 +35,22 @@ fun messageForErrorCode(code: String): Int? = when (code) {
     "validation_error" -> R.string.error_validation
     "integrity_failed" -> R.string.error_integrity_failed
     "follow_limit" -> R.string.error_follow_limit
+    "requests_closed" -> R.string.error_requests_closed
+    "request_pending" -> R.string.error_request_pending
+    "already_in_league" -> R.string.error_already_in_league
+    "request_answered" -> R.string.error_request_answered
+    "request_limit" -> R.string.error_request_limit
+    "team_exists" -> R.string.error_team_exists
+    "team_limit" -> R.string.error_team_limit
+    "already_member" -> R.string.error_already_member
+    "invite_self" -> R.string.error_invite_self
+    "invite_limit" -> R.string.error_invite_limit
+    "league_public" -> R.string.error_league_public
+    "member_limit" -> R.string.error_member_limit
+    "invalid_invite_code" -> R.string.error_invalid_invite_code
+    "main_coordinator_only" -> R.string.error_main_coordinator_only
+    "cannot_change_main" -> R.string.error_cannot_change_main
+    "last_main_coordinator" -> R.string.error_last_main_coordinator
+    "not_a_step_down" -> R.string.error_not_a_step_down
     else -> null
 }

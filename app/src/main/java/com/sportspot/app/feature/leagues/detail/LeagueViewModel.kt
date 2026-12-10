@@ -21,6 +21,7 @@ import com.sportspot.app.core.network.api.ScheduleRequest
 import com.sportspot.app.core.network.api.TeamRequest
 import com.sportspot.app.core.network.getOrNull
 import com.sportspot.app.core.session.SessionManager
+import com.sportspot.app.core.session.SessionState
 import com.sportspot.app.core.ui.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
@@ -28,7 +29,10 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -61,6 +65,9 @@ data class LeagueUiState(
     val busy: Boolean = false,
     val message: UiText? = null,
     val canFollow: Boolean = false,
+    val signedIn: Boolean = false,
+    /** Asked to confirm before leaving the league. */
+    val confirmLeave: Boolean = false,
 ) {
     val tabs: List<LeagueTab> get() = league?.let { tabsFor(it.format) }.orEmpty()
     val selectedTab: LeagueTab? get() = tab?.takeIf { it in tabs } ?: tabs.firstOrNull()
@@ -83,16 +90,29 @@ class LeagueViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val leagueId = savedStateHandle.toRoute<LeagueRoute>().leagueId
-    private val _state = MutableStateFlow(LeagueUiState(canFollow = session.currentUser != null))
+    private val _state = MutableStateFlow(
+        LeagueUiState(canFollow = session.currentUser != null, signedIn = session.currentUser != null),
+    )
     val state: StateFlow<LeagueUiState> = _state.asStateFlow()
 
     private val _deleted = Channel<Unit>(Channel.BUFFERED)
     val deleted = _deleted.receiveAsFlow()
 
+    /** The person left a private league: it isn't theirs to see any more. */
+    private val _left = Channel<Unit>(Channel.BUFFERED)
+    val left = _left.receiveAsFlow()
+
     init {
         load()
         viewModelScope.launch {
             repository.changes.filter { it == leagueId }.collect { load(silent = true) }
+        }
+        viewModelScope.launch {
+            // Signing in from the "sign in to join" button comes back here: show their own view.
+            session.state.map { it is SessionState.SignedIn }.distinctUntilChanged().drop(1).collect { signedIn ->
+                _state.update { it.copy(signedIn = signedIn, canFollow = signedIn) }
+                load(silent = true)
+            }
         }
     }
 
@@ -176,6 +196,47 @@ class LeagueViewModel @Inject constructor(
                 is ApiResult.Failure -> _state.update { s ->
                     s.copy(league = s.league?.copy(isFollowing = !follow), message = UiText.Error(result.error))
                 }
+            }
+        }
+    }
+
+    /** Optimistic like following: the switch moves at once and moves back if the server says no. */
+    fun setAcceptsRequests(accepts: Boolean) {
+        val league = _state.value.league ?: return
+        _state.update { it.copy(league = league.copy(acceptsRequests = accepts)) }
+        viewModelScope.launch {
+            when (val result = repository.setAcceptsRequests(leagueId, accepts)) {
+                is ApiResult.Success -> _state.update {
+                    it.copy(message = UiText.Res(if (accepts) R.string.requests_now_open else R.string.requests_now_closed))
+                }
+                is ApiResult.Failure -> _state.update { s ->
+                    s.copy(league = s.league?.copy(acceptsRequests = !accepts), message = UiText.Error(result.error))
+                }
+            }
+        }
+    }
+
+    fun withdrawRequest() {
+        val request = _state.value.league?.myRequest ?: return
+        perform(R.string.join_withdrawn) { repository.withdrawRequest(leagueId, request.id) }
+    }
+
+    fun askLeave(ask: Boolean) = _state.update { it.copy(confirmLeave = ask) }
+
+    fun leave() {
+        val league = _state.value.league ?: return
+        if (_state.value.busy) return
+        _state.update { it.copy(busy = true, confirmLeave = false) }
+        viewModelScope.launch {
+            when (val result = repository.leave(leagueId)) {
+                is ApiResult.Success -> {
+                    if (league.isPublic) {
+                        _state.update { it.copy(busy = false, message = UiText.Res(R.string.league_left, listOf(league.name))) }
+                    } else {
+                        _left.trySend(Unit)
+                    }
+                }
+                is ApiResult.Failure -> _state.update { it.copy(busy = false, message = UiText.Error(result.error)) }
             }
         }
     }
