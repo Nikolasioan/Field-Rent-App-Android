@@ -1,0 +1,45 @@
+package com.sportspot.app.e2e
+
+import com.sportspot.app.R
+import org.junit.Test
+
+/** Everything a venue owner does: dashboard, bookings calendar, venue, fields and opening hours. */
+abstract class OwnerJourneys(device: E2eDevice) : E2eTest(device) {
+
+    private val venue = "Olympic Arena Marousi"
+
+    @Test
+    fun ownerRunsTheVenue() {
+        signIn(E2eConfig.OWNER_EMAIL)
+        waitForText(str(R.string.owner_stat_today))
+        shot("dashboard")
+        tab(R.string.tab_bookings)
+        shot("bookings_calendar")
+        click(str(R.string.owner_new_booking))
+        shot("new_booking_sheet")
+        back()
+        tab(R.string.tab_venues)
+        waitForText(venue)
+        shot("venues")
+    }
+
+    @Test
+    fun ownerEditsVenueFieldsAndHours() {
+        signIn(E2eConfig.OWNER_EMAIL)
+        tab(R.string.tab_venues)
+        waitForText(venue)
+        clickDescription(str(R.string.owner_edit_venue))
+        waitForText(str(R.string.owner_section_details))
+        shot("venue_editor")
+        back()
+        click("Pitch A", substring = true)
+        waitForText(str(R.string.owner_section_price))
+        shot("field_editor")
+        back()
+        clickDescription(str(R.string.owner_schedule))
+        waitForText(str(R.string.schedule_weekly_hours))
+        shot("opening_hours")
+        click("Off-peak", substring = true)
+        shot("rule_editor")
+    }
+}

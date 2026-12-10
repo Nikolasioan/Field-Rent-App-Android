@@ -1,14 +1,17 @@
 package com.sportspot.app.feature.owner.schedule.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.MaterialTheme
@@ -19,10 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.labels.weekdayShort
 import com.sportspot.app.core.designsystem.theme.Spacing
 
@@ -34,12 +39,13 @@ private val EVERY_DAY = (1..7).toSet()
 @Composable
 fun WeekdaySelector(selected: Set<Int>, onChange: (Set<Int>) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.Start)) {
             (1..7).forEach { day ->
                 val isOn = day in selected
                 Box(
                     Modifier
                         .weight(1f)
+                        .widthIn(max = MaxDaySize)
                         .aspectRatio(1f)
                         .clip(CircleShape)
                         .background(if (isOn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
@@ -48,7 +54,7 @@ fun WeekdaySelector(selected: Set<Int>, onChange: (Set<Int>) -> Unit, modifier: 
                         .semantics { this.selected = isOn },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
+                    FitText(
                         weekdayShort(day).take(2),
                         style = MaterialTheme.typography.labelLarge,
                         color = if (isOn) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
@@ -56,13 +62,21 @@ fun WeekdaySelector(selected: Set<Int>, onChange: (Set<Int>) -> Unit, modifier: 
                 }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            AssistChip(onClick = { onChange(WEEKDAYS) }, label = { Text(stringResource(R.string.schedule_preset_weekdays)) })
-            AssistChip(onClick = { onChange(WEEKEND) }, label = { Text(stringResource(R.string.schedule_preset_weekend)) })
-            AssistChip(onClick = { onChange(EVERY_DAY) }, label = { Text(stringResource(R.string.schedule_preset_every_day)) })
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            PresetChip(R.string.schedule_preset_weekdays) { onChange(WEEKDAYS) }
+            PresetChip(R.string.schedule_preset_weekend) { onChange(WEEKEND) }
+            PresetChip(R.string.schedule_preset_every_day) { onChange(EVERY_DAY) }
         }
     }
 }
+
+@Composable
+private fun PresetChip(@StringRes label: Int, onClick: () -> Unit) {
+    AssistChip(onClick = onClick, label = { Text(stringResource(label), maxLines = 1, overflow = TextOverflow.Ellipsis) })
+}
+
+/** Day toggles stay finger-sized on tablets instead of growing with the sheet. */
+private val MaxDaySize = 52.dp
 
 /** "Mon–Fri", "Sat, Sun", "Every day"… for compact summaries. */
 @Composable

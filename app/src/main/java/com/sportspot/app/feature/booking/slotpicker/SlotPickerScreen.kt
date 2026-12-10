@@ -149,6 +149,7 @@ fun SlotPickerScreen(
                     SectionHeader(Formatters.longDay(state.selectedDate))
                     val day = state.day
                     when {
+                        day == null && state.dayError != null -> ErrorState(state.dayError!!, onRetry = viewModel::retryDay)
                         day == null -> Spacer(Modifier.height(120.dp))
                         day.closed || day.slots.isEmpty() -> EmptyState(
                             icon = Icons.Outlined.EventBusy,

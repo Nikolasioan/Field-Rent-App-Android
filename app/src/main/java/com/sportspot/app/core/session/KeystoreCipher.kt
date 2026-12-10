@@ -16,7 +16,7 @@ import javax.inject.Singleton
  * available). The key never leaves the secure hardware, so stolen app data can't be decrypted.
  */
 @Singleton
-class KeystoreCipher @Inject constructor() {
+class KeystoreCipher @Inject constructor() : SessionCipher {
 
     private val keyStore: KeyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
 
@@ -33,7 +33,7 @@ class KeystoreCipher @Inject constructor() {
         return generator.generateKey()
     }
 
-    fun encrypt(plain: String): String {
+    override fun encrypt(plain: String): String {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, key())
         val encrypted = cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
@@ -43,8 +43,7 @@ class KeystoreCipher @Inject constructor() {
         return Base64.encodeToString(out, Base64.NO_WRAP)
     }
 
-    /** Returns null if the data can't be decrypted (e.g. key was reset): the user simply signs in again. */
-    fun decrypt(encoded: String): String? = runCatching {
+    override fun decrypt(encoded: String): String? = runCatching {
         val data = Base64.decode(encoded, Base64.NO_WRAP)
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, data, 0, IV_SIZE))

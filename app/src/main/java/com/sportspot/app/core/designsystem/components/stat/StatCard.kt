@@ -14,7 +14,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.dp
+import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 
 @Composable
@@ -34,10 +36,11 @@ fun StatCard(
         Column(Modifier.padding(16.dp)) {
             Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(22.dp))
             Spacer(Modifier.height(12.dp))
-            Text(value, style = MaterialTheme.typography.headlineSmall.merge(NumericStyle))
-            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            FitText(value, style = MaterialTheme.typography.headlineSmall.merge(NumericStyle))
+            // Long words ("Cancellations", Greek labels) hyphenate on narrow cards instead of breaking anywhere.
+            Text(label, style = MaterialTheme.typography.bodySmall.copy(hyphens = Hyphens.Auto), color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (caption != null) {
-                Text(caption, style = MaterialTheme.typography.labelSmall, color = accent)
+                Text(caption, style = MaterialTheme.typography.labelSmall.copy(hyphens = Hyphens.Auto), color = accent)
             }
         }
     }

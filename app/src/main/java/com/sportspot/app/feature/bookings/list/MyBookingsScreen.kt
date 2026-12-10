@@ -35,6 +35,7 @@ import com.sportspot.app.core.designsystem.components.signin.SignInPrompt
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.BookingScope
@@ -60,7 +61,7 @@ fun MyBookingsScreen(
                     selected = state.scope == scope,
                     onClick = { viewModel.selectScope(scope) },
                     text = {
-                        Text(
+                        FitText(
                             stringResource(
                                 when (scope) {
                                     BookingScope.UPCOMING -> R.string.bookings_upcoming

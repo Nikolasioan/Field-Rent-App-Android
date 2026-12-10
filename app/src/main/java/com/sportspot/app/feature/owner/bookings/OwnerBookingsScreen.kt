@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.EventAvailable
@@ -128,6 +130,8 @@ fun OwnerBookingsScreen(onBookingClick: (String) -> Unit, viewModel: OwnerBookin
                     icon = Icons.Outlined.EventAvailable,
                     title = stringResource(R.string.owner_bookings_empty_title),
                     message = stringResource(R.string.owner_bookings_empty_message, Formatters.longDay(state.selectedDate)),
+                    // Scrolls, and clears the "New booking" button, on short screens and with large text.
+                    modifier = Modifier.verticalScroll(rememberScrollState()).padding(bottom = 72.dp),
                 )
                 else -> LazyColumn(
                     contentPadding = PaddingValues(start = Layout.gutter, end = Layout.gutter, top = Spacing.sm, bottom = 96.dp),

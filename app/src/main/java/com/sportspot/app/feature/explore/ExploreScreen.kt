@@ -8,7 +8,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -52,7 +54,10 @@ import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.layout.AdaptiveGutter
 import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.layout.cardColumns
+import com.sportspot.app.core.designsystem.layout.cardRows
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
 import com.sportspot.app.feature.auth.components.VerifyEmailBanner
@@ -101,7 +106,10 @@ fun ExploreScreen(
     }
     listState.OnNearEnd { viewModel.loadMore() }
 
-    Box(Modifier.fillMaxSize()) {
+    // Tablets and landscape show venues in a grid; the header stays on the same, wider gutter.
+    AdaptiveGutter(maxContentWidth = Layout.MaxGridWidth) { BoxWithConstraints(Modifier.fillMaxSize()) {
+        val gutter = Layout.gutter
+        val columns = cardColumns(maxWidth - gutter * 2, Spacing.lg)
         PullToRefreshBox(
             isRefreshing = state.list.isRefreshing || (state.locating && state.nearMe),
             onRefresh = viewModel::onPullToRefresh,
@@ -139,10 +147,11 @@ fun ExploreScreen(
                         }
                         Spacer(Modifier.height(Spacing.md))
                         SportFilterRow(selected = state.filter.sport, onSelect = viewModel::onSportSelected)
-                        Row(
+                        // Wraps the sort menu under "Near me" when both don't fit on one line.
+                        FlowRow(
                             Modifier.fillMaxWidth().padding(horizontal = Layout.gutter),
                             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                            verticalAlignment = Alignment.CenterVertically,
+                            itemVerticalAlignment = Alignment.CenterVertically,
                         ) {
                             NearMeChip(
                                 enabled = state.nearMe,
@@ -196,12 +205,12 @@ fun ExploreScreen(
                         )
                     }
                     else -> {
-                        items(state.list.items, key = { it.id }) { company ->
+                        cardRows(state.list.items, columns, key = { it.id }, spacing = Spacing.lg, horizontalPadding = gutter) { company ->
                             CompanyCard(
                                 company = company,
                                 onClick = { onCompanyClick(company.id) },
                                 onToggleFavorite = { viewModel.toggleFavorite(company) },
-                                modifier = Modifier.padding(horizontal = Layout.gutter).animateItem(),
+                                modifier = Modifier.animateItem(),
                             )
                         }
                         if (state.list.isLoading) {
@@ -212,5 +221,5 @@ fun ExploreScreen(
             }
         }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
-    }
+    } }
 }

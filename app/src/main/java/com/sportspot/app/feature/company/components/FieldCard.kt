@@ -3,6 +3,7 @@ package com.sportspot.app.feature.company.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,7 +50,7 @@ fun FieldCard(field: FieldInfo, onBook: () -> Unit, modifier: Modifier = Modifie
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(12.dp)) {
             RemoteImage(
                 url = field.photos.firstOrNull()?.url,
                 contentDescription = null,
@@ -76,17 +77,25 @@ fun FieldCard(field: FieldInfo, onBook: () -> Unit, modifier: Modifier = Modifie
                     if (field.hasLighting) Feature(Icons.Outlined.LightMode, stringResource(R.string.field_lights))
                     field.playersPerSide?.let { Feature(Icons.Outlined.Groups, stringResource(R.string.field_players_per_side, it, it)) }
                 }
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    Formatters.money(field.basePriceCents, field.currency),
-                    style = MaterialTheme.typography.titleMedium.merge(NumericStyle),
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Text(stringResource(R.string.price_per_slot), style = MaterialTheme.typography.labelSmall)
-                Spacer(Modifier.height(8.dp))
-                Button(onClick = onBook, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp)) {
-                    Text(stringResource(R.string.action_book))
+                Spacer(Modifier.height(10.dp))
+                // Price and button share a row under the details, so names and features get the card's
+                // full width on small phones and with large text.
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            Formatters.money(field.basePriceCents, field.currency),
+                            style = MaterialTheme.typography.titleMedium.merge(NumericStyle),
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                        Text(
+                            stringResource(R.string.price_per_slot),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Button(onClick = onBook, contentPadding = PaddingValues(horizontal = 20.dp)) {
+                        Text(stringResource(R.string.action_book))
+                    }
                 }
             }
         }

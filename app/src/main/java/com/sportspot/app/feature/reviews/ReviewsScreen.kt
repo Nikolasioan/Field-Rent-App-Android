@@ -2,8 +2,8 @@ package com.sportspot.app.feature.reviews
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -99,7 +99,7 @@ fun ReviewsScreen(onBack: () -> Unit, viewModel: ReviewsViewModel = hiltViewMode
                 }
             }
             item(key = "sort") {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ReviewSort.entries.forEach { sort ->
                         SelectableChip(
                             label = stringResource(

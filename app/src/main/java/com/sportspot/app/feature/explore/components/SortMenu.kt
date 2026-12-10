@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import com.sportspot.app.R
 import com.sportspot.app.core.data.CompanySort
 
@@ -35,7 +36,7 @@ fun SortMenu(selected: CompanySort, distanceAvailable: Boolean, onSelect: (Compa
     Box(modifier) {
         AssistChip(
             onClick = { expanded = true },
-            label = { Text(selected.label()) },
+            label = { Text(selected.label(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = stringResource(R.string.cd_sort)) },
         )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {

@@ -25,6 +25,10 @@ import androidx.compose.ui.unit.dp
 object Layout {
     val CompactGutter = 20.dp
     val MaxContentWidth = 720.dp
+    /** Card grids (venues) may use more of a tablet's width, several cards per row. */
+    val MaxGridWidth = 1200.dp
+    /** Narrowest a card in a grid gets before the grid drops a column. */
+    val MinCardWidth = 320.dp
     /** Forms and sign-in pages read best narrower than lists. */
     val MaxFormWidth = 520.dp
     /** From this width on, the app shows a navigation rail instead of a bottom bar. */
@@ -38,11 +42,14 @@ object Layout {
 
 private val LocalGutter = compositionLocalOf { Layout.CompactGutter }
 
-/** Computes the gutter for the available width; used once around the navigation host. */
+/**
+ * Computes the gutter for the available width: once around the navigation host, and again with
+ * [Layout.MaxGridWidth] by screens that show card grids.
+ */
 @Composable
-fun AdaptiveGutter(content: @Composable () -> Unit) {
+fun AdaptiveGutter(maxContentWidth: Dp = Layout.MaxContentWidth, content: @Composable () -> Unit) {
     BoxWithConstraints {
-        val gutter = ((maxWidth - Layout.MaxContentWidth) / 2).coerceAtLeast(Layout.CompactGutter)
+        val gutter = ((maxWidth - maxContentWidth) / 2).coerceAtLeast(Layout.CompactGutter)
         CompositionLocalProvider(LocalGutter provides gutter) { content() }
     }
 }

@@ -75,7 +75,8 @@ private fun EmailCard(email: String, verified: Boolean, onChange: () -> Unit) {
         ListItem(
             leadingContent = { Icon(Icons.Outlined.Email, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
             overlineContent = { Text(stringResource(R.string.field_email)) },
-            headlineContent = { Text(email, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            // The ends of an address matter most: "maria.papa…@example.com".
+            headlineContent = { Text(email, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
             supportingContent = {
                 Text(
                     stringResource(if (verified) R.string.security_email_verified else R.string.security_email_unverified),

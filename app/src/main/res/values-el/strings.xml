@@ -20,7 +20,7 @@
     <string name="tab_favorites">Αγαπημένα</string>
     <string name="tab_profile">Προφίλ</string>
     <string name="tab_dashboard">Επισκόπηση</string>
-    <string name="tab_venues">Εγκαταστάσεις</string>
+    <string name="tab_venues">Χώροι</string>
 
     <string name="cd_add_favorite">Προσθήκη στα αγαπημένα</string>
     <string name="cd_remove_favorite">Αφαίρεση από τα αγαπημένα</string>
@@ -183,7 +183,7 @@
     <string name="slot_duration">Διάρκεια</string>
     <string name="slot_available">διαθέσιμο</string>
     <string name="slot_booked">κλεισμένο</string>
-    <string name="slot_past">παρελθόν</string>
+    <string name="slot_past">έληξε</string>
     <string name="slots_closed">Κλειστά αυτή την ημέρα</string>
     <string name="slots_closed_title">Κλειστά αυτή την ημέρα</string>
     <string name="slots_none_title">Δεν υπάρχουν ώρες αυτή την ημέρα</string>
