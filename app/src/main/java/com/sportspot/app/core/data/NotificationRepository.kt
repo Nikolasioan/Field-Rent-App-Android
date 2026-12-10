@@ -31,10 +31,13 @@ class NotificationRepository @Inject constructor(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private val _unread = MutableStateFlow(0)
+    private val _badge = MutableStateFlow(0)
 
-    /** Unread inbox entries, for the bell badge. */
-    val unread: StateFlow<Int> = _unread.asStateFlow()
+    /**
+     * The bell badge: notifications that arrived since the inbox was last opened. Opening the inbox
+     * clears it; the entries themselves stay highlighted as unread until they are opened.
+     */
+    val badge: StateFlow<Int> = _badge.asStateFlow()
 
     private val _arrivals = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
@@ -43,13 +46,13 @@ class NotificationRepository @Inject constructor(
 
     init {
         scope.launch {
-            session.state.collect { if (it is SessionState.SignedOut) _unread.value = 0 }
+            session.state.collect { if (it is SessionState.SignedOut) _badge.value = 0 }
         }
     }
 
     fun refreshUnread() {
         if (session.currentUser == null) return
-        scope.launch { apiCall { api.unreadCount() }.onSuccess { _unread.value = it.unread } }
+        scope.launch { apiCall { api.unreadCount() }.onSuccess { _badge.value = it.unseen } }
     }
 
     fun onPushReceived() {
@@ -61,14 +64,20 @@ class NotificationRepository @Inject constructor(
 
     /** Opening a notification marks it read (from the inbox, or from the system tray). */
     fun markRead(id: String) {
-        _unread.value = (_unread.value - 1).coerceAtLeast(0)
         scope.launch {
             apiCall { api.markRead(id) }
             refreshUnread()
         }
     }
 
-    suspend fun markAllRead(): ApiResult<Unit> = apiCall { api.markAllRead() }.onSuccess { _unread.value = 0 }
+    /** The inbox is on screen: clear the badge at once, and tell the server. */
+    fun markSeen() {
+        if (session.currentUser == null) return
+        _badge.value = 0
+        scope.launch { apiCall { api.markSeen() }.onSuccess { refreshUnread() } }
+    }
+
+    suspend fun markAllRead(): ApiResult<Unit> = apiCall { api.markAllRead() }.onSuccess { _badge.value = 0 }
 
     suspend fun settings(): ApiResult<NotificationSettings> = apiCall { api.settings() }
 

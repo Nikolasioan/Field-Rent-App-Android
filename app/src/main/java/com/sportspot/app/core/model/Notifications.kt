@@ -34,4 +34,8 @@ data class NotificationSettings(
 )
 
 @Serializable
-data class UnreadCount(val unread: Int)
+data class UnreadCount(
+    val unread: Int,
+    /** Arrived since the inbox was last opened: what the bell badge shows. */
+    val unseen: Int = unread,
+)
