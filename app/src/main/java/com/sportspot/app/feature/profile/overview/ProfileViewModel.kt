@@ -3,8 +3,10 @@ package com.sportspot.app.feature.profile.overview
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sportspot.app.core.data.AuthRepository
+import com.sportspot.app.core.model.LeagueToHandOver
 import com.sportspot.app.core.model.User
 import com.sportspot.app.core.network.ApiResult
+import com.sportspot.app.core.network.detailsOf
 import com.sportspot.app.core.session.SessionManager
 import com.sportspot.app.core.session.SessionState
 import com.sportspot.app.core.ui.UiText
@@ -14,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.builtins.ListSerializer
 import javax.inject.Inject
 
 data class ProfileUiState(
@@ -26,6 +29,8 @@ data class ProfileUiState(
     val sendingDeleteCode: Boolean = false,
     val deleting: Boolean = false,
     val deleteError: UiText? = null,
+    /** Leagues where this person is the only main coordinator: the account can go once each has another. */
+    val leaguesToHandOver: List<LeagueToHandOver> = emptyList(),
     /** The value being saved, shown right away so the switch responds instantly. */
     val personalizationPending: Boolean? = null,
 ) {
@@ -94,8 +99,23 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = auth.deleteAccount(s.deleteSecret, usesCode = s.deleteUsesCode)) {
                 is ApiResult.Success -> _state.update { ProfileUiState() }
-                is ApiResult.Failure -> _state.update { it.copy(deleting = false, deleteError = UiText.Error(result.error)) }
+                is ApiResult.Failure -> {
+                    val leagues = result.error.detailsOf(SOLE_MAIN_COORDINATOR, ListSerializer(LeagueToHandOver.serializer()))
+                    _state.update {
+                        if (leagues.isNullOrEmpty()) {
+                            it.copy(deleting = false, deleteError = UiText.Error(result.error))
+                        } else {
+                            it.copy(deleting = false, deleteDialogOpen = false, deleteSecret = "", leaguesToHandOver = leagues)
+                        }
+                    }
+                }
             }
         }
+    }
+
+    fun closeHandOver() = _state.update { it.copy(leaguesToHandOver = emptyList()) }
+
+    private companion object {
+        const val SOLE_MAIN_COORDINATOR = "sole_main_coordinator"
     }
 }

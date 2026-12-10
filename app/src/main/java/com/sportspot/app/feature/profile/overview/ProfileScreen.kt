@@ -48,6 +48,7 @@ import com.sportspot.app.feature.profile.components.SettingsGroup
 import com.sportspot.app.feature.profile.components.SettingsRow
 import com.sportspot.app.feature.profile.components.SettingsSwitchRow
 import com.sportspot.app.feature.profile.overview.components.GuestProfileContent
+import com.sportspot.app.feature.profile.overview.components.HandOverLeaguesDialog
 
 private const val SUPPORT_EMAIL = "support@sportspot.app"
 
@@ -60,6 +61,8 @@ fun ProfileScreen(
     onAccountSecurity: () -> Unit,
     onNotifications: () -> Unit,
     onVerifyEmail: () -> Unit,
+    onLeagueMembers: (String) -> Unit,
+    onLeague: (String) -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -182,6 +185,14 @@ fun ProfileScreen(
     }
 
     if (state.deleteDialogOpen) DeleteAccountDialog(state, viewModel)
+    if (state.leaguesToHandOver.isNotEmpty()) {
+        HandOverLeaguesDialog(
+            leagues = state.leaguesToHandOver,
+            onHandOver = { viewModel.closeHandOver(); onLeagueMembers(it) },
+            onOpenLeague = { viewModel.closeHandOver(); onLeague(it) },
+            onDismiss = viewModel::closeHandOver,
+        )
+    }
 }
 
 @Composable

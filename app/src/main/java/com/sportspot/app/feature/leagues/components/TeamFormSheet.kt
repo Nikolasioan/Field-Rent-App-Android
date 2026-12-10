@@ -1,27 +1,18 @@
 package com.sportspot.app.feature.leagues.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Phone
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -30,14 +21,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.sheet.AppBottomSheet
@@ -47,8 +34,8 @@ import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueTeam
 import com.sportspot.app.core.network.api.TeamRequest
 
-private val ShortNamePattern = Regex("^[A-Za-z0-9Α-Ωα-ω]{1,4}$")
-private val PhonePattern = Regex("^\\+?[0-9 ()\\-]{6,31}$")
+internal val ShortNamePattern = Regex("^[A-Za-z0-9Α-Ωα-ω]{1,4}$")
+internal val PhonePattern = Regex("^\\+?[0-9 ()\\-]{6,31}$")
 
 /** Create or edit a team: name, short name and colour for its crest, and the captain's contact. */
 @Composable
@@ -103,33 +90,7 @@ fun TeamFormSheet(
                 maxLength = 4,
             )
             Text(stringResource(R.string.team_color), style = MaterialTheme.typography.titleSmall)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                TeamPalette.forEach { hex ->
-                    val swatch = parseTeamColor(hex) ?: Color.Gray
-                    val selected = hex.equals(color, ignoreCase = true)
-                    Box(
-                        Modifier
-                            .size(36.dp)
-                            .background(swatch, CircleShape)
-                            .border(
-                                width = if (selected) 3.dp else 0.dp,
-                                color = if (selected) MaterialTheme.colorScheme.onSurface else Color.Transparent,
-                                shape = CircleShape,
-                            )
-                            .clickable { color = hex },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (selected) {
-                            Icon(
-                                Icons.Filled.Check,
-                                contentDescription = stringResource(R.string.cd_selected),
-                                tint = if (swatch.luminance() > 0.55f) Color.Black else Color.White,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
-                    }
-                }
-            }
+            TeamColorPicker(selected = color, onSelect = { color = it })
             AppTextField(
                 value = captain,
                 onValueChange = { captain = it },
