@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Rule
+import androidx.compose.material.icons.automirrored.outlined.Rule
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.SportsSoccer
@@ -80,7 +80,7 @@ fun PromotionHeader(
             Detail(Icons.Outlined.Schedule, whenLabel(promotion))
             Detail(Icons.Outlined.CalendarMonth, datesLabel(promotion))
             Detail(Icons.Outlined.SportsSoccer, fieldsLabel(promotion, fields))
-            rulesLabel(promotion)?.let { Detail(Icons.Outlined.Rule, it) }
+            rulesLabel(promotion)?.let { Detail(Icons.AutoMirrored.Outlined.Rule, it) }
         }
     }
 }

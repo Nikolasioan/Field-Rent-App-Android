@@ -17,9 +17,9 @@ data class Slot(
     val localStart: String, // "HH:mm:ss"
     val localEnd: String,
     val priceCents: Int,
+    val status: SlotStatus,
     /** The price before a deal, when [priceCents] already has one. */
     val originalPriceCents: Int? = null,
-    val status: SlotStatus,
 )
 
 @Serializable

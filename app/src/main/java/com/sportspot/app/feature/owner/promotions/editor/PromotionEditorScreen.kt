@@ -16,7 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.ConfirmationNumber
-import androidx.compose.material.icons.outlined.Label
+import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -145,7 +145,7 @@ private fun EditorForm(state: PromotionEditorUiState, viewModel: PromotionEditor
                 onValueChange = { v -> viewModel.edit { it.copy(name = v) } },
                 label = stringResource(R.string.promo_name),
                 supportingText = stringResource(if (draft.isCode) R.string.promo_name_code_hint else R.string.promo_name_deal_hint),
-                leadingIcon = Icons.Outlined.Label,
+                leadingIcon = Icons.AutoMirrored.Outlined.Label,
                 error = errors[PromotionDraft.NAME]?.let { stringResource(it) },
                 maxLength = 60,
             )
