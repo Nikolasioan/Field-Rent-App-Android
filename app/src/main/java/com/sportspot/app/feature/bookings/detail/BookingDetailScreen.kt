@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.components.promotion.PriceBreakdown
 import com.sportspot.app.feature.notifications.components.NotificationInvite
 import com.sportspot.app.core.designsystem.components.button.PrimaryButton
 import com.sportspot.app.core.designsystem.components.button.SecondaryButton
@@ -270,13 +271,12 @@ private fun WhenCard(booking: Booking) {
             )
             InfoRow(Icons.Outlined.ConfirmationNumber, stringResource(R.string.booking_reference, booking.reference))
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.checkout_total), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Text(
-                    Formatters.money(booking.priceCents, booking.currency),
-                    style = MaterialTheme.typography.titleLarge.merge(NumericStyle),
-                )
-            }
+            PriceBreakdown(
+                priceCents = booking.priceCents,
+                discountCents = booking.discountCents,
+                currency = booking.currency,
+                promotionName = booking.promotion?.let { it.code ?: it.name },
+            )
         }
     }
 }

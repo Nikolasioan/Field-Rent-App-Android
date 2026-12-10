@@ -52,5 +52,21 @@ fun messageForErrorCode(code: String): Int? = when (code) {
     "cannot_change_main" -> R.string.error_cannot_change_main
     "last_main_coordinator" -> R.string.error_last_main_coordinator
     "not_a_step_down" -> R.string.error_not_a_step_down
+    // Promotions
+    "code_invalid" -> R.string.error_code_invalid
+    "code_not_started" -> R.string.error_code_not_started
+    "code_expired" -> R.string.error_code_expired
+    "code_paused" -> R.string.error_code_paused
+    "code_used_up" -> R.string.error_code_used_up
+    "code_already_used" -> R.string.error_code_already_used
+    "code_new_customers_only" -> R.string.error_code_new_customers_only
+    "code_not_valid_here" -> R.string.error_code_not_valid_here
+    "code_min_minutes" -> R.string.error_code_min_minutes
+    "code_taken" -> R.string.error_code_taken
+    "code_in_use" -> R.string.error_code_in_use
+    "promotion_used" -> R.string.error_promotion_used
+    "promotion_ended" -> R.string.error_promotion_ended
+    "invalid_fields" -> R.string.error_invalid_fields
+    "date_in_past" -> R.string.error_date_in_past
     else -> null
 }

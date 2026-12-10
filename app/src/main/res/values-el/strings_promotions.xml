@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_apply">Εφαρμογή</string>
+    <string name="action_remove">Αφαίρεση</string>
+    <string name="action_share">Κοινοποίηση</string>
+
+    <!-- Παίκτες: προσφορές -->
+    <string name="deal_off">%1$s έκπτωση</string>
+    <string name="deal_off_each_slot">%1$s έκπτωση σε κάθε διάστημα</string>
+    <string name="deal_any_time">Κάθε μέρα, κάθε ώρα</string>
+    <string name="deal_every_day_at">Κάθε μέρα · %1$s</string>
+    <string name="deal_badge">Προσφορά −%1$s</string>
+    <string name="cd_deal">Προσφορά: %1$s έκπτωση</string>
+    <string name="deal_applied_automatically">Οι τιμές προσφοράς φαίνονται ήδη στις ώρες. Δεν χρειάζεται κωδικός.</string>
+    <string name="deal_all_fields">Όλα τα γήπεδα</string>
+    <string name="deal_min_length">Κρατήσεις %1$s ή περισσότερο</string>
+    <string name="deal_first_booking">Μόνο για την πρώτη κράτηση εδώ</string>
+    <string name="deal_until">Έως %1$s</string>
+    <string name="company_deals">Προσφορές</string>
+    <string name="slot_deal">τιμή προσφοράς</string>
+    <string name="slots_deal_min">Κλείσε %1$s ή περισσότερο για την τιμή προσφοράς.</string>
+    <string name="explore_deals_title">Προσφορές κοντά σου</string>
+    <string name="explore_deals_hint">Χαμηλότερες τιμές σε γήπεδα γύρω σου</string>
+
+    <!-- Παίκτες: πληρωμή -->
+    <string name="price_before_discount">Τιμή</string>
+    <string name="price_discount">Έκπτωση</string>
+    <string name="price_discount_named">Έκπτωση (%1$s)</string>
+    <string name="checkout_have_code">Έχεις κωδικό;</string>
+    <string name="checkout_code_label">Κωδικός έκπτωσης</string>
+    <string name="checkout_code_applied">Ο κωδικός %1$s εφαρμόστηκε</string>
+    <string name="checkout_code_better_deal">Ο κωδικός ισχύει, αλλά η προσφορά σε αυτές τις ώρες σε συμφέρει περισσότερο, οπότε κρατήσαμε την προσφορά.</string>
+
+    <!-- Ειδοποιήσεις -->
+    <string name="notif_cat_deals">Προσφορές κοντά σου</string>
+    <string name="notif_cat_deals_desc">Όταν ένα γήπεδο κοντά σου ξεκινά προσφορά για άθλημα που παίζεις. Το πολύ μία φορά την εβδομάδα ανά γήπεδο.</string>
+
+    <!-- Σφάλματα -->
+    <string name="error_code_invalid">Αυτός ο κωδικός δεν υπάρχει. Έλεγξε την ορθογραφία.</string>
+    <string name="error_code_not_started">Αυτός ο κωδικός δεν ισχύει ακόμη.</string>
+    <string name="error_code_expired">Αυτός ο κωδικός έχει λήξει.</string>
+    <string name="error_code_paused">Το γήπεδο έχει παύσει αυτόν τον κωδικό προς το παρόν.</string>
+    <string name="error_code_used_up">Αυτός ο κωδικός έχει εξαντληθεί.</string>
+    <string name="error_code_already_used">Έχεις ήδη χρησιμοποιήσει αυτόν τον κωδικό.</string>
+    <string name="error_code_new_customers_only">Αυτός ο κωδικός ισχύει για την πρώτη κράτηση σε αυτό το γήπεδο.</string>
+    <string name="error_code_not_valid_here">Αυτός ο κωδικός δεν ισχύει για αυτό το γήπεδο ή αυτή την ώρα.</string>
+    <string name="error_code_min_minutes">Αυτός ο κωδικός θέλει μεγαλύτερη κράτηση.</string>
+    <string name="error_code_taken">Έχεις ήδη μια ενεργή προώθηση με αυτόν τον κωδικό.</string>
+    <string name="error_code_in_use">Ο κωδικός έχει ήδη χρησιμοποιηθεί, οπότε δεν αλλάζει. Τερμάτισέ τον και φτιάξε νέο.</string>
+    <string name="error_promotion_used">Έγιναν κρατήσεις με αυτή την προώθηση. Τερμάτισέ την, ώστε να μείνουν τα αποτελέσματά της.</string>
+    <string name="error_promotion_ended">Αυτή η προώθηση έχει τελειώσει.</string>
+    <string name="error_invalid_fields">Κάποια από αυτά τα γήπεδα δεν ανήκουν σε αυτή την εγκατάσταση.</string>
+    <string name="error_date_in_past">Η ημερομηνία έναρξης έχει περάσει.</string>
+
+    <!-- Ιδιοκτήτες: λίστα -->
+    <string name="promo_title">Προωθήσεις</string>
+    <string name="promo_new">Νέα προώθηση</string>
+    <string name="promo_edit">Επεξεργασία προώθησης</string>
+    <string name="promo_list_hint">Γέμισε τις ήσυχες ώρες με μια προσφορά ή δώσε κωδικό σε όποιους θέλεις. Οι κρατήσεις που έγιναν κρατούν πάντα την τιμή τους.</string>
+    <string name="promo_empty_title">Γέμισε τις ήσυχες ώρες</string>
+    <string name="promo_empty_message">Κατέβασε την τιμή τις ώρες που μένουν άδειες ή δώσε κωδικό σε μια ομάδα, ένα σχολείο ή τους ακόλουθούς σου. Θα δεις αν αποδίδει.</string>
+    <string name="promo_finished">Ολοκληρωμένες</string>
+    <string name="promo_state_running">Σε ισχύ</string>
+    <string name="promo_state_scheduled">Ξεκινά αργότερα</string>
+    <string name="promo_state_paused">Σε παύση</string>
+    <string name="promo_state_used_up">Εξαντλήθηκε</string>
+    <string name="promo_state_ended">Τελείωσε</string>
+    <string name="promo_kind_deal">Αυτόματη προσφορά</string>
+    <string name="promo_kind_deal_hint">Χαμηλότερες τιμές για όλους, τις μέρες και ώρες που διαλέγεις.</string>
+    <string name="promo_kind_code">Κωδικός έκπτωσης</string>
+    <string name="promo_kind_code_hint">Έκπτωση παίρνουν μόνο όσοι γράψουν τον κωδικό στην πληρωμή.</string>
+    <plurals name="promo_uses">
+        <item quantity="one">%1$d κράτηση</item>
+        <item quantity="other">%1$d κρατήσεις</item>
+    </plurals>
+    <string name="promo_uses_of">%1$d από %2$d χρησιμοποιήθηκαν</string>
+    <string name="promo_earned">%1$s έσοδα</string>
+    <string name="promo_starts_on">Ξεκινά %1$s</string>
+    <string name="dashboard_promotions_hint">Προσφορές και κωδικοί έκπτωσης, και αν αποδίδουν</string>
+
+    <!-- Ιδιοκτήτες: επεξεργασία -->
+    <string name="promo_section_what">Τι βλέπουν οι παίκτες</string>
+    <string name="promo_name">Όνομα</string>
+    <string name="promo_name_deal_hint">Για παράδειγμα «Απογευματινή προσφορά»</string>
+    <string name="promo_name_code_hint">Για παράδειγμα «Ομάδα σχολείου». Το βλέπεις μόνο εσύ.</string>
+    <string name="promo_code">Κωδικός</string>
+    <string name="promo_code_hint">3 έως 20 λατινικά γράμματα, αριθμοί ή παύλες</string>
+    <string name="promo_code_locked">Ο κωδικός έχει ήδη χρησιμοποιηθεί, οπότε μένει ίδιος.</string>
+    <string name="promo_code_generate">Τυχαίος κωδικός</string>
+    <string name="promo_section_discount">Έκπτωση</string>
+    <string name="promo_discount_deal_hint">Αφαιρείται από την τιμή κάθε διαστήματος που καλύπτει.</string>
+    <string name="promo_discount_code_hint">Αφαιρείται από την κράτηση. Ένα σταθερό ποσό αφαιρείται μία φορά.</string>
+    <string name="promo_type_percent">Ποσοστό (%)</string>
+    <string name="promo_type_amount">Ποσό (%1$s)</string>
+    <string name="promo_value">Έκπτωση</string>
+    <string name="promo_value_per_slot">Σε κάθε διάστημα</string>
+    <string name="promo_section_when">Πότε</string>
+    <string name="promo_starts">Έναρξη</string>
+    <string name="promo_ends">Λήξη</string>
+    <string name="promo_no_end">Χωρίς λήξη</string>
+    <string name="promo_days">Ημέρες</string>
+    <string name="promo_only_hours">Μόνο ορισμένες ώρες</string>
+    <string name="promo_only_hours_hint">Για παράδειγμα τις ήσυχες απογευματινές ώρες</string>
+    <string name="promo_from">Από</string>
+    <string name="promo_to">Έως</string>
+    <string name="promo_section_fields">Γήπεδα</string>
+    <string name="promo_fields_hint">Διάλεξε για ποια γήπεδα ισχύει.</string>
+    <string name="promo_section_rules">Όρια</string>
+    <string name="promo_rules_hint">Όλα προαιρετικά. Η εφαρμογή τα ελέγχει σε κάθε κράτηση.</string>
+    <string name="promo_max_uses">Μέγιστες κρατήσεις συνολικά</string>
+    <string name="promo_max_uses_hint">Άφησέ το κενό για χωρίς όριο</string>
+    <string name="promo_once_per_player">Μία φορά ανά παίκτη</string>
+    <string name="promo_once_per_player_hint">Ο καθένας μπορεί να το χρησιμοποιήσει σε μία κράτηση</string>
+    <string name="promo_new_customers">Μόνο πρώτη κράτηση</string>
+    <string name="promo_new_customers_hint">Μόνο για όσους δεν έχουν κλείσει ποτέ εδώ</string>
+    <string name="promo_min_length">Ελάχιστη διάρκεια κράτησης</string>
+    <string name="promo_min_length_any">Οποιαδήποτε</string>
+    <string name="promo_edit_note">Οι αλλαγές ισχύουν για νέες κρατήσεις. Όσες έγιναν ήδη κρατούν την τιμή τους.</string>
+    <string name="promo_create_deal">Έναρξη προσφοράς</string>
+    <string name="promo_create_code">Δημιουργία κωδικού</string>
+    <string name="promo_error_code">Χρησιμοποίησε 3 έως 20 λατινικά γράμματα, αριθμούς ή παύλες.</string>
+    <string name="promo_error_percent">Γράψε έναν αριθμό από 1 έως 100.</string>
+    <string name="promo_error_dates">Η λήξη πρέπει να είναι ίδια ή μετά την έναρξη.</string>
+    <string name="promo_error_end_past">Η ημερομηνία λήξης έχει περάσει.</string>
+    <string name="promo_error_days">Διάλεξε τουλάχιστον μία μέρα.</string>
+    <string name="promo_error_hours">Η λήξη πρέπει να είναι μετά την έναρξη (00:00 σημαίνει μεσάνυχτα).</string>
+    <string name="promo_error_max_uses">Γράψε έναν αριθμό από 1 έως 100.000.</string>
+
+    <!-- Ιδιοκτήτες: μία προώθηση και τα αποτελέσματά της -->
+    <string name="promo_dates_range">%1$s – %2$s</string>
+    <string name="promo_dates_open">Από %1$s, χωρίς λήξη</string>
+    <string name="promo_rule_max_uses">Έως %1$d κρατήσεις</string>
+    <string name="promo_code_copy">Αντιγραφή κωδικού</string>
+    <string name="promo_code_copied">Ο κωδικός αντιγράφηκε</string>
+    <string name="promo_share_text">%1$s στο %2$s! Χρησιμοποίησε τον κωδικό %3$s όταν κλείνεις στο SportSpot.</string>
+    <string name="promo_results">Αποτελέσματα</string>
+    <string name="promo_measured">Μέτρηση %1$s – %2$s</string>
+    <string name="promo_measured_day">Μέτρηση στις %1$s</string>
+    <string name="promo_result_bookings">Κρατήσεις</string>
+    <string name="promo_result_earned">Έσοδα (μετά την έκπτωση)</string>
+    <string name="promo_result_discount">Δόθηκαν ως έκπτωση</string>
+    <string name="promo_verdict_too_early">Είναι νωρίς ακόμη</string>
+    <string name="promo_verdict_too_early_msg">Δώσε του περίπου μία εβδομάδα ή μερικές κρατήσεις για να φανεί αποτέλεσμα.</string>
+    <string name="promo_verdict_paying_off">Αποδίδει</string>
+    <string name="promo_verdict_paying_off_msg">Οι ώρες της έφεραν %1$s περισσότερα από τις ίδιες ώρες πριν, μετά την έκπτωση.</string>
+    <string name="promo_verdict_not_paying_off">Δεν αποδίδει ακόμη</string>
+    <string name="promo_verdict_not_paying_off_msg">Οι ώρες της φέρνουν λιγότερα από πριν, λόγω της έκπτωσης. Δοκίμασε μικρότερη έκπτωση ή άλλες ώρες.</string>
+    <string name="promo_verdict_bringing_new">Φέρνει νέο κόσμο</string>
+    <plurals name="promo_verdict_bringing_new_msg">
+        <item quantity="one">Το μοναδικό άτομο που τη χρησιμοποίησε ήταν νέο στο γήπεδό σου.</item>
+        <item quantity="other">%1$d από τα %2$d άτομα που τη χρησιμοποίησαν ήταν νέα στο γήπεδό σου.</item>
+    </plurals>
+    <string name="promo_verdict_mostly_regulars">Κυρίως οι τακτικοί σου</string>
+    <plurals name="promo_verdict_mostly_regulars_msg">
+        <item quantity="one">Το μοναδικό άτομο που τη χρησιμοποίησε είχε ξαναπαίξει εδώ. Δεν έφερε ακόμη κάποιον νέο.</item>
+        <item quantity="other">%1$d από τα %2$d άτομα που τη χρησιμοποίησαν είχαν ξαναπαίξει εδώ. Έφερε λίγους νέους ακόμη.</item>
+    </plurals>
+    <string name="promo_hours_title">Οι ώρες της, πριν και κατά τη διάρκεια</string>
+    <string name="promo_hours_subtitle">Ίδιες μέρες και ώρες, για το ίδιο διάστημα ακριβώς πριν ξεκινήσει.</string>
+    <string name="promo_hours_no_before">Δεν υπάρχουν ακόμη προηγούμενες εβδομάδες για σύγκριση. Πόσο γεμάτες είναι οι ώρες της τώρα:</string>
+    <string name="promo_hours_before">Πριν</string>
+    <string name="promo_hours_during">Με προσφορά</string>
+    <string name="promo_full_percent">%1$d%%</string>
+    <string name="promo_hours_bookings">Κρατήσεις</string>
+    <string name="promo_hours_revenue">Έσοδα</string>
+    <string name="promo_hours_extra">Επιπλέον έσοδα μετά την έκπτωση</string>
+    <string name="promo_season_no_gain">Οι ώρες της δεν γέμισαν περισσότερο. Οι υπόλοιπες ώρες σου πήγαν από %1$d%% σε %2$d%%.</string>
+    <string name="promo_season_everywhere">Γέμισαν και οι υπόλοιπες ώρες σου (%1$d%% → %2$d%%), οπότε μέρος της αλλαγής οφείλεται στην εποχή, όχι μόνο στην προσφορά.</string>
+    <string name="promo_season_deal">Οι υπόλοιπες ώρες σου έμειναν περίπου ίδιες (%1$d%% → %2$d%%), οπότε η αλλαγή οφείλεται στην προσφορά.</string>
+    <string name="promo_people_title">Ποιοι τη χρησιμοποίησαν</string>
+    <string name="promo_people_subtitle">Νέοι πελάτες, όσοι είχαν ξαναπαίξει εδώ, και αν οι νέοι ξαναήρθαν αργότερα σε κανονική τιμή.</string>
+    <string name="promo_people_none">Δεν τη χρησιμοποίησε κανείς ακόμη.</string>
+    <plurals name="promo_people_new">
+        <item quantity="one">%1$d νέος στο γήπεδό σου</item>
+        <item quantity="other">%1$d νέοι στο γήπεδό σου</item>
+    </plurals>
+    <plurals name="promo_people_returning">
+        <item quantity="one">%1$d είχε ξαναπαίξει εδώ</item>
+        <item quantity="other">%1$d είχαν ξαναπαίξει εδώ</item>
+    </plurals>
+    <plurals name="promo_people_came_back">
+        <item quantity="one">Ο νέος πελάτης ξαναήρθε αργότερα σε κανονική τιμή και πλήρωσε %3$s.</item>
+        <item quantity="other">%1$d από τους %2$d νέους ξαναήρθαν αργότερα σε κανονική τιμή και πλήρωσαν %3$s.</item>
+    </plurals>
+    <string name="promo_people_came_back_none">Κανείς από τους νέους δεν ξαναήρθε σε κανονική τιμή ακόμη.</string>
+    <string name="promo_pause">Παύση</string>
+    <string name="promo_pause_hint">Σε παύση, κανείς δεν παίρνει την έκπτωση. Μπορείς να την ξανανοίξεις όποτε θέλεις.</string>
+    <string name="promo_resume">Ενεργοποίηση ξανά</string>
+    <string name="promo_resume_hint">Είναι σε παύση: κανείς δεν παίρνει την έκπτωση τώρα.</string>
+    <string name="promo_paused_message">Σε παύση</string>
+    <string name="promo_resumed_message">Ενεργή ξανά</string>
+    <string name="promo_end">Τερματισμός προώθησης</string>
+    <string name="promo_end_title">Τερματισμός αυτής της προώθησης;</string>
+    <string name="promo_end_message">Κανείς δεν θα παίρνει πια την έκπτωση. Οι κρατήσεις που έγιναν κρατούν την τιμή τους και τα αποτελέσματα μένουν εδώ.</string>
+    <string name="promo_ended_message">Η προώθηση τερματίστηκε</string>
+    <string name="promo_delete">Διαγραφή προώθησης</string>
+    <string name="promo_delete_title">Διαγραφή αυτής της προώθησης;</string>
+    <string name="promo_delete_message">Δεν τη χρησιμοποίησε κανείς ακόμη, οπότε θα αφαιρεθεί εντελώς.</string>
+    <string name="promo_over_note">Αυτή η προώθηση τελείωσε. Οι κρατήσεις που έγιναν με αυτή κράτησαν την τιμή τους.</string>
+
+    <!-- Ιδιοκτήτες: πίνακας -->
+    <string name="insights_promotions">Προωθήσεις</string>
+    <string name="insights_promotions_hint">Απέδωσαν οι εκπτώσεις σου σε αυτή την περίοδο;</string>
+    <string name="insights_promotions_empty">Καμία προώθηση σε αυτή την περίοδο. Μια προσφορά στις ήσυχες ώρες μπορεί να γεμίσει άδεια διαστήματα.</string>
+    <string name="insights_promotions_failed">Δεν φορτώθηκαν οι προωθήσεις σου αυτή τη στιγμή.</string>
+    <string name="insights_promotions_manage">Διαχείριση προωθήσεων</string>
+    <plurals name="insights_promotions_all">
+        <item quantity="one">Δες και τις %1$d</item>
+        <item quantity="other">Δες και τις %1$d</item>
+    </plurals>
+    <string name="insights_promotion_line">%1$s · %2$s έσοδα · %3$s έκπτωση</string>
+    <plurals name="promo_bookings">
+        <item quantity="one">%1$d κράτηση</item>
+        <item quantity="other">%1$d κρατήσεις</item>
+    </plurals>
+</resources>

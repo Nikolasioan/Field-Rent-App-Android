@@ -4,8 +4,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.sportspot.app.R
 import com.sportspot.app.core.data.BookingRepository
 import com.sportspot.app.core.data.CompanyRepository
+import com.sportspot.app.core.data.PromotionRepository
+import com.sportspot.app.core.model.CodeStatus
+import com.sportspot.app.core.model.PriceQuote
 import com.sportspot.app.core.model.Booking
 import com.sportspot.app.core.model.CompanyDetail
 import com.sportspot.app.core.model.FieldInfo
@@ -42,6 +46,16 @@ data class CheckoutUiState(
     val pendingBooking: Booking? = null, // created, waiting for online payment
     val error: UiText? = null,
     val loadError: AppError? = null,
+    /** The price the server works out, with the best deal or the code. Null until it's known. */
+    val quote: PriceQuote? = null,
+    val codeOpen: Boolean = false,
+    val codeInput: String = "",
+    /** The code that lowers this booking's price; sent with the booking. */
+    val appliedCode: String? = null,
+    val codeChecking: Boolean = false,
+    val codeError: UiText? = null,
+    /** The code was valid, but the deal already on these slots saves more. */
+    val betterDealKept: Boolean = false,
 ) {
     val availableMethods: List<PaymentMethod>
         get() = buildList {
@@ -60,6 +74,7 @@ class CheckoutViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val companies: CompanyRepository,
     private val bookings: BookingRepository,
+    private val promotions: PromotionRepository,
     session: SessionManager,
 ) : ViewModel() {
 
@@ -83,16 +98,59 @@ class CheckoutViewModel @Inject constructor(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, loadError = null) }
             val fieldDeferred = async { companies.field(route.fieldId) }
+            val quoteDeferred = async { promotions.quote(route.fieldId, route.startAt, route.slotCount, _state.value.appliedCode) }
             val companyResult = companies.company(route.companyId)
             val fieldResult = fieldDeferred.await()
             if (companyResult is ApiResult.Success && fieldResult is ApiResult.Success) {
                 _state.update { s ->
-                    val updated = s.copy(isLoading = false, company = companyResult.data, field = fieldResult.data)
+                    // Without a quote (an older server, a hiccup) the slot prices the player picked still hold.
+                    val quote = (quoteDeferred.await() as? ApiResult.Success)?.data
+                    val updated = s.copy(isLoading = false, company = companyResult.data, field = fieldResult.data, quote = quote ?: s.quote)
                     updated.copy(paymentMethod = updated.availableMethods.firstOrNull())
                 }
             } else {
                 val error = (companyResult as? ApiResult.Failure)?.error ?: (fieldResult as ApiResult.Failure).error
                 _state.update { it.copy(isLoading = false, loadError = error) }
+            }
+        }
+    }
+
+    fun openCode() = _state.update { it.copy(codeOpen = true) }
+
+    fun onCodeChange(v: String) = _state.update {
+        it.copy(codeInput = v.filter { c -> c.isLetterOrDigit() || c == '-' }.take(20).uppercase(), codeError = null)
+    }
+
+    fun applyCode() {
+        val code = _state.value.codeInput.trim()
+        if (code.length < 3 || _state.value.codeChecking) {
+            if (code.isNotEmpty()) _state.update { it.copy(codeError = UiText.Res(R.string.error_code_invalid)) }
+            return
+        }
+        viewModelScope.launch {
+            _state.update { it.copy(codeChecking = true, codeError = null, betterDealKept = false) }
+            when (val result = promotions.quote(route.fieldId, route.startAt, route.slotCount, code)) {
+                is ApiResult.Success -> {
+                    val applied = result.data.codeStatus == CodeStatus.APPLIED
+                    _state.update {
+                        it.copy(
+                            codeChecking = false,
+                            quote = result.data,
+                            appliedCode = code.takeIf { applied },
+                            betterDealKept = !applied,
+                        )
+                    }
+                }
+                is ApiResult.Failure -> _state.update { it.copy(codeChecking = false, codeError = UiText.Error(result.error)) }
+            }
+        }
+    }
+
+    fun removeCode() {
+        _state.update { it.copy(appliedCode = null, codeInput = "", codeError = null, betterDealKept = false) }
+        viewModelScope.launch {
+            (promotions.quote(route.fieldId, route.startAt, route.slotCount, null) as? ApiResult.Success)?.let { r ->
+                _state.update { it.copy(quote = r.data) }
             }
         }
     }
@@ -123,6 +181,7 @@ class CheckoutViewModel @Inject constructor(
                 notes = s.notes,
                 contactPhone = s.phone,
                 idempotencyKey = idempotencyKey,
+                promoCode = s.appliedCode,
             )
             when (result) {
                 is ApiResult.Success -> {

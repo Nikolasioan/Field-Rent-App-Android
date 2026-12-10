@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -16,9 +17,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
+import com.sportspot.app.core.designsystem.theme.DealText
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.model.Slot
 import com.sportspot.app.core.model.SlotStatus
@@ -39,6 +44,7 @@ fun SlotGrid(
     val bookedLabel = stringResource(R.string.slot_booked)
     val availableLabel = stringResource(R.string.slot_available)
     val pastLabel = stringResource(R.string.slot_past)
+    val dealLabel = stringResource(R.string.slot_deal)
     FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -67,7 +73,7 @@ fun SlotGrid(
                 modifier = Modifier
                     .weight(1f)
                     .semantics {
-                        contentDescription = time
+                        contentDescription = if (slot.originalPriceCents != null && available) "$time, $dealLabel" else time
                         stateDescription = when (slot.status) {
                             SlotStatus.AVAILABLE -> availableLabel
                             SlotStatus.BOOKED -> bookedLabel
@@ -81,13 +87,28 @@ fun SlotGrid(
                         style = MaterialTheme.typography.titleSmall.merge(NumericStyle),
                         textDecoration = if (available) null else TextDecoration.LineThrough,
                     )
+                    val original = slot.originalPriceCents
+                    if (available && original != null) {
+                        // A deal: the old price struck through above the new one.
+                        Text(
+                            Formatters.money(original, currency),
+                            style = MaterialTheme.typography.labelSmall,
+                            textDecoration = TextDecoration.LineThrough,
+                            color = LocalContentColor.current.copy(alpha = 0.6f),
+                        )
+                    }
                     Text(
                         when (slot.status) {
                             SlotStatus.AVAILABLE -> Formatters.money(slot.priceCents, currency)
                             SlotStatus.BOOKED -> bookedLabel
                             SlotStatus.PAST -> pastLabel
                         },
-                        style = MaterialTheme.typography.labelSmall,
+                        style = if (available && original != null) {
+                            MaterialTheme.typography.labelMedium.merge(TextStyle(fontWeight = FontWeight.Bold))
+                        } else {
+                            MaterialTheme.typography.labelSmall
+                        },
+                        color = if (available && original != null && !selected) DealText else Color.Unspecified,
                     )
                 }
             }

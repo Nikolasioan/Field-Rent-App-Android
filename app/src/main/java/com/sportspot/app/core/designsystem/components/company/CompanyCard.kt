@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.image.RemoteImage
+import com.sportspot.app.core.designsystem.components.promotion.DealBadge
 import com.sportspot.app.core.designsystem.components.rating.RatingBadge
 import com.sportspot.app.core.designsystem.components.sport.SportBadge
 import com.sportspot.app.core.designsystem.components.sport.coverIcon
@@ -60,6 +61,9 @@ fun CompanyCard(
                 // Without a cover photo, show the venue's own sport rather than a football for everyone.
                 placeholderIcon = company.sports.coverIcon,
             )
+            company.deal?.let { deal ->
+                DealBadge(deal, company.currency, Modifier.align(Alignment.TopStart).padding(12.dp))
+            }
             if (onToggleFavorite != null) {
                 IconButton(
                     onClick = onToggleFavorite,

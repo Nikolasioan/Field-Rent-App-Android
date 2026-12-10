@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deals and discount codes: what players see, and what owners create and measure. -->
+<resources>
+    <string name="action_apply">Apply</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_share">Share</string>
+
+    <!-- Players: deals on venues and slots -->
+    <string name="deal_off">%1$s off</string>
+    <string name="deal_off_each_slot">%1$s off each slot</string>
+    <string name="deal_any_time">Any day, any time</string>
+    <string name="deal_every_day_at">Every day · %1$s</string>
+    <string name="deal_badge">Deal −%1$s</string>
+    <string name="cd_deal">Deal: %1$s off</string>
+    <string name="deal_applied_automatically">Deal prices are already in the slots. No code needed.</string>
+    <string name="deal_all_fields">All fields</string>
+    <string name="deal_min_length">Bookings of %1$s or more</string>
+    <string name="deal_first_booking">First booking here only</string>
+    <string name="deal_until">Until %1$s</string>
+    <string name="company_deals">Deals</string>
+    <string name="slot_deal">deal price</string>
+    <string name="slots_deal_min">Book %1$s or more to get the deal price.</string>
+    <string name="explore_deals_title">Deals near you</string>
+    <string name="explore_deals_hint">Lower prices at venues around you</string>
+
+    <!-- Players: checkout -->
+    <string name="price_before_discount">Price</string>
+    <string name="price_discount">Discount</string>
+    <string name="price_discount_named">Discount (%1$s)</string>
+    <string name="checkout_have_code">Have a code?</string>
+    <string name="checkout_code_label">Discount code</string>
+    <string name="checkout_code_applied">Code %1$s applied</string>
+    <string name="checkout_code_better_deal">This code works, but the deal on these slots saves you more, so we kept the deal.</string>
+
+    <!-- Notifications -->
+    <string name="notif_cat_deals">Deals near you</string>
+    <string name="notif_cat_deals_desc">When a venue near you starts a deal for a sport you play. At most once a week per venue.</string>
+
+    <!-- Errors -->
+    <string name="error_code_invalid">This code doesn\'t exist. Check the spelling.</string>
+    <string name="error_code_not_started">This code isn\'t active yet.</string>
+    <string name="error_code_expired">This code has expired.</string>
+    <string name="error_code_paused">This code is paused by the venue right now.</string>
+    <string name="error_code_used_up">This code has been used up.</string>
+    <string name="error_code_already_used">You\'ve already used this code.</string>
+    <string name="error_code_new_customers_only">This code is for a first booking at this venue.</string>
+    <string name="error_code_not_valid_here">This code isn\'t valid for this field or time.</string>
+    <string name="error_code_min_minutes">This code needs a longer booking.</string>
+    <string name="error_code_taken">You already have a running promotion with this code.</string>
+    <string name="error_code_in_use">People already used this code, so it can\'t change. End it and create a new one.</string>
+    <string name="error_promotion_used">Bookings were made with this promotion. End it instead, so its results stay.</string>
+    <string name="error_promotion_ended">This promotion has ended.</string>
+    <string name="error_invalid_fields">Some of these fields aren\'t part of this venue.</string>
+    <string name="error_date_in_past">The start date is in the past.</string>
+
+    <!-- Owners: list -->
+    <string name="promo_title">Promotions</string>
+    <string name="promo_new">Create a promotion</string>
+    <string name="promo_edit">Edit promotion</string>
+    <string name="promo_list_hint">Fill quiet hours with a deal, or give a code to the people you choose. Bookings already made always keep their price.</string>
+    <string name="promo_empty_title">Fill your quiet hours</string>
+    <string name="promo_empty_message">Lower the price at the times that stay empty, or give a code to a team, a school or your followers. You\'ll see if it pays off.</string>
+    <string name="promo_finished">Finished</string>
+    <string name="promo_state_running">Running</string>
+    <string name="promo_state_scheduled">Starts later</string>
+    <string name="promo_state_paused">Paused</string>
+    <string name="promo_state_used_up">Used up</string>
+    <string name="promo_state_ended">Ended</string>
+    <string name="promo_kind_deal">Automatic deal</string>
+    <string name="promo_kind_deal_hint">Lower prices for everyone, at the days and hours you choose.</string>
+    <string name="promo_kind_code">Discount code</string>
+    <string name="promo_kind_code_hint">Only people who type the code at checkout get the discount.</string>
+    <plurals name="promo_uses">
+        <item quantity="one">%1$d booking</item>
+        <item quantity="other">%1$d bookings</item>
+    </plurals>
+    <string name="promo_uses_of">%1$d of %2$d used</string>
+    <string name="promo_earned">%1$s earned</string>
+    <string name="promo_starts_on">Starts %1$s</string>
+    <string name="dashboard_promotions_hint">Deals and discount codes, and whether they pay off</string>
+
+    <!-- Owners: editor -->
+    <string name="promo_section_what">What players see</string>
+    <string name="promo_name">Name</string>
+    <string name="promo_name_deal_hint">For example \"Afternoon deal\"</string>
+    <string name="promo_name_code_hint">For example \"School team\". Only you see it.</string>
+    <string name="promo_code">Code</string>
+    <string name="promo_code_hint">3 to 20 letters, numbers or dashes</string>
+    <string name="promo_code_locked">People already used this code, so it stays the same.</string>
+    <string name="promo_code_generate">Make a random code</string>
+    <string name="promo_section_discount">Discount</string>
+    <string name="promo_discount_deal_hint">Taken off the price of each slot it covers.</string>
+    <string name="promo_discount_code_hint">Taken off the booking. A fixed amount comes off once.</string>
+    <string name="promo_type_percent">Percent (%)</string>
+    <string name="promo_type_amount">Amount (%1$s)</string>
+    <string name="promo_value">Discount</string>
+    <string name="promo_value_per_slot">Off each slot</string>
+    <string name="promo_section_when">When</string>
+    <string name="promo_starts">Starts</string>
+    <string name="promo_ends">Ends</string>
+    <string name="promo_no_end">No end date</string>
+    <string name="promo_days">Days</string>
+    <string name="promo_only_hours">Only certain hours</string>
+    <string name="promo_only_hours_hint">For example the quiet afternoon hours</string>
+    <string name="promo_from">From</string>
+    <string name="promo_to">To</string>
+    <string name="promo_section_fields">Fields</string>
+    <string name="promo_fields_hint">Choose the fields it\'s for.</string>
+    <string name="promo_section_rules">Limits</string>
+    <string name="promo_rules_hint">All optional. The app checks them on every booking.</string>
+    <string name="promo_max_uses">Most bookings in total</string>
+    <string name="promo_max_uses_hint">Leave empty for no limit</string>
+    <string name="promo_once_per_player">Once per player</string>
+    <string name="promo_once_per_player_hint">Each person can use it for one booking</string>
+    <string name="promo_new_customers">First booking only</string>
+    <string name="promo_new_customers_hint">Only for people who never booked here before</string>
+    <string name="promo_min_length">Shortest booking</string>
+    <string name="promo_min_length_any">Any length</string>
+    <string name="promo_edit_note">Changes apply to new bookings. Bookings already made keep their price.</string>
+    <string name="promo_create_deal">Start the deal</string>
+    <string name="promo_create_code">Create the code</string>
+    <string name="promo_error_code">Use 3 to 20 letters, numbers or dashes.</string>
+    <string name="promo_error_percent">Enter a number from 1 to 100.</string>
+    <string name="promo_error_dates">The end date must be on or after the start date.</string>
+    <string name="promo_error_end_past">The end date is in the past.</string>
+    <string name="promo_error_days">Choose at least one day.</string>
+    <string name="promo_error_hours">The end must be after the start (00:00 means midnight).</string>
+    <string name="promo_error_max_uses">Enter a number from 1 to 100,000.</string>
+
+    <!-- Owners: one promotion and its results -->
+    <string name="promo_dates_range">%1$s – %2$s</string>
+    <string name="promo_dates_open">From %1$s, no end date</string>
+    <string name="promo_rule_max_uses">Up to %1$d bookings</string>
+    <string name="promo_code_copy">Copy code</string>
+    <string name="promo_code_copied">Code copied</string>
+    <string name="promo_share_text">%1$s at %2$s! Use the code %3$s when you book in SportSpot.</string>
+    <string name="promo_results">Results</string>
+    <string name="promo_measured">Measured %1$s – %2$s</string>
+    <string name="promo_measured_day">Measured on %1$s</string>
+    <string name="promo_result_bookings">Bookings</string>
+    <string name="promo_result_earned">Earned (after discount)</string>
+    <string name="promo_result_discount">Given as discount</string>
+    <string name="promo_verdict_too_early">Too early to tell</string>
+    <string name="promo_verdict_too_early_msg">Give it about a week, or a few bookings, to see a result.</string>
+    <string name="promo_verdict_paying_off">It\'s paying off</string>
+    <string name="promo_verdict_paying_off_msg">Its hours earned %1$s more than the same hours before it, after the discount.</string>
+    <string name="promo_verdict_not_paying_off">Not paying off yet</string>
+    <string name="promo_verdict_not_paying_off_msg">Its hours earn less than before, because of the discount. Try a smaller discount or other hours.</string>
+    <string name="promo_verdict_bringing_new">It\'s bringing new people</string>
+    <plurals name="promo_verdict_bringing_new_msg">
+        <item quantity="one">The one person who used it was new to your venue.</item>
+        <item quantity="other">%1$d of the %2$d people who used it were new to your venue.</item>
+    </plurals>
+    <string name="promo_verdict_mostly_regulars">Mostly your regulars</string>
+    <plurals name="promo_verdict_mostly_regulars_msg">
+        <item quantity="one">The one person who used it had already played here. It brought no one new yet.</item>
+        <item quantity="other">%1$d of the %2$d people who used it had already played here. It brought few new people yet.</item>
+    </plurals>
+    <string name="promo_hours_title">Its hours, before and during</string>
+    <string name="promo_hours_subtitle">The same days and hours, over the same length of time just before it started.</string>
+    <string name="promo_hours_no_before">There are no earlier weeks to compare with yet. How full its hours are now:</string>
+    <string name="promo_hours_before">Before</string>
+    <string name="promo_hours_during">With deal</string>
+    <string name="promo_full_percent">%1$d%%</string>
+    <string name="promo_hours_bookings">Bookings</string>
+    <string name="promo_hours_revenue">Earned</string>
+    <string name="promo_hours_extra">Extra money after the discount</string>
+    <string name="promo_season_no_gain">Its hours didn\'t get busier. Your other hours went from %1$d%% to %2$d%% full.</string>
+    <string name="promo_season_everywhere">Your other hours got busier too (%1$d%% → %2$d%%), so part of this is the season, not only the deal.</string>
+    <string name="promo_season_deal">Your other hours stayed about the same (%1$d%% → %2$d%%), so the change comes from the deal.</string>
+    <string name="promo_people_title">Who used it</string>
+    <string name="promo_people_subtitle">New people, people who already played here, and whether the new ones came back later at full price.</string>
+    <string name="promo_people_none">No one has used it yet.</string>
+    <plurals name="promo_people_new">
+        <item quantity="one">%1$d new to your venue</item>
+        <item quantity="other">%1$d new to your venue</item>
+    </plurals>
+    <plurals name="promo_people_returning">
+        <item quantity="one">%1$d had played here before</item>
+        <item quantity="other">%1$d had played here before</item>
+    </plurals>
+    <plurals name="promo_people_came_back">
+        <item quantity="one">The new person came back later at full price and paid %3$s.</item>
+        <item quantity="other">%1$d of the %2$d new people came back later at full price and paid %3$s.</item>
+    </plurals>
+    <string name="promo_people_came_back_none">None of the new people came back at full price yet.</string>
+    <string name="promo_pause">Pause</string>
+    <string name="promo_pause_hint">While paused, no one gets the discount. You can turn it back on any time.</string>
+    <string name="promo_resume">Turn back on</string>
+    <string name="promo_resume_hint">It\'s paused: no one gets the discount right now.</string>
+    <string name="promo_paused_message">Paused</string>
+    <string name="promo_resumed_message">Turned back on</string>
+    <string name="promo_end">End promotion</string>
+    <string name="promo_end_title">End this promotion?</string>
+    <string name="promo_end_message">No one will get the discount any more. Bookings already made keep their price, and its results stay here.</string>
+    <string name="promo_ended_message">Promotion ended</string>
+    <string name="promo_delete">Delete promotion</string>
+    <string name="promo_delete_title">Delete this promotion?</string>
+    <string name="promo_delete_message">No one used it yet, so it will be removed completely.</string>
+    <string name="promo_over_note">This promotion has ended. Bookings made with it kept their price.</string>
+
+    <!-- Owners: dashboard card -->
+    <string name="insights_promotions">Promotions</string>
+    <string name="insights_promotions_hint">Did your discounts pay off in this period?</string>
+    <string name="insights_promotions_empty">No promotions in this period. A deal on your quiet hours can fill empty slots.</string>
+    <string name="insights_promotions_failed">Couldn\'t load your promotions right now.</string>
+    <string name="insights_promotions_manage">Manage promotions</string>
+    <plurals name="insights_promotions_all">
+        <item quantity="one">See all %1$d</item>
+        <item quantity="other">See all %1$d</item>
+    </plurals>
+    <string name="insights_promotion_line">%1$s · %2$s earned · %3$s discount</string>
+    <plurals name="promo_bookings">
+        <item quantity="one">%1$d booking</item>
+        <item quantity="other">%1$d bookings</item>
+    </plurals>
+</resources>

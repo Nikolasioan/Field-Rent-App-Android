@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -31,7 +32,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -43,6 +46,7 @@ import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.theme.DealText
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.SlotStatus
@@ -91,10 +95,23 @@ fun SlotPickerScreen(
                                         Formatters.timeRange(slots.first().startAt, slots.last().endAt, company.timezone),
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
-                                Text(
-                                    Formatters.money(state.totalCents, field.currency),
-                                    style = MaterialTheme.typography.titleLarge.merge(NumericStyle),
-                                )
+                                Row(verticalAlignment = Alignment.Bottom) {
+                                    Text(
+                                        Formatters.money(state.totalCents, field.currency),
+                                        style = MaterialTheme.typography.titleLarge.merge(NumericStyle),
+                                        color = if (state.originalTotalCents > state.totalCents) DealText else Color.Unspecified,
+                                    )
+                                    if (state.originalTotalCents > state.totalCents) {
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(
+                                            Formatters.money(state.originalTotalCents, field.currency),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            textDecoration = TextDecoration.LineThrough,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(bottom = 2.dp),
+                                        )
+                                    }
+                                }
                             }
                             Button(
                                 onClick = {
@@ -166,6 +183,9 @@ fun SlotPickerScreen(
                                 )
                             }
                             day.note?.let { NoteBanner(it) }
+                            day.dealMinMinutes?.let { minutes ->
+                                NoteBanner(stringResource(R.string.slots_deal_min, Formatters.duration(minutes.toLong())))
+                            }
                             SlotGrid(
                                 slots = day.slots,
                                 selectedStarts = state.selectedSlots.map { it.startAt }.toSet(),

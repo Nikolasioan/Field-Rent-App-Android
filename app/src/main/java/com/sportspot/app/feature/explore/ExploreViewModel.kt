@@ -38,7 +38,12 @@ data class ExploreUiState(
     val locating: Boolean = false,
     val userName: String? = null,
     val needsEmailVerification: Boolean = false,
+    /** "Deals near you": venues with a running deal, closest first when the position is known. */
+    val deals: List<CompanySummary> = emptyList(),
 ) {
+    /** The deals row is a browsing aid: it steps aside while someone searches for a name. */
+    val showDeals: Boolean get() = deals.isNotEmpty() && filter.query.isBlank()
+
     val nearMe: Boolean get() = filter.nearMe
 
     /** In "near me", the next radius to offer when nothing is close enough. */
@@ -68,6 +73,7 @@ class ExploreViewModel @Inject constructor(
     val events = _events.receiveAsFlow()
 
     private var loadJob: Job? = null
+    private var dealsJob: Job? = null
 
     init {
         refresh()
@@ -166,7 +172,28 @@ class ExploreViewModel @Inject constructor(
         }
     }
 
-    fun refresh() = load(refresh = true)
+    fun refresh() {
+        load(refresh = true)
+        loadDeals()
+    }
+
+    private fun loadDeals() {
+        dealsJob?.cancel()
+        val filter = _state.value.filter
+        val dealsFilter = CompanyFilter(
+            sport = filter.sport,
+            latitude = filter.latitude,
+            longitude = filter.longitude,
+            radiusKm = maxOf(filter.radiusKm, DEALS_RADIUS_KM),
+            sort = if (filter.nearMe) CompanySort.DISTANCE else CompanySort.RECOMMENDED,
+            dealsOnly = true,
+        )
+        dealsJob = viewModelScope.launch {
+            (repository.search(dealsFilter, 1) as? ApiResult.Success)?.let { result ->
+                _state.update { it.copy(deals = result.data.items.take(MAX_DEALS)) }
+            }
+        }
+    }
 
     fun loadMore() = load(refresh = false)
 
@@ -193,6 +220,14 @@ class ExploreViewModel @Inject constructor(
     }
 
     private fun updateFavorite(id: String, value: Boolean) = _state.update { s ->
-        s.copy(list = s.list.copy(items = s.list.items.map { if (it.id == id) it.copy(isFavorite = value) else it }))
+        s.copy(
+            list = s.list.copy(items = s.list.items.map { if (it.id == id) it.copy(isFavorite = value) else it }),
+            deals = s.deals.map { if (it.id == id) it.copy(isFavorite = value) else it },
+        )
+    }
+
+    private companion object {
+        const val DEALS_RADIUS_KM = 25
+        const val MAX_DEALS = 10
     }
 }

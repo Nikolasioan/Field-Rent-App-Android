@@ -51,6 +51,8 @@ fun InsightsContent(
     onOpenReviews: (companyId: String) -> Unit,
     onOpenUnpaid: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    /** The promotions card, for this period's insights and the venue's id. */
+    promotionsCard: (@Composable (Insights, String) -> Unit)? = null,
 ) {
     val insights = state.insights
     LazyColumn(
@@ -78,7 +80,7 @@ fun InsightsContent(
         when {
             insights == null && state.error != null -> item { ErrorState(state.error, viewModel::refresh) }
             insights == null -> item { LoadingState() }
-            else -> insightsItems(insights, state.companyId, onOpenReviews, onOpenUnpaid)
+            else -> insightsItems(insights, state.companyId, onOpenReviews, onOpenUnpaid, promotionsCard)
         }
     }
 }
@@ -88,6 +90,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.insightsItems(
     companyId: String?,
     onOpenReviews: (String) -> Unit,
     onOpenUnpaid: (() -> Unit)?,
+    promotionsCard: (@Composable (Insights, String) -> Unit)?,
 ) {
     val s = insights.summary
     val currency = insights.currency
@@ -193,6 +196,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.insightsItems(
                 ChannelsView(insights.channels, currency)
             }
         }
+        if (promotionsCard != null && companyId != null) item(key = "promotions") { promotionsCard(insights, companyId) }
         if (insights.fieldId == null && insights.fields.size > 1) {
             item(key = "fields") {
                 InsightCard(stringResource(R.string.insights_fields), gutterPadding(), subtitle = stringResource(R.string.insights_fields_hint)) {

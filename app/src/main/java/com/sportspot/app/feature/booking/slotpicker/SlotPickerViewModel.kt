@@ -52,6 +52,9 @@ data class SlotPickerUiState(
     val selectedSlots: List<Slot> get() = chainFromSelection.take(slotCount)
     val totalCents: Int get() = selectedSlots.sumOf { it.priceCents }
 
+    /** The total before deals: shown struck through next to [totalCents] when a deal applies. */
+    val originalTotalCents: Int get() = selectedSlots.sumOf { it.originalPriceCents ?: it.priceCents }
+
     companion object {
         const val MAX_SLOTS = 4
         const val CALENDAR_DAYS = 21

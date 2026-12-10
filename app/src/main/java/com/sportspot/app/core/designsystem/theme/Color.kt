@@ -24,3 +24,4 @@ val VolleyballColor = Color(0xFFF2B01E)
 val SuccessColor = Color(0xFF1F9D55)
 val WarningColor = Color(0xFFE5A100)
 val StarColor = Color(0xFFFFB400)
+val DealText = SuccessColor // prices lowered by a deal or a code: a saving reads green

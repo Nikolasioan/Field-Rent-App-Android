@@ -60,6 +60,7 @@ import com.sportspot.app.core.model.FieldInfo
 import com.sportspot.app.core.model.Sport
 import com.sportspot.app.feature.company.components.AmenityList
 import com.sportspot.app.feature.company.components.ContactActions
+import com.sportspot.app.feature.company.components.DealsCard
 import com.sportspot.app.feature.company.components.FieldCard
 import com.sportspot.app.feature.company.components.PolicyCard
 import com.sportspot.app.feature.reviews.components.RatingSummary
@@ -167,6 +168,14 @@ private fun CompanyContent(
                             address = "${company.address}, ${company.city}",
                             modifier = Modifier.fillMaxWidth(),
                         )
+                    }
+                }
+            }
+            if (company.deals.isNotEmpty()) {
+                item(key = "deals") {
+                    Column(Modifier.padding(horizontal = Layout.gutter).padding(bottom = Spacing.sm)) {
+                        SectionHeader(stringResource(R.string.company_deals))
+                        DealsCard(company.deals, company.fields, company.currency)
                     }
                 }
             }
