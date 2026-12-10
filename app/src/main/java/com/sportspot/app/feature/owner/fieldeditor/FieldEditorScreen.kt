@@ -54,6 +54,7 @@ import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.Sport
 import com.sportspot.app.core.model.Surface as FieldSurface
 import com.sportspot.app.feature.owner.fieldeditor.components.PhotoStrip
+import com.sportspot.app.feature.owner.components.CloseWithBookingsDialog
 
 @Composable
 fun FieldEditorScreen(
@@ -75,6 +76,15 @@ fun FieldEditorScreen(
             snackbar.showSnackbar(message)
             viewModel.messageShown()
         }
+    }
+
+    state.closingWithBookings?.let { count ->
+        CloseWithBookingsDialog(
+            count = count,
+            venue = false,
+            onConfirm = viewModel::confirmClosure,
+            onDismiss = viewModel::dismissClosure,
+        )
     }
 
     Scaffold(

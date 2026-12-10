@@ -27,6 +27,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -45,6 +46,7 @@ import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueFormat
 import com.sportspot.app.core.model.Sport
+import com.sportspot.app.feature.leagues.components.NumberStepper
 import com.sportspot.app.feature.leagues.editor.components.FixtureFormatSection
 import com.sportspot.app.feature.leagues.editor.components.FormatOption
 import com.sportspot.app.feature.leagues.editor.components.OptionChips
@@ -148,6 +150,33 @@ private fun EditorForm(state: LeagueEditorUiState, viewModel: LeagueEditorViewMo
                 checked = form.isPublic,
                 onCheckedChange = { v -> viewModel.edit { it.copy(isPublic = v) } },
             )
+        }
+
+        FormSection(
+            title = stringResource(R.string.league_section_teams),
+            subtitle = stringResource(R.string.league_section_teams_hint),
+        ) {
+            SwitchRow(
+                title = stringResource(R.string.league_limit_teams),
+                subtitle = stringResource(
+                    if (form.limitTeams) R.string.league_limit_teams_on_hint else R.string.league_limit_teams_off_hint,
+                ),
+                checked = form.limitTeams,
+                onCheckedChange = { on ->
+                    viewModel.edit { it.copy(limitTeams = on, maxTeams = it.maxTeams.coerceIn(state.minTeams, MAX_TEAMS)) }
+                },
+            )
+            if (form.limitTeams) {
+                NumberStepper(
+                    label = stringResource(R.string.league_max_teams),
+                    supporting = state.league?.teamCount?.takeIf { it >= 2 }?.let {
+                        pluralStringResource(R.plurals.league_max_teams_min_hint, it, it)
+                    },
+                    value = form.maxTeams,
+                    onValueChange = { v -> viewModel.edit { it.copy(maxTeams = v) } },
+                    range = state.minTeams..MAX_TEAMS,
+                )
+            }
         }
 
         if (state.isNew) {

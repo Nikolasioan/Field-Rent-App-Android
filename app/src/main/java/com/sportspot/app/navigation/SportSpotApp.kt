@@ -72,11 +72,11 @@ fun SportSpotApp(session: SessionManager, deepLinks: DeepLinkBus) {
         val backStack by navController.currentBackStackEntryAsState()
         val currentTab = tabs.firstOrNull { tab -> backStack?.destination.isOn(tab) }
 
-        // A tapped notification: open its screen once the right navigation for this account exists.
+        // A tapped notification or a shared league link: open its screen once the right navigation exists.
         val pendingLink by deepLinks.pending.collectAsStateWithLifecycle()
         LaunchedEffect(pendingLink) {
             val link = pendingLink ?: return@LaunchedEffect
-            if (signedIn != null) navController.openDeepLink(link, isOwner = mode == AppMode.OWNER)
+            if (signedIn != null || link.openForGuests) navController.openDeepLink(link, isOwner = mode == AppMode.OWNER)
             deepLinks.consumed()
         }
 

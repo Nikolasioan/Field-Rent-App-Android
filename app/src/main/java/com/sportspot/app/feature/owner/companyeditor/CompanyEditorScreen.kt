@@ -65,6 +65,7 @@ import com.sportspot.app.core.model.Amenity
 import com.sportspot.app.core.util.ExternalActions
 import com.sportspot.app.feature.owner.companyeditor.components.ImageHeader
 import com.sportspot.app.feature.owner.companyeditor.components.PaymentsSection
+import com.sportspot.app.feature.owner.components.CloseWithBookingsDialog
 
 private val CANCELLATION_OPTIONS = listOf(0, 2, 6, 12, 24, 48)
 
@@ -105,6 +106,15 @@ fun CompanyEditorScreen(
     LifecycleResumeEffect(Unit) {
         viewModel.refreshPayments()
         onPauseOrDispose { }
+    }
+
+    state.closingWithBookings?.let { count ->
+        CloseWithBookingsDialog(
+            count = count,
+            venue = true,
+            onConfirm = viewModel::confirmClosure,
+            onDismiss = viewModel::dismissClosure,
+        )
     }
 
     Scaffold(

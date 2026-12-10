@@ -68,6 +68,8 @@ data class LeagueSummary(
     val isMember: Boolean = false,
     val myRole: LeagueRole? = null,
     val teamCount: Int,
+    /** The organizer's own team limit; null when only the app-wide limit applies. */
+    val maxTeams: Int? = null,
     val company: LeagueVenue? = null,
     val createdAt: String,
 )
@@ -103,6 +105,7 @@ data class LeagueDetail(
     val isMember: Boolean = false,
     val myRole: LeagueRole? = null,
     val teamCount: Int,
+    val maxTeams: Int? = null,
     val company: LeagueVenue? = null,
     val createdAt: String,
     val description: String? = null,
@@ -117,6 +120,8 @@ data class LeagueDetail(
     val canStartKnockout: Boolean,
     val knockoutStarted: Boolean,
     val isFollowing: Boolean = false,
+    /** Public leagues only: a link that opens the league in the app (or Google Play). */
+    val shareUrl: String? = null,
     /** Public leagues: the organizer lets teams ask to join. */
     val acceptsRequests: Boolean = false,
     /** Why no team can come in right now, even if requests are on. */

@@ -2,6 +2,7 @@ package com.sportspot.app.core.notifications
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -48,5 +49,25 @@ class DeepLinkTest {
         assertTrue(DeepLink.OwnerBookings.ownerOnly)
         assertFalse(DeepLink.Booking(id).ownerOnly)
         assertFalse(DeepLink.Security.ownerOnly)
+    }
+
+    @Test
+    fun `links from outside the app only ever open a league`() {
+        val league = DeepLink.League(id)
+        assertEquals(league, DeepLink.fromExternal("https://api.sportspot.app/l/$id"))
+        assertEquals(league, DeepLink.fromExternal("https://api.sportspot.app/l/$id/"))
+        assertEquals(league, DeepLink.fromExternal("http://10.0.2.2:8000/l/$id"))
+        assertEquals(league, DeepLink.fromExternal("sportspot://leagues/$id"))
+        assertTrue(league.openForGuests)
+
+        assertNull(DeepLink.fromExternal(null))
+        assertNull(DeepLink.fromExternal("sportspot://owner/payments"))
+        assertNull(DeepLink.fromExternal("sportspot://bookings/$id"))
+        assertNull(DeepLink.fromExternal("sportspot://leagues/$id/requests"))
+        assertNull(DeepLink.fromExternal("https://api.sportspot.app/l/not-an-id"))
+        assertNull(DeepLink.fromExternal("https://api.sportspot.app/x/l/$id"))
+        assertNull(DeepLink.fromExternal("ftp://api.sportspot.app/l/$id"))
+        assertNull(DeepLink.fromExternal("https://api.sportspot.app/l/$id/../../owner"))
+        assertFalse(DeepLink.Booking(id).openForGuests)
     }
 }

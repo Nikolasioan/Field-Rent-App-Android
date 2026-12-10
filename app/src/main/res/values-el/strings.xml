@@ -605,7 +605,7 @@
     <string name="league_group">Όμιλος %1$s</string>
     <string name="league_organized_by">Διοργάνωση: %1$s</string>
     <string name="league_progress">%1$d από %2$d αγώνες</string>
-    <string name="league_share_text">Παρακολουθήστε το %1$s στο SportSpot</string>
+    <string name="league_share_text">Παρακολουθήστε το %1$s στο SportSpot: %2$s</string>
     <string name="league_status_draft">Σε προετοιμασία</string>
     <string name="league_status_active">Σε εξέλιξη</string>
     <string name="league_status_finished">Ολοκληρώθηκε</string>
@@ -1199,5 +1199,35 @@
     <plurals name="invitations_waiting">
         <item quantity="one">%1$d πρόσκληση σε αναμονή</item>
         <item quantity="other">%1$d προσκλήσεις σε αναμονή</item>
+    </plurals>
+
+    <!-- Following, team limit, closing venues -->
+    <string name="leagues_tab_following">Ακολουθώ</string>
+    <string name="leagues_following_signin">Συνδεθείτε για να δείτε τα πρωταθλήματα και τις ομάδες που ακολουθείτε.</string>
+    <string name="leagues_empty_following_title">Δεν ακολουθείτε κάποιο πρωτάθλημα</string>
+    <string name="leagues_empty_following_message">Ακολουθήστε ένα πρωτάθλημα ή μια ομάδα για να λαμβάνετε το πρόγραμμα και τα αποτελέσματα και να το βρίσκετε εδώ.</string>
+    <string name="league_section_teams">Ομάδες</string>
+    <string name="league_section_teams_hint">Πόσες ομάδες μπορούν να συμμετάσχουν</string>
+    <string name="league_limit_teams">Όριο ομάδων</string>
+    <string name="league_limit_teams_on_hint">Όταν γεμίσει, δεν μπορεί να προστεθεί ή να μπει άλλη ομάδα</string>
+    <string name="league_limit_teams_off_hint">Έως 32 ομάδες</string>
+    <string name="league_max_teams">Μέγιστος αριθμός ομάδων</string>
+    <string name="closure_confirm">Ακύρωση κρατήσεων και απενεργοποίηση</string>
+    <string name="closure_message_venue">Για να αφαιρεθεί το γήπεδο από την εφαρμογή, αυτές οι κρατήσεις θα ακυρωθούν. Κάθε παίκτης ειδοποιείται και οι online πληρωμές επιστρέφονται ολόκληρες.</string>
+    <string name="closure_message_field">Για να σταματήσουν οι κρατήσεις σε αυτό το γήπεδο, αυτές οι κρατήσεις θα ακυρωθούν. Κάθε παίκτης ειδοποιείται και οι online πληρωμές επιστρέφονται ολόκληρες.</string>
+    <string name="closure_reason">Αιτία για τους παίκτες (προαιρετικά)</string>
+    <string name="closure_reason_hint">Για παράδειγμα: ανακαίνιση έως τον Μάρτιο</string>
+    <string name="closure_done">Απενεργοποιήθηκε. Οι επόμενες κρατήσεις ακυρώθηκαν και οι παίκτες ειδοποιήθηκαν.</string>
+    <plurals name="league_teams_of_max">
+        <item quantity="one">%1$d από %2$d ομάδα</item>
+        <item quantity="other">%1$d από %2$d ομάδες</item>
+    </plurals>
+    <plurals name="league_max_teams_min_hint">
+        <item quantity="one">Το πρωτάθλημα έχει ήδη %1$d ομάδα</item>
+        <item quantity="other">Το πρωτάθλημα έχει ήδη %1$d ομάδες, άρα δεν μπορεί να είναι λιγότερες</item>
+    </plurals>
+    <plurals name="closure_title">
+        <item quantity="one">Ακύρωση %1$d επόμενης κράτησης;</item>
+        <item quantity="other">Ακύρωση %1$d επόμενων κρατήσεων;</item>
     </plurals>
 </resources>

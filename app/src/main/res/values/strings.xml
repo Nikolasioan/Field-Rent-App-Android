@@ -630,7 +630,7 @@
     <string name="league_group">Group %1$s</string>
     <string name="league_organized_by">Organized by %1$s</string>
     <string name="league_progress">%1$d of %2$d matches played</string>
-    <string name="league_share_text">Follow %1$s on SportSpot</string>
+    <string name="league_share_text">Follow %1$s on SportSpot: %2$s</string>
     <string name="league_status_draft">Setting up</string>
     <string name="league_status_active">In progress</string>
     <string name="league_status_finished">Finished</string>
@@ -1224,5 +1224,35 @@
     <plurals name="invitations_waiting">
         <item quantity="one">%1$d invitation waiting</item>
         <item quantity="other">%1$d invitations waiting</item>
+    </plurals>
+
+    <!-- Following, team limit, closing venues -->
+    <string name="leagues_tab_following">Following</string>
+    <string name="leagues_following_signin">Sign in to see the leagues and teams you follow.</string>
+    <string name="leagues_empty_following_title">You don\'t follow any leagues</string>
+    <string name="leagues_empty_following_message">Follow a league or a team to get its fixtures and results, and to find it here.</string>
+    <string name="league_section_teams">Teams</string>
+    <string name="league_section_teams_hint">How many teams can take part</string>
+    <string name="league_limit_teams">Limit the number of teams</string>
+    <string name="league_limit_teams_on_hint">No team can be added or join once the league is full</string>
+    <string name="league_limit_teams_off_hint">Up to 32 teams</string>
+    <string name="league_max_teams">Maximum teams</string>
+    <string name="closure_confirm">Cancel bookings and turn off</string>
+    <string name="closure_message_venue">To take the venue off the app, these bookings will be cancelled. Each player is notified, and online payments are refunded in full.</string>
+    <string name="closure_message_field">To stop bookings on this field, these bookings will be cancelled. Each player is notified, and online payments are refunded in full.</string>
+    <string name="closure_reason">Reason for the players (optional)</string>
+    <string name="closure_reason_hint">For example: renovation until March</string>
+    <string name="closure_done">Turned off. The upcoming bookings were cancelled and the players notified.</string>
+    <plurals name="league_teams_of_max">
+        <item quantity="one">%1$d of %2$d team</item>
+        <item quantity="other">%1$d of %2$d teams</item>
+    </plurals>
+    <plurals name="league_max_teams_min_hint">
+        <item quantity="one">The league already has %1$d team</item>
+        <item quantity="other">The league already has %1$d teams, so it can\'t be lower</item>
+    </plurals>
+    <plurals name="closure_title">
+        <item quantity="one">Cancel %1$d upcoming booking?</item>
+        <item quantity="other">Cancel %1$d upcoming bookings?</item>
     </plurals>
 </resources>

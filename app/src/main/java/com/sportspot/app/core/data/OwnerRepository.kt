@@ -90,8 +90,11 @@ class OwnerRepository @Inject constructor(
         _selectedCompanyId.value = it.id
     }
     suspend fun updateCompany(id: String, body: CompanyRequest) = apiCall { api.updateCompany(id, body) }.onSuccess(::cache)
-    suspend fun setCompanyActive(id: String, active: Boolean) =
-        apiCall { api.setCompanyActive(id, CompanyActiveRequest(active)) }.onSuccess(::cache)
+    /** [cancelBookings]: the owner agreed to cancel (and refund) the bookings still ahead. */
+    suspend fun setCompanyActive(id: String, active: Boolean, cancelBookings: Boolean = false, reason: String? = null) =
+        apiCall { api.setCompanyActive(id, CompanyActiveRequest(active, cancelBookings, reason?.trim()?.ifBlank { null })) }
+            .onSuccess(::cache)
+            .onSuccess { if (cancelBookings) _bookingChanges.tryEmit(Unit) }
     suspend fun dashboard(companyId: String): ApiResult<Dashboard> = apiCall { api.dashboard(companyId) }
 
     suspend fun uploadCompanyImage(companyId: String, kind: String, uri: Uri): ApiResult<CompanyDetail> {
@@ -105,7 +108,9 @@ class OwnerRepository @Inject constructor(
     suspend fun field(id: String): ApiResult<FieldInfo> = apiCall { api.field(id) }
     suspend fun createField(companyId: String, body: FieldRequest) = apiCall { api.createField(companyId, body) }
     suspend fun updateField(fieldId: String, body: FieldRequest) = apiCall { api.updateField(fieldId, body) }
-    suspend fun setFieldActive(fieldId: String, active: Boolean) = apiCall { api.setFieldActive(fieldId, FieldActiveRequest(active)) }
+    suspend fun setFieldActive(fieldId: String, active: Boolean, cancelBookings: Boolean = false, reason: String? = null) =
+        apiCall { api.setFieldActive(fieldId, FieldActiveRequest(active, cancelBookings, reason?.trim()?.ifBlank { null })) }
+            .onSuccess { if (cancelBookings) _bookingChanges.tryEmit(Unit) }
     suspend fun deleteFieldPhoto(fieldId: String, photoId: String) = apiCall { api.deleteFieldPhoto(fieldId, photoId) }
 
     suspend fun uploadFieldPhoto(fieldId: String, uri: Uri): ApiResult<FieldInfo> {
