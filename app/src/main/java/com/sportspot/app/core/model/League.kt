@@ -65,6 +65,8 @@ data class LeagueSummary(
     val status: LeagueStatus,
     val isPublic: Boolean,
     val isOrganizer: Boolean,
+    val isMember: Boolean = false,
+    val myRole: LeagueRole? = null,
     val teamCount: Int,
     val company: LeagueVenue? = null,
     val createdAt: String,
@@ -81,6 +83,9 @@ data class LeagueTeam(
     val captainName: String? = null,
     val contactPhone: String? = null,
     val playerCount: Int = 0,
+    /** The signed-in person brought this team in with a join request and keeps its players. */
+    val managedByMe: Boolean = false,
+    val hasManager: Boolean = false,
 ) {
     val brief: TeamBrief get() = TeamBrief(id, name, shortName, color)
 }
@@ -95,6 +100,8 @@ data class LeagueDetail(
     val status: LeagueStatus,
     val isPublic: Boolean,
     val isOrganizer: Boolean,
+    val isMember: Boolean = false,
+    val myRole: LeagueRole? = null,
     val teamCount: Int,
     val company: LeagueVenue? = null,
     val createdAt: String,
@@ -110,7 +117,22 @@ data class LeagueDetail(
     val canStartKnockout: Boolean,
     val knockoutStarted: Boolean,
     val isFollowing: Boolean = false,
+    /** Public leagues: the organizer lets teams ask to join. */
+    val acceptsRequests: Boolean = false,
+    /** Why no team can come in right now, even if requests are on. */
+    val joinClosed: JoinClosedReason? = null,
+    val canRequest: Boolean = false,
+    val myRequest: JoinRequestBrief? = null,
+    // Coordinators only.
+    val pendingRequests: Int = 0,
+    val memberCount: Int = 0,
+    val inviteCode: String? = null,
 ) {
+    val myTeam: LeagueTeam? get() = teams.firstOrNull { it.managedByMe }
+
+    /** Only main coordinators edit or delete the league and manage coordinators. */
+    val isMainCoordinator: Boolean get() = myRole == LeagueRole.MAIN
+
     fun setting(key: String): Int? = settings[key]?.jsonPrimitive?.intOrNull
     fun settingText(key: String): String? = settings[key]?.jsonPrimitive?.content
 
@@ -155,6 +177,8 @@ data class TeamDetail(
     val sport: Sport,
     val timezone: String = "Europe/Athens",
     val isOrganizer: Boolean,
+    /** The organizer, or the member who manages this team. */
+    val canEditPlayers: Boolean = false,
     val players: List<LeaguePlayer> = emptyList(),
     val form: List<String> = emptyList(),
     val matches: List<LeagueMatch> = emptyList(),

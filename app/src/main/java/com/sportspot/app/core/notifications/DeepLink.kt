@@ -15,6 +15,8 @@ sealed interface DeepLink {
     data class OwnerReviews(val companyId: String) : DeepLink
     data class VenueEditor(val companyId: String) : DeepLink
     data class League(val leagueId: String) : DeepLink
+    data class LeagueRequests(val leagueId: String) : DeepLink
+    data object LeagueInvitations : DeepLink
     data class Match(val matchId: String) : DeepLink
     data object Security : DeepLink
     data object Inbox : DeepLink
@@ -42,7 +44,9 @@ sealed interface DeepLink {
                     id(2)?.let(::OwnerReviews)
                 parts.size == 4 && parts[0] == "owner" && parts[1] == "venues" && parts[3] == "edit" ->
                     id(2)?.let(::VenueEditor)
+                path == "leagues/invitations" -> LeagueInvitations
                 parts.size == 2 && parts[0] == "leagues" -> id(1)?.let(::League)
+                parts.size == 3 && parts[0] == "leagues" && parts[2] == "requests" -> id(1)?.let(::LeagueRequests)
                 parts.size == 2 && parts[0] == "matches" -> id(1)?.let(::Match)
                 path == "account/security" -> Security
                 else -> null

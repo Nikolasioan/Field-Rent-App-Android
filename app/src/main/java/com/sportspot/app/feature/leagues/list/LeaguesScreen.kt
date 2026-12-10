@@ -42,6 +42,7 @@ import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.ui.OnNearEnd
+import com.sportspot.app.feature.leagues.list.components.JoinPrivateLeagueRow
 import com.sportspot.app.feature.leagues.list.components.LeagueCard
 
 @Composable
@@ -49,6 +50,7 @@ fun LeaguesScreen(
     onLeagueClick: (String) -> Unit,
     onCreateLeague: () -> Unit,
     onSignIn: () -> Unit,
+    onJoinPrivate: () -> Unit,
     viewModel: LeaguesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -93,13 +95,20 @@ fun LeaguesScreen(
                     modifier = Modifier.padding(horizontal = Layout.gutter, vertical = Spacing.sm),
                 )
             }
+            if (state.tab == LeaguesTab.MINE) {
+                JoinPrivateLeagueRow(
+                    invitations = state.invitations,
+                    onClick = onJoinPrivate,
+                    modifier = Modifier.padding(start = Layout.gutter, end = Layout.gutter, top = Spacing.md),
+                )
+            }
             SportFilterRow(
                 selected = state.sport,
                 onSelect = viewModel::selectSport,
                 modifier = Modifier.padding(top = if (state.tab == LeaguesTab.MINE) Spacing.md else 0.dp, bottom = Spacing.sm),
             )
             val list = state.list
-            PullToRefreshBox(isRefreshing = list.isRefreshing, onRefresh = viewModel::refresh, modifier = Modifier.fillMaxSize()) {
+            PullToRefreshBox(isRefreshing = list.isRefreshing, onRefresh = viewModel::refreshAll, modifier = Modifier.fillMaxSize()) {
                 when {
                     list.isInitialLoading || (list.page == 0 && list.error == null) -> LoadingState()
                     list.error != null && list.items.isEmpty() -> ErrorState(list.error, onRetry = viewModel::refresh)

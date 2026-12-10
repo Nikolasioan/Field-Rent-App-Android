@@ -4,7 +4,9 @@ import androidx.navigation.NavHostController
 import com.sportspot.app.core.navigation.AccountSecurityRoute
 import com.sportspot.app.core.navigation.BookingDetailRoute
 import com.sportspot.app.core.navigation.CompanyEditorRoute
+import com.sportspot.app.core.navigation.LeagueInvitationsRoute
 import com.sportspot.app.core.navigation.LeagueMatchRoute
+import com.sportspot.app.core.navigation.LeagueRequestsRoute
 import com.sportspot.app.core.navigation.LeagueRoute
 import com.sportspot.app.core.navigation.NotificationsRoute
 import com.sportspot.app.core.navigation.OwnerBookingDetailRoute
@@ -30,6 +32,8 @@ fun NavHostController.openDeepLink(link: DeepLink, isOwner: Boolean) {
             is DeepLink.OwnerReviews -> ReviewsRoute(link.companyId, ownerMode = true)
             is DeepLink.VenueEditor -> CompanyEditorRoute(link.companyId)
             is DeepLink.League -> LeagueRoute(link.leagueId)
+            is DeepLink.LeagueRequests -> LeagueRequestsRoute(link.leagueId)
+            DeepLink.LeagueInvitations -> LeagueInvitationsRoute
             is DeepLink.Match -> LeagueMatchRoute(link.matchId)
             DeepLink.Security -> AccountSecurityRoute
             DeepLink.Inbox -> NotificationsRoute
