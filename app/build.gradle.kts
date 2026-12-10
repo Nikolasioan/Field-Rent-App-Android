@@ -113,11 +113,16 @@ android {
         debug {
             // 10.0.2.2 is the host machine as seen from the Android emulator.
             buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8000/api/v1/\"")
+            // Shared league links (/l/{id}) on the same host as the API open the app.
+            manifestPlaceholders["linkScheme"] = "http"
+            manifestPlaceholders["linkHost"] = "10.0.2.2"
             applicationIdSuffix = ".debug"
             firebase("com.sportspot.app.debug")
         }
         release {
             buildConfigField("String", "API_BASE_URL", "\"https://api.sportspot.app/api/v1/\"")
+            manifestPlaceholders["linkScheme"] = "https"
+            manifestPlaceholders["linkHost"] = "api.sportspot.app"
             firebase("com.sportspot.app")
             isMinifyEnabled = true
             isShrinkResources = true

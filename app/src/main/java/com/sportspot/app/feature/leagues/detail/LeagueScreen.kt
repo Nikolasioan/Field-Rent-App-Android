@@ -61,7 +61,6 @@ import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.LeagueDetail
 import com.sportspot.app.core.model.LeagueFormat
-import com.sportspot.app.core.model.formatInviteCode
 import com.sportspot.app.core.util.ExternalActions
 import com.sportspot.app.feature.leagues.components.TeamFormSheet
 import com.sportspot.app.feature.leagues.detail.components.AddMatchSheet
@@ -108,14 +107,10 @@ fun LeagueScreen(
     }
 
     val league = state.league
-    // A private league isn't for following from outside: share its code, if the organizer made one.
-    val shareText = when {
-        league == null -> null
-        league.isPublic -> stringResource(R.string.league_share_text, league.name)
-        league.isOrganizer && league.inviteCode != null ->
-            stringResource(R.string.members_code_share_text, league.name, formatInviteCode(league.inviteCode))
-        else -> null
-    }
+    // Only public leagues are shared, as a link that opens them in the app. Private leagues have no
+    // Share button: people get in with an invitation or the code from the members screen.
+    val shareUrl = league?.shareUrl?.takeIf { league.isPublic }
+    val shareText = shareUrl?.let { stringResource(R.string.league_share_text, league.name, it) }
     Scaffold(
         topBar = {
             TopAppBar(

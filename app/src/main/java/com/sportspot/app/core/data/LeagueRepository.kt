@@ -55,10 +55,28 @@ class LeagueRepository @Inject constructor(private val api: LeagueApi) {
 
     private fun <T> ApiResult<T>.notify(leagueId: String): ApiResult<T> = onSuccess { _changes.tryEmit(leagueId) }
 
+    private val _followChanges = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
+
+    /** Emits after the person follows or unfollows a league or team, so the Following list refreshes. */
+    val followChanges: SharedFlow<Unit> = _followChanges.asSharedFlow()
+
     // ------------------------------------------------------------ reading
 
-    suspend fun leagues(page: Int, sport: Sport?, query: String?, mine: Boolean): ApiResult<Page<LeagueSummary>> =
-        apiCall { api.leagues(sport = sport?.apiValue, query = query?.trim()?.ifBlank { null }, mine = mine.takeIf { it }, page = page) }
+    suspend fun leagues(
+        page: Int,
+        sport: Sport?,
+        query: String?,
+        mine: Boolean = false,
+        following: Boolean = false,
+    ): ApiResult<Page<LeagueSummary>> = apiCall {
+        api.leagues(
+            sport = sport?.apiValue,
+            query = query?.trim()?.ifBlank { null },
+            mine = mine.takeIf { it },
+            following = following.takeIf { it },
+            page = page,
+        )
+    }
 
     suspend fun venueLeagues(companyId: String): ApiResult<Page<LeagueSummary>> =
         apiCall { api.leagues(companyId = companyId, pageSize = 10) }
@@ -71,10 +89,10 @@ class LeagueRepository @Inject constructor(private val api: LeagueApi) {
     suspend fun match(id: String): ApiResult<MatchDetail> = apiCall { api.match(id) }
 
     suspend fun setLeagueFollowed(id: String, follow: Boolean): ApiResult<Unit> =
-        apiCall { if (follow) api.followLeague(id) else api.unfollowLeague(id) }
+        apiCall { if (follow) api.followLeague(id) else api.unfollowLeague(id) }.onSuccess { _followChanges.tryEmit(Unit) }
 
     suspend fun setTeamFollowed(id: String, follow: Boolean): ApiResult<Unit> =
-        apiCall { if (follow) api.followTeam(id) else api.unfollowTeam(id) }
+        apiCall { if (follow) api.followTeam(id) else api.unfollowTeam(id) }.onSuccess { _followChanges.tryEmit(Unit) }
 
     // ------------------------------------------------------------ organizing
 

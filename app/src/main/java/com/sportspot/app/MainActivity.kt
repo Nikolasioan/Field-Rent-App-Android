@@ -1,5 +1,6 @@
 package com.sportspot.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -9,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import com.sportspot.app.core.data.AuthRepository
 import com.sportspot.app.core.data.NotificationRepository
 import com.sportspot.app.core.designsystem.theme.SportSpotTheme
+import com.sportspot.app.core.notifications.DeepLink
 import com.sportspot.app.core.notifications.DeepLinkBus
 import com.sportspot.app.core.session.SessionManager
 import com.sportspot.app.core.session.SessionState
@@ -36,6 +38,18 @@ class MainActivity : ComponentActivity() {
                 SportSpotApp(session, deepLinks)
             }
         }
+        if (savedInstanceState == null) openExternalLink(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openExternalLink(intent)
+    }
+
+    /** A shared league link opened from a chat, browser or another app. */
+    private fun openExternalLink(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_VIEW) return
+        DeepLink.fromExternal(intent.dataString)?.let(deepLinks::open)
     }
 
     override fun onStart() {

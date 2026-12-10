@@ -109,6 +109,21 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="sportspot" android:host="owner" />
             </intent-filter>
+            <!-- Shared league links: verified App Links (see the API's /.well-known/assetlinks.json).
+                 Only /l/{league id} is handled; MainActivity opens nothing but a league from them. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${linkScheme}" android:host="${linkHost}" android:pathPrefix="/l/" />
+            </intent-filter>
+            <!-- The share page's "Open in the app" button -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sportspot" android:host="leagues" />
+            </intent-filter>
         </activity>
     </application>
 </manifest>

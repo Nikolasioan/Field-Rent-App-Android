@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.EmojiEvents
+import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -83,9 +84,19 @@ fun LeaguesScreen(
                     onClick = { viewModel.selectTab(LeaguesTab.MINE) },
                     text = { FitText(stringResource(R.string.leagues_tab_mine)) },
                 )
+                Tab(
+                    selected = state.tab == LeaguesTab.FOLLOWING,
+                    onClick = { viewModel.selectTab(LeaguesTab.FOLLOWING) },
+                    text = { FitText(stringResource(R.string.leagues_tab_following)) },
+                )
             }
-            if (state.tab == LeaguesTab.MINE && !state.signedIn) {
-                SignInPrompt(stringResource(R.string.leagues_signin_message), onSignIn)
+            if (state.tab.needsAccount && !state.signedIn) {
+                SignInPrompt(
+                    stringResource(
+                        if (state.tab == LeaguesTab.FOLLOWING) R.string.leagues_following_signin else R.string.leagues_signin_message,
+                    ),
+                    onSignIn,
+                )
                 return@Column
             }
             if (state.tab == LeaguesTab.DISCOVER) {
@@ -115,14 +126,27 @@ fun LeaguesScreen(
                     list.error != null && list.items.isEmpty() -> ErrorState(list.error, onRetry = viewModel::refresh)
                     list.items.isEmpty() -> LazyColumn(Modifier.fillMaxSize()) {
                         item {
-                            val mine = state.tab == LeaguesTab.MINE
-                            EmptyState(
-                                icon = Icons.Outlined.EmojiEvents,
-                                title = stringResource(if (mine) R.string.leagues_empty_mine_title else R.string.leagues_empty_title),
-                                message = stringResource(if (mine) R.string.leagues_empty_mine_message else R.string.leagues_empty_message),
-                                actionLabel = stringResource(R.string.leagues_create),
-                                onAction = { if (state.signedIn) onCreateLeague() else onSignIn() },
-                            )
+                            when (state.tab) {
+                                LeaguesTab.FOLLOWING -> EmptyState(
+                                    icon = Icons.Outlined.NotificationsNone,
+                                    title = stringResource(R.string.leagues_empty_following_title),
+                                    message = stringResource(R.string.leagues_empty_following_message),
+                                    actionLabel = stringResource(R.string.leagues_tab_discover),
+                                    onAction = { viewModel.selectTab(LeaguesTab.DISCOVER) },
+                                )
+                                else -> {
+                                    val mine = state.tab == LeaguesTab.MINE
+                                    EmptyState(
+                                        icon = Icons.Outlined.EmojiEvents,
+                                        title = stringResource(if (mine) R.string.leagues_empty_mine_title else R.string.leagues_empty_title),
+                                        message = stringResource(
+                                            if (mine) R.string.leagues_empty_mine_message else R.string.leagues_empty_message,
+                                        ),
+                                        actionLabel = stringResource(R.string.leagues_create),
+                                        onAction = { if (state.signedIn) onCreateLeague() else onSignIn() },
+                                    )
+                                }
+                            }
                         }
                     }
                     else -> LazyColumn(

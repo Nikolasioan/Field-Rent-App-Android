@@ -77,7 +77,7 @@ fun LeagueCard(league: LeagueSummary, onClick: () -> Unit, modifier: Modifier = 
                     itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
                     LeagueStatusPill(league.status)
-                    Text(teamsCount(league.teamCount), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(teamsCount(league.teamCount, league.maxTeams), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 league.company?.let { venue ->
                     Row(verticalAlignment = Alignment.CenterVertically) {

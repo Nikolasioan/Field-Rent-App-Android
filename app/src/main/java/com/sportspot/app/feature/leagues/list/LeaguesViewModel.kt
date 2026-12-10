@@ -20,7 +20,16 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-enum class LeaguesTab { DISCOVER, MINE }
+enum class LeaguesTab {
+    DISCOVER,
+    MINE,
+
+    /** Leagues followed directly or through one of their teams. */
+    FOLLOWING,
+    ;
+
+    val needsAccount: Boolean get() = this != DISCOVER
+}
 
 data class LeaguesUiState(
     val tab: LeaguesTab = LeaguesTab.DISCOVER,
@@ -56,6 +65,9 @@ class LeaguesViewModel @Inject constructor(
         viewModelScope.launch {
             // A league created, renamed or deleted elsewhere shows up here straight away.
             repository.changes.collect { refreshAll() }
+        }
+        viewModelScope.launch {
+            repository.followChanges.collect { if (_state.value.tab == LeaguesTab.FOLLOWING) refresh() }
         }
         refreshAll()
     }
@@ -101,13 +113,21 @@ class LeaguesViewModel @Inject constructor(
 
     private fun load(refresh: Boolean) {
         val s = _state.value
-        if (s.tab == LeaguesTab.MINE && !s.signedIn) return
+        if (s.tab.needsAccount && !s.signedIn) return
         if (refresh) loadJob?.cancel() else if (loadJob?.isActive == true) return
         val current = if (refresh) s.list.copy(isLoading = false) else s.list
         loadJob = viewModelScope.launch {
             current.load(
                 refresh,
-                { page -> repository.leagues(page, s.sport, s.query, mine = s.tab == LeaguesTab.MINE) },
+                { page ->
+                    repository.leagues(
+                        page,
+                        s.sport,
+                        s.query.takeIf { s.tab == LeaguesTab.DISCOVER },
+                        mine = s.tab == LeaguesTab.MINE,
+                        following = s.tab == LeaguesTab.FOLLOWING,
+                    )
+                },
             ) { list -> _state.update { it.copy(list = list) } }
         }
     }

@@ -3,6 +3,7 @@ package com.sportspot.app.core.notifications
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.net.URI
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,6 +22,10 @@ sealed interface DeepLink {
     data object Security : DeepLink
     data object Inbox : DeepLink
 
+    /** Opened for guests too: a public league reads without an account. */
+    val openForGuests: Boolean
+        get() = this is League
+
     /** Venue-owner screens: only opened when the signed-in account manages venues. */
     val ownerOnly: Boolean
         get() = this is OwnerBooking || this == OwnerBookings || this is OwnerReviews || this is VenueEditor
@@ -28,6 +33,20 @@ sealed interface DeepLink {
     companion object {
         private const val SCHEME = "sportspot://"
         private val ID = Regex("^[0-9a-fA-F-]{36}$")
+
+        private val SHARE_PATH = Regex("^/l/([0-9a-fA-F-]{36})/?$")
+
+        /**
+         * A link from outside the app (a shared league link, or sportspot://leagues/{id}). Only a
+         * league can be opened this way: other apps and web pages can't reach any other screen.
+         */
+        fun fromExternal(link: String?): League? {
+            if (link == null) return null
+            if (link.startsWith(SCHEME)) return parse(link) as? League
+            val uri = runCatching { URI(link) }.getOrNull() ?: return null
+            if (uri.scheme != "https" && uri.scheme != "http") return null
+            return uri.path?.let { SHARE_PATH.find(it)?.groupValues?.get(1) }?.let(::League)
+        }
 
         fun parse(link: String?): DeepLink {
             if (link == null || !link.startsWith(SCHEME)) return Inbox

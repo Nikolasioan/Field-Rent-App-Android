@@ -30,6 +30,10 @@ import kotlinx.coroutines.launch
 import java.time.ZoneId
 import javax.inject.Inject
 
+/** The app-wide team ceiling (the server enforces it too). */
+const val MAX_TEAMS = 32
+private const val DEFAULT_MAX_TEAMS = 8
+
 data class LeagueForm(
     val name: String = "",
     val season: String = "",
@@ -38,6 +42,9 @@ data class LeagueForm(
     val format: LeagueFormat = LeagueFormat.ROUND_ROBIN,
     val isPublic: Boolean = true,
     val companyId: String? = null,
+    /** Whether the organizer caps the number of teams, and the cap. */
+    val limitTeams: Boolean = false,
+    val maxTeams: Int = DEFAULT_MAX_TEAMS,
     val settings: LeagueSettingsForm = LeagueSettingsForm(),
 ) {
     companion object {
@@ -49,6 +56,8 @@ data class LeagueForm(
             format = league.format,
             isPublic = league.isPublic,
             companyId = league.company?.id,
+            limitTeams = league.maxTeams != null,
+            maxTeams = league.maxTeams ?: maxOf(DEFAULT_MAX_TEAMS, league.teamCount),
             settings = LeagueSettingsForm.from(league),
         )
     }
@@ -69,6 +78,9 @@ data class LeagueEditorUiState(
     val isNew: Boolean get() = leagueId == null
 
     /** The fixture format is fixed once a schedule exists (the server enforces the same). */
+    /** The limit can't go below the teams already in the league. */
+    val minTeams: Int get() = maxOf(2, league?.teamCount ?: 0)
+
     val formatLocked: Boolean get() = league?.hasSchedule == true
 
     /** How matches are scored is fixed once a result is in. Standings points can always change. */
@@ -146,6 +158,7 @@ class LeagueEditorViewModel @Inject constructor(
                         format = form.format,
                         isPublic = form.isPublic,
                         companyId = form.companyId,
+                        maxTeams = form.maxTeams.takeIf { form.limitTeams },
                         timezone = ZoneId.systemDefault().id,
                         settings = settings,
                     ),
@@ -159,6 +172,7 @@ class LeagueEditorViewModel @Inject constructor(
                         description = description,
                         isPublic = form.isPublic,
                         companyId = form.companyId,
+                        maxTeams = form.maxTeams.takeIf { form.limitTeams },
                         settings = settings,
                     ),
                 )

@@ -16,6 +16,8 @@ import com.sportspot.app.core.network.AppError
 import com.sportspot.app.core.network.ApiResult
 import com.sportspot.app.core.network.api.FieldRequest
 import com.sportspot.app.core.ui.UiText
+import com.sportspot.app.feature.owner.components.closedMessage
+import com.sportspot.app.feature.owner.components.upcomingBookings
 import com.sportspot.app.core.util.Formatters
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -62,6 +64,8 @@ data class FieldEditorUiState(
     val saving: Boolean = false,
     val uploadingPhoto: Boolean = false,
     val togglingActive: Boolean = false,
+    /** Bookings still ahead, when turning off needs the owner to agree to cancel them. */
+    val closingWithBookings: Int? = null,
     val message: UiText? = null,
 ) {
     val photos: List<FieldPhoto> get() = this.field?.photos.orEmpty()
@@ -185,16 +189,32 @@ class FieldEditorViewModel @Inject constructor(
         }
     }
 
-    fun setActive(active: Boolean) {
+    fun setActive(active: Boolean) = changeActive(active, cancelBookings = false, reason = null)
+
+    /** The owner agreed to cancel the bookings still ahead (refunded, players told) and turn it off. */
+    fun confirmClosure(reason: String) = changeActive(false, cancelBookings = true, reason = reason)
+
+    fun dismissClosure() = _state.update { it.copy(closingWithBookings = null) }
+
+    private fun changeActive(active: Boolean, cancelBookings: Boolean, reason: String?) {
         val id = route.fieldId ?: return
-        _state.update { it.copy(togglingActive = true) }
+        _state.update { it.copy(togglingActive = true, closingWithBookings = null) }
         viewModelScope.launch {
-            when (val result = repository.setFieldActive(id, active)) {
+            when (val result = repository.setFieldActive(id, active, cancelBookings, reason)) {
                 is ApiResult.Success -> {
                     repository.refreshCompanies()
-                    _state.update { it.copy(togglingActive = false, field = result.data) }
+                    _state.update {
+                        it.copy(togglingActive = false, field = result.data, message = closedMessage(cancelBookings) ?: it.message)
+                    }
                 }
-                is ApiResult.Failure -> _state.update { it.copy(togglingActive = false, message = UiText.Error(result.error)) }
+                is ApiResult.Failure -> _state.update {
+                    val upcoming = result.error.upcomingBookings()
+                    it.copy(
+                        togglingActive = false,
+                        closingWithBookings = upcoming,
+                        message = if (upcoming == null) UiText.Error(result.error) else null,
+                    )
+                }
             }
         }
     }

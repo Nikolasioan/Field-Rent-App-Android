@@ -153,3 +153,8 @@ fun EventIcon(type: MatchEventType, modifier: Modifier = Modifier, size: Dp = 18
 
 @Composable
 fun teamsCount(count: Int): String = pluralStringResource(R.plurals.league_teams_count, count, count)
+
+/** "5 teams", or "5 of 12 teams" when the organizer set a limit. */
+@Composable
+fun teamsCount(count: Int, max: Int?): String =
+    if (max == null) teamsCount(count) else pluralStringResource(R.plurals.league_teams_of_max, max, count, max)

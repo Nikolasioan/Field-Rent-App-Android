@@ -119,7 +119,12 @@ data class CompanyRequest(
 )
 
 @Serializable
-data class CompanyActiveRequest(val isActive: Boolean)
+data class CompanyActiveRequest(
+    val isActive: Boolean,
+    /** Closing with bookings ahead: the owner confirmed they are cancelled, refunded and the players told. */
+    val cancelUpcomingBookings: Boolean = false,
+    val cancellationReason: String? = null,
+)
 
 @Serializable
 data class FieldRequest(
@@ -134,7 +139,15 @@ data class FieldRequest(
 )
 
 @Serializable
-data class FieldActiveRequest(val isActive: Boolean)
+data class FieldActiveRequest(
+    val isActive: Boolean,
+    val cancelUpcomingBookings: Boolean = false,
+    val cancellationReason: String? = null,
+)
+
+/** Details of the `has_upcoming_bookings` error: closing a venue or field that still has bookings ahead. */
+@Serializable
+data class UpcomingBookings(val count: Int)
 
 @Serializable
 data class RuleRequest(

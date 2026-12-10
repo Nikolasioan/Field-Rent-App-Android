@@ -41,6 +41,7 @@ interface LeagueApi {
         @Query("sport") sport: String? = null,
         @Query("q") query: String? = null,
         @Query("mine") mine: Boolean? = null,
+        @Query("following") following: Boolean? = null,
         @Query("company_id") companyId: String? = null,
         @Query("page") page: Int = 1,
         @Query("page_size") pageSize: Int = 20,
@@ -225,6 +226,7 @@ data class LeagueCreateRequest(
     val format: LeagueFormat,
     val isPublic: Boolean,
     val companyId: String?,
+    val maxTeams: Int?,
     val timezone: String,
     val settings: JsonObject,
 )
@@ -236,6 +238,8 @@ data class LeagueUpdateRequest(
     val description: String?,
     val isPublic: Boolean,
     val companyId: String?,
+    /** Null removes the organizer's limit. */
+    val maxTeams: Int?,
     val settings: JsonObject,
 )
 
