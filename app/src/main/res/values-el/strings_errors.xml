@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Μηνύματα για τους κωδικούς σφάλματος του API (βλ. core/ui/ErrorCodes.kt). -->
+<resources>
+    <string name="error_slot_taken">Λυπούμαστε, αυτή η ώρα μόλις κλείστηκε από κάποιον άλλον.</string>
+    <string name="error_slot_in_past">Αυτή η ώρα έχει ήδη περάσει. Διάλεξε μια επόμενη.</string>
+    <string name="error_slot_not_offered">Αυτή η ώρα δεν διατίθεται πια σε αυτό το γήπεδο. Διάλεξε άλλη.</string>
+    <string name="error_date_out_of_range">Αυτή η ημερομηνία δεν γίνεται: έχει περάσει ή είναι πολύ μακριά.</string>
+    <string name="error_too_many_pending_payments">Ολοκλήρωσε ή ακύρωσε πρώτα τις πληρωμές που εκκρεμούν.</string>
+    <string name="error_cancellation_window_passed">Η δωρεάν ακύρωση για αυτή την κράτηση έχει λήξει. Επικοινώνησε με την εγκατάσταση.</string>
+    <string name="error_payment_method_unavailable">Η εγκατάσταση δεν δέχεται αυτόν τον τρόπο πληρωμής. Διάλεξε τον άλλο.</string>
+    <string name="error_own_company">Δεν γίνεται στη δική σου εγκατάσταση.</string>
+    <string name="error_not_cancellable">Αυτή η κράτηση δεν μπορεί πια να ακυρωθεί.</string>
+    <string name="error_payment_not_pending">Αυτή η κράτηση δεν περιμένει πια πληρωμή.</string>
+    <string name="error_payment_provider">Η υπηρεσία πληρωμών δεν απάντησε. Δοκίμασε ξανά.</string>
+    <string name="error_payments_disabled">Οι πληρωμές με κάρτα δεν είναι διαθέσιμες αυτή τη στιγμή.</string>
+    <string name="error_retry">Κάτι πήγε στραβά. Δοκίμασε ξανά.</string>
+    <string name="error_review_requires_booking">Μπορείς να αξιολογήσεις μια εγκατάσταση αφού παίξεις εκεί.</string>
+    <string name="error_already_paid">Σημείωσε την κράτηση ως απλήρωτη πριν αλλάξεις την τιμή.</string>
+    <string name="error_app_booking">Μια κράτηση από την εφαρμογή κρατά τα στοιχεία και την τιμή με τα οποία έγινε.</string>
+    <string name="error_not_confirmed">Μόνο επιβεβαιωμένες κρατήσεις μπορούν να αλλάξουν.</string>
+    <string name="error_online_payment">Οι πληρωμές με κάρτα καταγράφονται αυτόματα.</string>
+    <string name="error_not_started">Μπορείς να δηλώσεις ότι δεν ήρθαν μόλις ξεκινήσει η κράτηση.</string>
+    <string name="error_series_unavailable">Κάποιες από αυτές τις εβδομάδες δεν είναι ελεύθερες. Παράλειψέ τες ή διάλεξε άλλη ώρα.</string>
+    <string name="error_rule_overlap">Αυτές οι ώρες επικαλύπτουν άλλο ωράριο αυτού του γηπέδου.</string>
+    <string name="error_exception_overlap">Αυτή η ημερομηνία έχει ήδη ειδικό ωράριο που επικαλύπτεται.</string>
+    <string name="error_invalid_image">Το αρχείο δεν είναι έγκυρη εικόνα. Χρησιμοποίησε εικόνα JPEG, PNG ή WebP.</string>
+    <string name="error_image_too_large">Η εικόνα είναι πολύ μεγάλη (έως 8 MB).</string>
+    <string name="error_no_payment_method">Κράτησε τουλάχιστον έναν τρόπο πληρωμής: στην εγκατάσταση ή με κάρτα.</string>
+    <string name="error_invalid_location">Διάλεξε ξανά τη θέση της εγκατάστασης στον χάρτη.</string>
+    <string name="error_invalid_input">Κάποιες τιμές δεν είναι έγκυρες. Έλεγξέ τες και δοκίμασε ξανά.</string>
+    <string name="error_invalid_range">Διάλεξε μικρότερο διάστημα.</string>
+    <string name="error_required_field">Συμπλήρωσε τα υποχρεωτικά πεδία.</string>
+    <string name="error_kind_change">Μια προσφορά δεν γίνεται κωδικός, ούτε το αντίθετο.</string>
+    <string name="error_schedule_exists">Το πρόγραμμα έχει ήδη βγει, οπότε οι ομάδες δεν αλλάζουν.</string>
+    <string name="error_settings_locked">Αυτές οι ρυθμίσεις δεν αλλάζουν αφού υπάρχουν αγώνες ή αποτελέσματα.</string>
+    <string name="error_below_team_count">Το πρωτάθλημα έχει ήδη περισσότερες ομάδες από αυτό το όριο.</string>
+    <string name="error_league_limit">Έφτασες τον μέγιστο αριθμό πρωταθλημάτων που μπορείς να διοργανώνεις.</string>
+    <string name="error_player_limit">Η ομάδα έχει ήδη τον μέγιστο αριθμό παικτών.</string>
+    <string name="error_number_taken">Άλλος παίκτης της ομάδας φοράει αυτό το νούμερο.</string>
+    <string name="error_player_has_records">Ο παίκτης υπάρχει σε στοιχεία αγώνων. Διόρθωσε πρώτα αυτά τα αποτελέσματα.</string>
+    <string name="error_teams_unknown">Πρέπει να είναι γνωστές και οι δύο ομάδες πριν μπει αποτέλεσμα.</string>
+    <string name="error_match_cancelled">Αυτός ο αγώνας ακυρώθηκε.</string>
+    <string name="error_bracket_locked">Ο επόμενος αγώνας έχει ήδη παιχτεί. Αφαίρεσε πρώτα το αποτέλεσμά του.</string>
+    <string name="error_no_result">Αυτός ο αγώνας δεν έχει αποτέλεσμα.</string>
+    <string name="error_results_exist">Το πρόγραμμα δεν ξαναβγαίνει αφού μπουν αποτελέσματα.</string>
+    <string name="error_not_enough_teams">Δεν υπάρχουν ακόμη αρκετές ομάδες για αυτό.</string>
+    <string name="error_match_limit">Το πρωτάθλημα έχει ήδη τον μέγιστο αριθμό αγώνων.</string>
+    <string name="error_applicant_gone">Το άτομο που έστειλε το αίτημα δεν έχει πια λογαριασμό.</string>
+    <string name="error_organizer">Διοργανώνεις αυτό το πρωτάθλημα. Πρόσθεσε την ομάδα σου απευθείας.</string>
+    <string name="error_knockout_started">Η φάση νοκ άουτ έχει ήδη ξεκινήσει.</string>
+    <string name="error_groups_unfinished">Ολοκλήρωσε πρώτα όλους τους αγώνες των ομίλων.</string>
+    <string name="error_knockout_needs_winner">Ένας αγώνας νοκ άουτ χρειάζεται νικητή. Κατέγραψε νίκη άνευ αγώνα.</string>
+    <string name="error_custom_format">Τα ελεύθερα πρωταθλήματα δεν έχουν αυτόματο πρόγραμμα. Πρόσθεσε τους αγώνες έναν έναν.</string>
+</resources>

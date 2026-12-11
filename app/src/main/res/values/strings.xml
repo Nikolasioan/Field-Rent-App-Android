@@ -221,6 +221,7 @@
     <string name="checkout_pay">Pay %1$s</string>
     <string name="checkout_complete_payment">Complete payment</string>
     <string name="checkout_payment_canceled">Payment cancelled. Your slot is held for a few more minutes.</string>
+    <string name="checkout_hold_expired">The time to pay for this slot ran out. Tap the button again to book it, if it\'s still free.</string>
     <string name="checkout_payment_failed">The payment didn\'t go through. Please try again.</string>
 
     <!-- Bookings -->

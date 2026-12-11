@@ -11,6 +11,7 @@ import com.sportspot.app.core.data.PromotionRepository
 import com.sportspot.app.core.model.CodeStatus
 import com.sportspot.app.core.model.PriceQuote
 import com.sportspot.app.core.model.Booking
+import com.sportspot.app.core.model.BookingStatus
 import com.sportspot.app.core.model.CompanyDetail
 import com.sportspot.app.core.model.FieldInfo
 import com.sportspot.app.core.model.PaymentMethod
@@ -71,7 +72,7 @@ sealed interface CheckoutEvent {
 
 @HiltViewModel
 class CheckoutViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val companies: CompanyRepository,
     private val bookings: BookingRepository,
     private val promotions: PromotionRepository,
@@ -80,9 +81,13 @@ class CheckoutViewModel @Inject constructor(
 
     val route = savedStateHandle.toRoute<CheckoutRoute>()
 
-    // Same key for every retry of this checkout: a retried request can never double-book.
-    private val idempotencyKey: String =
-        savedStateHandle.get<String>(KEY_IDEMPOTENCY) ?: UUID.randomUUID().toString().also { savedStateHandle[KEY_IDEMPOTENCY] = it }
+    // Same key for every retry of this checkout: a retried request can never double-book. A new key
+    // only once the booking it made has lapsed (its time to pay ran out), so the player can book again.
+    private var idempotencyKey: String =
+        savedStateHandle.get<String>(KEY_IDEMPOTENCY) ?: newIdempotencyKey()
+
+    private fun newIdempotencyKey(): String =
+        UUID.randomUUID().toString().also { savedStateHandle[KEY_IDEMPOTENCY] = it }
 
     private val _state = MutableStateFlow(CheckoutUiState(phone = session.currentUser?.phone.orEmpty()))
     val state: StateFlow<CheckoutUiState> = _state.asStateFlow()
@@ -186,7 +191,10 @@ class CheckoutViewModel @Inject constructor(
             when (result) {
                 is ApiResult.Success -> {
                     val payment = result.data.payment
-                    if (payment == null) {
+                    if (result.data.booking.status == BookingStatus.EXPIRED) {
+                        // A retry (after the app was closed) found the earlier attempt, whose time to pay ran out.
+                        holdExpired()
+                    } else if (payment == null) {
                         _state.update { it.copy(isSubmitting = false) }
                         _events.send(CheckoutEvent.Done(result.data.booking.id))
                     } else {
@@ -207,8 +215,23 @@ class CheckoutViewModel @Inject constructor(
                     _state.update { it.copy(isSubmitting = false) }
                     _events.send(CheckoutEvent.PresentPayment(result.data))
                 }
-                is ApiResult.Failure -> _state.update { it.copy(isSubmitting = false, error = UiText.Error(result.error)) }
+                is ApiResult.Failure -> {
+                    val error = result.error
+                    if (error is AppError.Api && error.code == "payment_not_pending") {
+                        holdExpired()
+                    } else {
+                        _state.update { it.copy(isSubmitting = false, error = UiText.Error(error)) }
+                    }
+                }
             }
+        }
+    }
+
+    /** The slot was held for a few minutes while paying and that time is up: start a fresh booking next. */
+    private fun holdExpired() {
+        idempotencyKey = newIdempotencyKey()
+        _state.update {
+            it.copy(isSubmitting = false, pendingBooking = null, error = UiText.Res(R.string.checkout_hold_expired))
         }
     }
 
