@@ -155,7 +155,6 @@ fun OwnerBookingsScreen(
                             booking,
                             onClick = { onBookingClick(booking.id) },
                             showCustomer = true,
-                            showDate = false,
                             modifier = Modifier.animateItem(),
                         )
                     }

@@ -2,13 +2,10 @@ package com.sportspot.app.feature.owner.dashboard
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -167,7 +164,7 @@ fun OwnerDashboardScreen(
                                 }
                             }
                             items(state.today, key = { it.id }) { booking ->
-                                BookingCard(booking, onClick = { onBookingClick(booking.id) }, showCustomer = true, showDate = false)
+                                BookingCard(booking, onClick = { onBookingClick(booking.id) }, showCustomer = true)
                             }
                             if (company.fields.any { it.isActive }) {
                                 item {
@@ -271,31 +268,29 @@ private fun Alerts(company: CompanyDetail, onEditVenue: (String) -> Unit, onAddF
 @Composable
 private fun TodayStats(stats: TodaySummary) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-        // Same height side by side, whatever the captions.
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             StatCard(
                 label = stringResource(R.string.owner_stat_today),
                 value = stats.todayBookings.toString(),
                 icon = Icons.Outlined.Today,
                 caption = pluralStringResource(R.plurals.dashboard_next_7_days, stats.upcomingWeek, stats.upcomingWeek),
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier.weight(1f),
             )
             StatCard(
                 label = stringResource(R.string.dashboard_revenue_today),
                 value = Formatters.money(stats.todayRevenueCents, stats.currency),
                 icon = Icons.Outlined.Euro,
                 accent = SuccessColor,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier.weight(1f),
             )
         }
-        // Same height side by side, whatever the captions.
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             StatCard(
                 label = stringResource(R.string.dashboard_full_today),
                 value = "${stats.todayOccupancyPercent.roundToInt()}%",
                 icon = Icons.Outlined.PieChart,
                 caption = pluralStringResource(R.plurals.dashboard_free_slots, stats.todayFreeSlots, stats.todayFreeSlots),
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier.weight(1f),
             )
             StatCard(
                 label = stringResource(R.string.owner_stat_rating),
@@ -303,7 +298,7 @@ private fun TodayStats(stats: TodaySummary) {
                 icon = Icons.Outlined.Star,
                 accent = StarColor,
                 caption = pluralStringResource(R.plurals.reviews_count, stats.ratingCount, stats.ratingCount),
-                modifier = Modifier.weight(1f).fillMaxHeight(),
+                modifier = Modifier.weight(1f),
             )
         }
     }
