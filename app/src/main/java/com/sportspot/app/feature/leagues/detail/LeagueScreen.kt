@@ -1,5 +1,8 @@
 package com.sportspot.app.feature.leagues.detail
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -340,11 +343,14 @@ private fun LeagueContent(
             // A scrollable tab row is only as wide as its tabs: the full-width surface keeps the bar
             // edge to edge on tablets instead of ending part-way across the screen.
             Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+                Box(contentAlignment = Alignment.BottomStart) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 PrimaryScrollableTabRow(
                     selectedTabIndex = state.tabs.indexOf(tab).coerceAtLeast(0),
                     modifier = Modifier.fillMaxWidth(),
                     edgePadding = Layout.gutter,
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = Color.Transparent,
+                    divider = {},
                 ) {
                     state.tabs.forEach { option ->
                         Tab(
@@ -353,6 +359,7 @@ private fun LeagueContent(
                             text = { Text(stringResource(option.title)) },
                         )
                     }
+                }
                 }
             }
         }
