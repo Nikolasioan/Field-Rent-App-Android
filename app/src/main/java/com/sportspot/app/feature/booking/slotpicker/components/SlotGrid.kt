@@ -2,22 +2,36 @@ package com.sportspot.app.feature.booking.slotpicker.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -32,6 +46,10 @@ import com.sportspot.app.core.util.Formatters
 /**
  * Time slots as a grid of tiles. Selected slots (the start and the extra consecutive ones) are
  * highlighted; booked/past ones are shown struck through so players understand the day.
+ *
+ * The number of columns follows the available width and the font size (3 on small phones with large
+ * text, up to 6 on tablets), and times that have already passed today are folded behind a
+ * "Show earlier times" button so the first thing in view is what can still be booked.
  */
 @Composable
 fun SlotGrid(
@@ -45,11 +63,52 @@ fun SlotGrid(
     val availableLabel = stringResource(R.string.slot_available)
     val pastLabel = stringResource(R.string.slot_past)
     val dealLabel = stringResource(R.string.slot_deal)
+    // Leading times that are already over. Folded only when something bookable comes after them.
+    val pastCount = slots.indexOfFirst { it.status != SlotStatus.PAST }.let { if (it < 0) 0 else it }
+    val canFold = pastCount >= 2
+    var showPast by rememberSaveable(slots.firstOrNull()?.startAt) { mutableStateOf(false) }
+    val visible = if (canFold && !showPast) slots.drop(pastCount) else slots
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    BoxWithConstraints(modifier) {
+        val columns = ((maxWidth + 8.dp) / (MinTileWidth * fontScale + 8.dp)).toInt().coerceIn(3, 6)
+        Column {
+            if (canFold) {
+                TextButton(onClick = { showPast = !showPast }, modifier = Modifier.padding(bottom = 4.dp)) {
+                    Icon(if (showPast) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        if (showPast) {
+                            stringResource(R.string.slots_hide_earlier)
+                        } else {
+                            pluralStringResource(R.plurals.slots_show_earlier, pastCount, pastCount)
+                        },
+                    )
+                }
+            }
+            SlotTiles(visible, columns, selectedStarts, currency, onSlotClick, bookedLabel, availableLabel, pastLabel, dealLabel)
+        }
+    }
+}
+
+/** Below this a tile can't fit "10:00" over a price at the default font size. */
+private val MinTileWidth = 76.dp
+
+@Composable
+private fun SlotTiles(
+    slots: List<Slot>,
+    columns: Int,
+    selectedStarts: Set<String>,
+    currency: String,
+    onSlotClick: (Slot) -> Unit,
+    bookedLabel: String,
+    availableLabel: String,
+    pastLabel: String,
+    dealLabel: String,
+) {
     FlowRow(
-        modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        maxItemsInEachRow = 4,
+        maxItemsInEachRow = columns,
     ) {
         slots.forEach { slot ->
             val selected = slot.startAt in selectedStarts
@@ -114,6 +173,6 @@ fun SlotGrid(
             }
         }
         // Keep the last row aligned to the grid
-        repeat((4 - slots.size % 4) % 4) { androidx.compose.foundation.layout.Spacer(Modifier.weight(1f).width(0.dp)) }
+        repeat((columns - slots.size % columns) % columns) { androidx.compose.foundation.layout.Spacer(Modifier.weight(1f).width(0.dp)) }
     }
 }

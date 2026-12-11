@@ -197,7 +197,7 @@
     <string name="slot_available">available</string>
     <string name="slot_booked">booked</string>
     <!-- Started, or too close to the start to book online (the venue's minimum notice). -->
-    <string name="slot_past">closed</string>
+    <string name="slot_past">past</string>
     <string name="slots_closed">Closed on this day</string>
     <string name="slots_closed_title">Closed on this day</string>
     <string name="slots_none_title">No times on this day</string>
@@ -1463,5 +1463,17 @@
     <plurals name="owner_stat_bookings_count">
         <item quantity="one">%1$d booking</item>
         <item quantity="other">%1$d bookings</item>
+    </plurals>
+
+    <!-- UI polish -->
+    <string name="cd_loading">Loading</string>
+    <string name="date_today">Today</string>
+    <string name="slots_hide_earlier">Hide earlier times</string>
+    <string name="slots_next_free">Next free day: %1$s</string>
+    <string name="slots_next_free_short">Next: %1$s</string>
+    <string name="slots_fully_booked_short">Fully booked on this day.</string>
+    <plurals name="slots_show_earlier">
+        <item quantity="one">Show %d earlier time</item>
+        <item quantity="other">Show %d earlier times</item>
     </plurals>
 </resources>

@@ -30,7 +30,8 @@ import com.sportspot.app.core.designsystem.components.company.CompanyCard
 import com.sportspot.app.core.designsystem.components.signin.SignInPrompt
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
-import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.components.state.SkeletonList
+import com.sportspot.app.core.designsystem.components.state.VenueCardSkeleton
 import com.sportspot.app.core.designsystem.layout.AdaptiveGutter
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.layout.cardColumns
@@ -57,7 +58,7 @@ fun FavoritesScreen(
         listState.OnNearEnd { viewModel.loadMore() }
         PullToRefreshBox(isRefreshing = list.isRefreshing, onRefresh = viewModel::refresh, modifier = Modifier.fillMaxSize()) {
             when {
-                list.isInitialLoading || (list.page == 0 && list.error == null) -> LoadingState()
+                list.isInitialLoading || (list.page == 0 && list.error == null) -> SkeletonList(count = 3) { VenueCardSkeleton() }
                 list.error != null && list.items.isEmpty() -> ErrorState(list.error, onRetry = viewModel::refresh)
                 list.items.isEmpty() -> LazyColumn(Modifier.fillMaxSize()) {
                     item {

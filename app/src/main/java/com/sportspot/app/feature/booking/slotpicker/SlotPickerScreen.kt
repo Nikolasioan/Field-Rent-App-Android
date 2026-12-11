@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,7 +35,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,6 +57,7 @@ import com.sportspot.app.core.navigation.CheckoutRoute
 import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.booking.slotpicker.components.DurationSelector
 import com.sportspot.app.feature.booking.slotpicker.components.SlotGrid
+import java.time.LocalDate
 
 @Composable
 fun SlotPickerScreen(
@@ -70,8 +74,14 @@ fun SlotPickerScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(field?.name ?: "", style = MaterialTheme.typography.titleMedium)
-                        Text(company?.name ?: "", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(field?.name ?: "", style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            company?.name ?: "",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 },
                 navigationIcon = {
@@ -165,6 +175,8 @@ fun SlotPickerScreen(
                 Column(Modifier.padding(horizontal = Layout.gutter)) {
                     SectionHeader(Formatters.longDay(state.selectedDate))
                     val day = state.day
+                    // The first later day that still has a free time, to jump to from a full or closed day.
+                    val nextFreeDay = state.dates.firstOrNull { it > state.selectedDate && (state.availabilityByDate[it] ?: 0) > 0 }
                     when {
                         day == null && state.dayError != null -> ErrorState(state.dayError!!, onRetry = viewModel::retryDay)
                         day == null -> Spacer(Modifier.height(120.dp))
@@ -172,15 +184,12 @@ fun SlotPickerScreen(
                             icon = Icons.Outlined.EventBusy,
                             title = stringResource(if (day.closed) R.string.slots_closed_title else R.string.slots_none_title),
                             message = day.note ?: stringResource(R.string.slots_none_message),
+                            actionLabel = nextFreeDay?.let { stringResource(R.string.slots_next_free, Formatters.day(it)) },
+                            onAction = nextFreeDay?.let { date -> { viewModel.selectDate(date) } },
                         )
                         else -> {
                             if (day.slots.none { it.status == SlotStatus.AVAILABLE }) {
-                                Text(
-                                    stringResource(R.string.slots_fully_booked),
-                                    color = MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    modifier = Modifier.padding(bottom = 8.dp),
-                                )
+                                FullyBookedBanner(nextFreeDay, onGo = viewModel::selectDate)
                             }
                             day.note?.let { NoteBanner(it) }
                             day.dealMinMinutes?.let { minutes ->
@@ -230,3 +239,29 @@ private fun NoteBanner(note: String) {
     }
 }
 
+/** A full day: says so plainly and offers the next day that still has free times. */
+@Composable
+private fun FullyBookedBanner(nextFreeDay: LocalDate?, onGo: (LocalDate) -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(bottom = 12.dp)
+            .background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.medium)
+            .padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(Icons.Outlined.EventBusy, null, tint = MaterialTheme.colorScheme.onErrorContainer)
+        Text(
+            stringResource(R.string.slots_fully_booked_short),
+            color = MaterialTheme.colorScheme.onErrorContainer,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+        )
+        if (nextFreeDay != null) {
+            TextButton(onClick = { onGo(nextFreeDay) }) {
+                Text(stringResource(R.string.slots_next_free_short, Formatters.day(nextFreeDay)), textAlign = TextAlign.End)
+            }
+        }
+    }
+}

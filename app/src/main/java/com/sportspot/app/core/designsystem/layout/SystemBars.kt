@@ -10,13 +10,15 @@ import androidx.core.view.WindowCompat
 
 /**
  * Light status bar icons while this is on screen (for pages that start with a dark brand panel),
- * restoring whatever was there before when it leaves.
+ * restoring whatever was there before when it leaves or [enabled] turns false (e.g. once a dark
+ * cover image has scrolled away under a light top bar).
  */
 @Composable
-fun LightStatusBarIcons() {
+fun LightStatusBarIcons(enabled: Boolean = true) {
     val view = LocalView.current
     if (view.isInEditMode) return
-    DisposableEffect(view) {
+    DisposableEffect(view, enabled) {
+        if (!enabled) return@DisposableEffect onDispose {}
         val window = view.context.findActivity()?.window ?: return@DisposableEffect onDispose {}
         val controller = WindowCompat.getInsetsController(window, view)
         val previous = controller.isAppearanceLightStatusBars

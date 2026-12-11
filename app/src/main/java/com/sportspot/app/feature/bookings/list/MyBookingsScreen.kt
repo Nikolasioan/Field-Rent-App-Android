@@ -34,7 +34,8 @@ import com.sportspot.app.core.designsystem.components.booking.BookingCard
 import com.sportspot.app.core.designsystem.components.signin.SignInPrompt
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
-import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.components.state.RowSkeleton
+import com.sportspot.app.core.designsystem.components.state.SkeletonList
 import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
@@ -79,7 +80,7 @@ fun MyBookingsScreen(
         listState.OnNearEnd { viewModel.loadMore() }
         PullToRefreshBox(isRefreshing = list.isRefreshing, onRefresh = viewModel::refresh, modifier = Modifier.fillMaxSize()) {
             when {
-                list.isInitialLoading || (list.page == 0 && list.error == null) -> LoadingState()
+                list.isInitialLoading || (list.page == 0 && list.error == null) -> SkeletonList { RowSkeleton() }
                 list.error != null && list.items.isEmpty() -> ErrorState(list.error, onRetry = viewModel::refresh)
                 list.isEmpty -> LazyColumn(Modifier.fillMaxSize()) {
                     item {

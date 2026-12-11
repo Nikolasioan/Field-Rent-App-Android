@@ -3,9 +3,12 @@ package com.sportspot.app.feature.leagues.detail.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -54,18 +57,19 @@ fun StatsSection(stats: LeagueStats, onTeamClick: (String) -> Unit, modifier: Mo
                 else -> R.string.stats_total_sets
             },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+        // Same height side by side, whatever the captions.
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             StatCard(
                 label = stringResource(R.string.stats_matches_played),
                 value = stats.matchesPlayed.toString(),
                 icon = Icons.Outlined.SportsScore,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
             )
             StatCard(
                 label = scoredLabel,
                 value = stats.totalScored.toString(),
                 icon = Icons.Outlined.Functions,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
                 caption = stringResource(R.string.stats_per_match, String.format(Locale.getDefault(), "%.1f", stats.averagePerMatch)),
             )
         }

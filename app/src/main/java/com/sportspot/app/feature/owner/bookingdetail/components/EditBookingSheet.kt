@@ -99,7 +99,7 @@ fun EditBookingSheet(
                 onValueChange = { price = it },
                 label = stringResource(R.string.new_booking_price),
                 keyboardType = KeyboardType.Decimal,
-                suffix = booking.currency,
+                suffix = Formatters.currencySymbol(booking.currency),
                 enabled = !paid,
                 supportingText = if (paid) stringResource(R.string.owner_edit_price_paid) else null,
                 error = priceError.takeIf { showErrors && !paid }?.let { stringResource(it) },

@@ -89,6 +89,8 @@ fun StandingsTable(
     ) {
         BoxWithConstraints {
             val columns = fittingColumns(allColumns, maxWidth, fontScale)
+            // On small phones with large text the crest takes room the team's name needs.
+            val compact = maxWidth / fontScale.coerceAtLeast(1f) < 300.dp
             Column {
                 group.label?.let {
                     Text(
@@ -122,7 +124,7 @@ fun StandingsTable(
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                 group.rows.forEachIndexed { index, row ->
-                    StandingLine(row, columns, onClick = { onTeamClick(row.team.id) })
+                    StandingLine(row, columns, compact, onClick = { onTeamClick(row.team.id) })
                     if (index < group.rows.lastIndex) {
                         HorizontalDivider(Modifier.padding(start = 64.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
                     }
@@ -159,7 +161,7 @@ private fun fittingColumns(columns: List<TableColumn>, width: Dp, fontScale: Flo
 }
 
 @Composable
-private fun StandingLine(row: StandingRow, columns: List<TableColumn>, onClick: () -> Unit) {
+private fun StandingLine(row: StandingRow, columns: List<TableColumn>, compact: Boolean, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -180,10 +182,13 @@ private fun StandingLine(row: StandingRow, columns: List<TableColumn>, onClick: 
                 style = MaterialTheme.typography.labelLarge,
                 textAlign = TextAlign.Center,
             )
-            TeamBadge(row.team, size = 26.dp)
-            Spacer(Modifier.width(Spacing.sm))
+            if (!compact) {
+                TeamBadge(row.team, size = 26.dp)
+                Spacer(Modifier.width(Spacing.sm))
+            }
             Column(Modifier.weight(1f)) {
-                Text(row.team.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // Two lines before cutting: "Psychiko Rovers" reads better wrapped than as "Psyc…".
+                Text(row.team.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (row.form.isNotEmpty()) {
                     FormGuide(row.form, size = 8.dp, showLetters = false, modifier = Modifier.padding(top = 3.dp))
                 }

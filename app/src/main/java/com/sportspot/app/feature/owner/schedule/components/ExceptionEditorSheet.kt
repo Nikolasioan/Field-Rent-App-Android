@@ -105,7 +105,7 @@ fun ExceptionEditorSheet(
                     label = stringResource(R.string.schedule_price_per_slot),
                     supportingText = stringResource(R.string.schedule_price_hint),
                     keyboardType = KeyboardType.Decimal,
-                    suffix = currency,
+                    suffix = Formatters.currencySymbol(currency),
                     maxLength = 10,
                 )
             }

@@ -266,7 +266,7 @@ private fun PaymentSection(state: NewBookingUiState, viewModel: NewBookingViewMo
                     if (state.repeatWeekly) R.string.new_booking_price_per_week else R.string.new_booking_price,
                 ),
                 keyboardType = KeyboardType.Decimal,
-                suffix = state.currency,
+                suffix = Formatters.currencySymbol(state.currency),
                 error = state.priceError?.let { stringResource(it) },
                 maxLength = 10,
             )

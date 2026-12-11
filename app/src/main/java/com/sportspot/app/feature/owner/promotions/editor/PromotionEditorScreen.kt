@@ -14,9 +14,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.ConfirmationNumber
-import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -200,7 +200,7 @@ private fun EditorForm(state: PromotionEditorUiState, viewModel: PromotionEditor
                 onValueChange = { v -> viewModel.edit { it.copy(value = v) } },
                 label = stringResource(R.string.promo_value),
                 keyboardType = if (draft.discountType == DiscountType.PERCENT) KeyboardType.Number else KeyboardType.Decimal,
-                suffix = if (draft.discountType == DiscountType.PERCENT) "%" else state.currency,
+                suffix = if (draft.discountType == DiscountType.PERCENT) "%" else Formatters.currencySymbol(state.currency),
                 supportingText = if (draft.discountType == DiscountType.AMOUNT && !draft.isCode) {
                     stringResource(R.string.promo_value_per_slot)
                 } else {

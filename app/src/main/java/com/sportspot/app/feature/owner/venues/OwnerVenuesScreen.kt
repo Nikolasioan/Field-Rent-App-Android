@@ -27,7 +27,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
-import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.components.state.SkeletonList
+import com.sportspot.app.core.designsystem.components.state.VenueCardSkeleton
 import com.sportspot.app.core.designsystem.layout.AdaptiveGutter
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.layout.cardColumns
@@ -68,7 +69,7 @@ fun OwnerVenuesScreen(
         ) {
             when {
                 companies == null && error != null -> ErrorState(error, viewModel::refresh)
-                companies == null -> LoadingState()
+                companies == null -> SkeletonList(count = 2) { VenueCardSkeleton() }
                 companies.isEmpty() -> LazyColumn(Modifier.fillMaxSize()) {
                     item {
                         EmptyState(
