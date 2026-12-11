@@ -34,6 +34,10 @@ data class InsightsUiState(
     val loading: Boolean = true,
     val error: AppError? = null,
 ) {
+    /** The days on screen: the custom ones, or those of the calendar period shown. */
+    val shownRange: CustomRange?
+        get() = if (period == InsightsPeriod.CUSTOM) custom else insights?.let(CustomRange::of)
+
     val canGoForward: Boolean
         get() = when {
             insights == null || insights.isCurrent -> false
@@ -100,9 +104,11 @@ class InsightsViewModel @Inject constructor(
     }
 
     fun selectPeriod(period: InsightsPeriod) {
-        // Custom only takes effect once dates are picked; tapping it again changes them.
-        if (period == InsightsPeriod.CUSTOM) return openRangePicker()
         if (period == _state.value.period) return
+        // Custom starts from the days already on screen; the dates box changes them.
+        if (period == InsightsPeriod.CUSTOM) {
+            return applyRange(_state.value.shownRange ?: CustomRange.lastDays(30, LocalDate.now()))
+        }
         // Keep looking at the same moment: switching from a past week to "month" shows that month.
         _state.update {
             val shown = it.insights

@@ -1366,6 +1366,7 @@
     <string name="insights_week_of">Εβδομάδα από %1$s</string>
     <string name="insights_quarter_title">%1$dο τρίμηνο %2$d</string>
     <string name="insights_so_far">Μέχρι τώρα</string>
+    <string name="insights_range_so_far">%1$s · μέχρι τώρα</string>
     <string name="insights_previous_period">Προηγούμενη περίοδος</string>
     <string name="insights_next_period">Επόμενη περίοδος</string>
     <string name="insights_back_to_now">Πίσω στο σήμερα</string>

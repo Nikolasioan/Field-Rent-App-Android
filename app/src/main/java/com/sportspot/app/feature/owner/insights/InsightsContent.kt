@@ -89,7 +89,7 @@ fun InsightsContent(
     }
     if (state.pickingRange) {
         CustomRangePicker(
-            initial = state.custom ?: CustomRange.lastDays(30, LocalDate.now()),
+            initial = state.shownRange ?: CustomRange.lastDays(30, LocalDate.now()),
             onDismiss = viewModel::closeRangePicker,
             onApply = viewModel::applyRange,
         )

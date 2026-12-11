@@ -1391,6 +1391,7 @@
     <string name="insights_week_of">Week of %1$s</string>
     <string name="insights_quarter_title">Q%1$d %2$d</string>
     <string name="insights_so_far">So far</string>
+    <string name="insights_range_so_far">%1$s · so far</string>
     <string name="insights_previous_period">Previous period</string>
     <string name="insights_next_period">Next period</string>
     <string name="insights_back_to_now">Back to now</string>

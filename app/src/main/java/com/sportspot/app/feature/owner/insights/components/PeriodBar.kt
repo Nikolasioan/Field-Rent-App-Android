@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
@@ -44,7 +43,6 @@ import com.sportspot.app.core.model.InsightsPeriod
 import com.sportspot.app.feature.owner.insights.CustomRange
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -96,25 +94,23 @@ fun PeriodBar(
             IconButton(onClick = onPrevious, enabled = insights != null) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.insights_previous_period))
             }
-            if (period == InsightsPeriod.CUSTOM && custom != null) {
-                RangeField(custom, onEditRange, Modifier.weight(1f))
-            } else {
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        insights?.let { periodTitle(it) } ?: "",
-                        style = MaterialTheme.typography.titleMedium,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (insights != null) {
-                        Text(
-                            if (insights.isCurrent) stringResource(R.string.insights_so_far) else periodRange(insights),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+            // The period's dates in a box for every period; tap it to pick other days.
+            val range = if (period == InsightsPeriod.CUSTOM) custom else insights?.let(CustomRange::of)
+            val soFar = insights?.isCurrent == true
+            when {
+                range == null -> Spacer(Modifier.weight(1f))
+                period == InsightsPeriod.CUSTOM -> PeriodField(
+                    title = range.label(),
+                    subtitle = pluralStringResource(R.plurals.insights_days, range.days, range.days).withSoFar(soFar),
+                    onClick = onEditRange,
+                    modifier = Modifier.weight(1f),
+                )
+                else -> PeriodField(
+                    title = insights?.let { periodTitle(it) }.orEmpty(),
+                    subtitle = range.label().withSoFar(soFar),
+                    onClick = onEditRange,
+                    modifier = Modifier.weight(1f),
+                )
             }
             IconButton(onClick = onNext, enabled = canGoForward) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.insights_next_period))
@@ -141,24 +137,26 @@ fun PeriodBar(
     }
 }
 
-/** The custom dates and how many days they are; tap to change them. */
+/** What the numbers cover: a title and the dates under it. Tapping it opens the calendar. */
 @Composable
-private fun RangeField(range: CustomRange, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val days = pluralStringResource(R.plurals.insights_days, range.days, range.days)
+private fun PeriodField(title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     OutlinedCard(onClick = onClick, shape = MaterialTheme.shapes.medium, modifier = modifier) {
         Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Outlined.CalendarMonth, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(10.dp))
             // Two lines so the dates have the whole width on a small phone.
             Column(Modifier.weight(1f)) {
-                FitText(range.label(), style = MaterialTheme.typography.titleSmall, minScale = 0.6f)
-                Text(days, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                FitText(title, style = MaterialTheme.typography.titleSmall, minScale = 0.6f)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Spacer(Modifier.width(8.dp))
             Icon(Icons.Outlined.Edit, stringResource(R.string.insights_custom_change), Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
+
+@Composable
+private fun String.withSoFar(soFar: Boolean): String = if (soFar) stringResource(R.string.insights_range_so_far, this) else this
 
 private val InsightsPeriod.label: Int
     get() = when (this) {
@@ -179,7 +177,7 @@ private fun periodTitle(insights: Insights): String {
                 InsightsPeriod.MONTH -> R.string.insights_this_month
                 InsightsPeriod.QUARTER -> R.string.insights_this_quarter
                 InsightsPeriod.YEAR -> R.string.insights_this_year
-                InsightsPeriod.CUSTOM -> return customRange(insights).label()
+                InsightsPeriod.CUSTOM -> return CustomRange.of(insights).label()
             },
         )
     }
@@ -189,18 +187,6 @@ private fun periodTitle(insights: Insights): String {
         InsightsPeriod.MONTH -> start.month.getDisplayName(TextStyle.FULL_STANDALONE, locale).replaceFirstChar { it.uppercase(locale) } + " ${start.year}"
         InsightsPeriod.QUARTER -> stringResource(R.string.insights_quarter_title, (start.monthValue - 1) / 3 + 1, start.year)
         InsightsPeriod.YEAR -> start.year.toString()
-        InsightsPeriod.CUSTOM -> customRange(insights).label()
+        InsightsPeriod.CUSTOM -> CustomRange.of(insights).label()
     }
-}
-
-/** The days a custom period's insights cover (the end is exclusive in the data). */
-internal fun customRange(insights: Insights) =
-    CustomRange(LocalDate.parse(insights.start), LocalDate.parse(insights.end).minusDays(1))
-
-/** "1 Dec 2026 – 31 Dec 2026" (the end is exclusive in the data, inclusive here). */
-private fun periodRange(insights: Insights): String {
-    val formatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault())
-    val start = LocalDate.parse(insights.start)
-    val end = LocalDate.parse(insights.end).minusDays(1)
-    return "${start.format(formatter)} – ${end.format(formatter)}"
 }

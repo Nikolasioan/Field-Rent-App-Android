@@ -1,5 +1,6 @@
 package com.sportspot.app.feature.owner.insights
 
+import com.sportspot.app.core.model.Insights
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -54,6 +55,10 @@ data class CustomRange(val first: LocalDate, val last: LocalDate) {
 
         /** How far ahead a range may reach (bookings already made), within the server's limit. */
         const val DAYS_AHEAD = 365L
+
+        /** The days some insights cover (their end is exclusive). */
+        fun of(insights: Insights): CustomRange =
+            CustomRange(LocalDate.parse(insights.start), LocalDate.parse(insights.end).minusDays(1))
 
         /** The last [days] days, today included. */
         fun lastDays(days: Int, today: LocalDate): CustomRange = CustomRange(today.minusDays(days - 1L), today)
