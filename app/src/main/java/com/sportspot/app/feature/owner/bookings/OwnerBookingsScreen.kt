@@ -23,8 +23,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -112,8 +117,19 @@ fun OwnerBookingsScreen(
                     )
                 }
             }
-            if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter))
+            // Pull to refresh shows its own indicator; the thin bar is for day and field changes.
+            var pulled by remember { mutableStateOf(false) }
+            LaunchedEffect(state.loading) { if (!state.loading) pulled = false }
+            if (state.loading && !pulled) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter))
             val error = state.error
+            PullToRefreshBox(
+                isRefreshing = pulled && state.loading,
+                onRefresh = {
+                    pulled = true
+                    viewModel.load()
+                },
+                modifier = Modifier.fillMaxSize(),
+            ) {
             when {
                 error != null && state.bookings.isEmpty() -> ErrorState(error, viewModel::load)
                 !state.loading && state.bookings.isEmpty() -> EmptyState(
@@ -135,9 +151,15 @@ fun OwnerBookingsScreen(
                         )
                     }
                     items(state.bookings, key = { it.id }) { booking ->
-                        BookingCard(booking, onClick = { onBookingClick(booking.id) }, showCustomer = true, modifier = Modifier.animateItem())
+                        BookingCard(
+                            booking,
+                            onClick = { onBookingClick(booking.id) },
+                            showCustomer = true,
+                            modifier = Modifier.animateItem(),
+                        )
                     }
                 }
+            }
             }
         }
     }

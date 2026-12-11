@@ -3,9 +3,9 @@ package com.sportspot.app.e2e
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import com.sportspot.app.R
-import org.junit.Test
 import java.time.LocalDate
 import java.time.ZoneId
+import org.junit.Test
 
 /** Everything a player does, from browsing as a guest to booking, cancelling, leagues and account settings. */
 abstract class PlayerJourneys(private val device: E2eDevice) : E2eTest(device) {
@@ -30,6 +30,9 @@ abstract class PlayerJourneys(private val device: E2eDevice) : E2eTest(device) {
         shot("venue_guest")
         click(str(R.string.action_book))
         shot("book_as_guest")
+        back() // venue: the cover scrolls away under a solid bar with the venue's name
+        scrollListTo(str(R.string.company_reviews))
+        shot("venue_scrolled")
     }
 
     @Test
@@ -47,7 +50,7 @@ abstract class PlayerJourneys(private val device: E2eDevice) : E2eTest(device) {
         click(day.dayOfMonth.toString())
         waitForText(str(R.string.slots_timezone_hint, "Europe/Athens"))
         clickDescription("18:00")
-        click("2h")
+        click(com.sportspot.app.core.util.Formatters.duration(120))
         shot("slot_picker")
         click(str(R.string.action_continue))
         waitForText(str(R.string.checkout_payment_method))

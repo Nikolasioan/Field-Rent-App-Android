@@ -21,6 +21,11 @@ object Formatters {
         return format.format(cents / 100.0)
     }
 
+    /** "€" for "eur", for the suffix of price fields. Falls back to the upper-case code. */
+    fun currencySymbol(currency: String): String =
+        runCatching { Currency.getInstance(currency.uppercase()).getSymbol(Locale.getDefault()) }
+            .getOrDefault(currency.uppercase())
+
     fun parseInstant(iso: String): Instant = OffsetDateTime.parse(iso).toInstant()
 
     /** A moment in the device's time zone, e.g. "9 Dec 2026, 11:47". */
@@ -64,14 +69,23 @@ object Formatters {
     fun durationMinutes(startIso: String, endIso: String): Long =
         java.time.Duration.between(parseInstant(startIso), parseInstant(endIso)).toMinutes()
 
-    /** "1h 30m", "2h", "45m" */
+    /** "1h 30m", "2h", "45m" in English, "1 ώ. 30 λ." in Greek: the locale's short unit names. */
     fun duration(minutes: Long): String {
         val h = minutes / 60
         val m = minutes % 60
-        return when {
-            h > 0 && m > 0 -> "${h}h ${m}m"
-            h > 0 -> "${h}h"
-            else -> "${m}m"
+        val measures = buildList {
+            if (h > 0) add(android.icu.util.Measure(h, android.icu.util.MeasureUnit.HOUR))
+            if (m > 0 || h == 0L) add(android.icu.util.Measure(m, android.icu.util.MeasureUnit.MINUTE))
+        }
+        return runCatching {
+            android.icu.text.MeasureFormat.getInstance(Locale.getDefault(), android.icu.text.MeasureFormat.FormatWidth.NARROW)
+                .formatMeasures(*measures.toTypedArray())
+        }.getOrElse {
+            when {
+                h > 0 && m > 0 -> "${h}h ${m}m"
+                h > 0 -> "${h}h"
+                else -> "${m}m"
+            }
         }
     }
 

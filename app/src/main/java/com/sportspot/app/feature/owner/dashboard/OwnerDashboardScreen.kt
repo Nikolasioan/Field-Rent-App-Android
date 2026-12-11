@@ -7,17 +7,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Insights
-import androidx.compose.material.icons.outlined.MarkChatUnread
-import androidx.compose.material.icons.outlined.LocalOffer
-import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.AddBusiness
 import androidx.compose.material.icons.outlined.Euro
+import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.LocalOffer
+import androidx.compose.material.icons.outlined.MarkChatUnread
+import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.SportsSoccer
 import androidx.compose.material.icons.outlined.Star
@@ -37,19 +38,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.size
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
-import com.sportspot.app.feature.notifications.bell.NotificationBell
 import com.sportspot.app.core.designsystem.components.banner.AlertBanner
 import com.sportspot.app.core.designsystem.components.booking.BookingCard
 import com.sportspot.app.core.designsystem.components.button.SecondaryButton
 import com.sportspot.app.core.designsystem.components.section.SectionHeader
 import com.sportspot.app.core.designsystem.components.stat.StatCard
+import com.sportspot.app.core.designsystem.components.state.DashboardSkeleton
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
-import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.DealText
 import com.sportspot.app.core.designsystem.theme.Spacing
@@ -60,12 +59,13 @@ import com.sportspot.app.core.model.CompanyDetail
 import com.sportspot.app.core.model.TodaySummary
 import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.auth.components.VerifyEmailBanner
+import com.sportspot.app.feature.notifications.bell.NotificationBell
 import com.sportspot.app.feature.owner.components.CompanySwitcher
 import com.sportspot.app.feature.owner.dashboard.components.ActionRow
-import com.sportspot.app.feature.owner.insights.components.PromotionLinks
 import com.sportspot.app.feature.owner.dashboard.components.UnpaidSheet
 import com.sportspot.app.feature.owner.insights.InsightsContent
 import com.sportspot.app.feature.owner.insights.InsightsViewModel
+import com.sportspot.app.feature.owner.insights.components.PromotionLinks
 import kotlin.math.roundToInt
 
 @Composable
@@ -114,7 +114,7 @@ fun OwnerDashboardScreen(
                 onAction = onCreateVenue,
             )
             state.error != null && state.dashboard == null -> ErrorState(state.error!!, viewModel::refresh)
-            company == null || state.loading && state.dashboard == null -> LoadingState()
+            company == null || state.loading && state.dashboard == null -> DashboardSkeleton()
             else -> Column(Modifier.fillMaxSize()) {
                 ViewSwitcher(state.view, viewModel::showView)
                 when (state.view) {

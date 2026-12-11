@@ -46,14 +46,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
-import com.sportspot.app.feature.notifications.bell.NotificationBell
 import com.sportspot.app.core.designsystem.components.brand.BrandLockup
 import com.sportspot.app.core.designsystem.components.company.CompanyCard
 import com.sportspot.app.core.designsystem.components.filter.SearchField
 import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
-import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.components.state.SkeletonList
+import com.sportspot.app.core.designsystem.components.state.VenueCardSkeleton
 import com.sportspot.app.core.designsystem.layout.AdaptiveGutter
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.layout.cardColumns
@@ -64,6 +64,7 @@ import com.sportspot.app.feature.auth.components.VerifyEmailBanner
 import com.sportspot.app.feature.explore.components.DealsRow
 import com.sportspot.app.feature.explore.components.NearMeChip
 import com.sportspot.app.feature.explore.components.SortMenu
+import com.sportspot.app.feature.notifications.bell.NotificationBell
 
 @Composable
 fun ExploreScreen(
@@ -193,7 +194,7 @@ fun ExploreScreen(
                     }
                 }
                 when {
-                    state.list.isInitialLoading -> item { LoadingState(Modifier.height(320.dp)) }
+                    state.list.isInitialLoading -> item { SkeletonList(count = 3) { VenueCardSkeleton() } }
                     state.list.error != null && state.list.items.isEmpty() -> item {
                         ErrorState(state.list.error!!, onRetry = viewModel::refresh)
                     }

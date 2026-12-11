@@ -19,13 +19,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.theme.NumericStyle
 import com.sportspot.app.core.util.Formatters
 import java.time.LocalDate
@@ -44,6 +48,15 @@ fun DateStrip(
     contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp),
 ) {
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (dates.indexOf(selected) - 2).coerceAtLeast(0))
+    // Keep the selected day in view when it changes from elsewhere (e.g. "Next free day").
+    LaunchedEffect(selected) {
+        val index = dates.indexOf(selected)
+        val visible = listState.layoutInfo.visibleItemsInfo
+        val fullyVisible = visible.any { it.index == index && it.offset >= 0 && it.offset + it.size <= listState.layoutInfo.viewportEndOffset }
+        if (index >= 0 && !fullyVisible && visible.isNotEmpty()) listState.animateScrollToItem((index - 2).coerceAtLeast(0))
+    }
+    val today = remember { LocalDate.now() }
+    val todayLabel = stringResource(R.string.date_today)
     LazyRow(
         state = listState,
         modifier = modifier,
@@ -72,7 +85,7 @@ fun DateStrip(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
-                        Formatters.shortWeekday(date),
+                        if (date == today) todayLabel else Formatters.shortWeekday(date),
                         style = MaterialTheme.typography.labelMedium,
                         color = if (isSelected) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
                     )

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.EmojiEvents
@@ -39,7 +40,8 @@ import com.sportspot.app.core.designsystem.components.filter.SportFilterRow
 import com.sportspot.app.core.designsystem.components.signin.SignInPrompt
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
-import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.components.state.RowSkeleton
+import com.sportspot.app.core.designsystem.components.state.SkeletonList
 import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
@@ -122,7 +124,7 @@ fun LeaguesScreen(
             val list = state.list
             PullToRefreshBox(isRefreshing = list.isRefreshing, onRefresh = viewModel::refreshAll, modifier = Modifier.fillMaxSize()) {
                 when {
-                    list.isInitialLoading || (list.page == 0 && list.error == null) -> LoadingState()
+                    list.isInitialLoading || (list.page == 0 && list.error == null) -> SkeletonList { RowSkeleton(CircleShape, 48.dp) }
                     list.error != null && list.items.isEmpty() -> ErrorState(list.error, onRetry = viewModel::refresh)
                     list.items.isEmpty() -> LazyColumn(Modifier.fillMaxSize()) {
                         item {

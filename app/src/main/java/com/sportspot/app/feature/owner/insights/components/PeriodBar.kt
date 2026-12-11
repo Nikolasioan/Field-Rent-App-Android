@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.chip.SelectableChip
 import com.sportspot.app.core.designsystem.components.sport.icon
+import com.sportspot.app.core.designsystem.components.text.FitText
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.model.FieldInfo
 import com.sportspot.app.core.model.Insights
@@ -62,7 +63,8 @@ fun PeriodBar(
                     onClick = { onPeriod(p) },
                     shape = SegmentedButtonDefaults.itemShape(index, InsightsPeriod.entries.size),
                     icon = {},
-                ) { Text(stringResource(p.label), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    // Shrinks instead of "Εβδο…" or "Qu…" on small phones with large text.
+                ) { FitText(stringResource(p.label), style = MaterialTheme.typography.labelLarge, minScale = 0.6f) }
             }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {

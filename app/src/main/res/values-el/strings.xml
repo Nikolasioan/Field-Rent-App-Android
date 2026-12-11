@@ -1439,4 +1439,16 @@
         <item quantity="one">%1$d κράτηση</item>
         <item quantity="other">%1$d κρατήσεις</item>
     </plurals>
+
+    <!-- UI polish -->
+    <string name="cd_loading">Φόρτωση</string>
+    <string name="date_today">Σήμερα</string>
+    <string name="slots_hide_earlier">Απόκρυψη προηγούμενων ωρών</string>
+    <string name="slots_next_free">Επόμενη ελεύθερη μέρα: %1$s</string>
+    <string name="slots_next_free_short">Επόμενη: %1$s</string>
+    <string name="slots_fully_booked_short">Δεν υπάρχει ελεύθερη ώρα αυτή τη μέρα.</string>
+    <plurals name="slots_show_earlier">
+        <item quantity="one">Εμφάνιση %d προηγούμενης ώρας</item>
+        <item quantity="other">Εμφάνιση %d προηγούμενων ωρών</item>
+    </plurals>
 </resources>

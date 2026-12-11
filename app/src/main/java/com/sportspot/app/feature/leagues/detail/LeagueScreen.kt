@@ -1,5 +1,11 @@
 package com.sportspot.app.feature.leagues.detail
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,7 +15,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Logout
@@ -32,6 +40,7 @@ import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -39,6 +48,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,7 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
-import com.sportspot.app.feature.notifications.components.FollowButton
 import com.sportspot.app.core.designsystem.components.dialog.ConfirmDialog
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
@@ -75,6 +84,7 @@ import com.sportspot.app.feature.leagues.detail.components.StatsSection
 import com.sportspot.app.feature.leagues.detail.components.TeamsSection
 import com.sportspot.app.feature.leagues.detail.components.fixtureItems
 import com.sportspot.app.feature.leagues.detail.components.hasJoinStatus
+import com.sportspot.app.feature.notifications.components.FollowButton
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -107,6 +117,10 @@ fun LeagueScreen(
     }
 
     val league = state.league
+    // The header already shows the league's name in large type: the bar shows it only once the header
+    // has scrolled away, instead of the same name twice at the top of the screen.
+    val listState = rememberLazyListState()
+    val headerGone by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
     // Only public leagues are shared, as a link that opens them in the app. Private leagues have no
     // Share button: people get in with an invitation or the code from the members screen.
     val shareUrl = league?.shareUrl?.takeIf { league.isPublic }
@@ -114,7 +128,11 @@ fun LeagueScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(league?.name.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = {
+                    AnimatedVisibility(visible = headerGone || league == null, enter = fadeIn(), exit = fadeOut()) {
+                        Text(league?.name.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
                 },
@@ -197,6 +215,7 @@ fun LeagueScreen(
                 modifier = Modifier.fillMaxSize().padding(padding),
             ) {
                 LeagueContent(
+                    listState = listState,
                     state = state,
                     league = league,
                     viewModel = viewModel,
@@ -268,6 +287,7 @@ fun LeagueScreen(
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun LeagueContent(
+    listState: LazyListState,
     state: LeagueUiState,
     league: LeagueDetail,
     viewModel: LeagueViewModel,
@@ -281,6 +301,7 @@ private fun LeagueContent(
 ) {
     val tab = state.selectedTab
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
@@ -319,17 +340,26 @@ private fun LeagueContent(
             }
         }
         stickyHeader(key = "tabs") {
-            PrimaryScrollableTabRow(
-                selectedTabIndex = state.tabs.indexOf(tab).coerceAtLeast(0),
-                edgePadding = Layout.gutter,
-                containerColor = MaterialTheme.colorScheme.surface,
-            ) {
-                state.tabs.forEach { option ->
-                    Tab(
-                        selected = option == tab,
-                        onClick = { viewModel.selectTab(option) },
-                        text = { Text(stringResource(option.title)) },
-                    )
+            // A scrollable tab row is only as wide as its tabs: the full-width surface keeps the bar
+            // edge to edge on tablets instead of ending part-way across the screen.
+            Surface(Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surface) {
+                Box(contentAlignment = Alignment.BottomStart) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                PrimaryScrollableTabRow(
+                    selectedTabIndex = state.tabs.indexOf(tab).coerceAtLeast(0),
+                    modifier = Modifier.fillMaxWidth(),
+                    edgePadding = Layout.gutter,
+                    containerColor = Color.Transparent,
+                    divider = {},
+                ) {
+                    state.tabs.forEach { option ->
+                        Tab(
+                            selected = option == tab,
+                            onClick = { viewModel.selectTab(option) },
+                            text = { Text(stringResource(option.title)) },
+                        )
+                    }
+                }
                 }
             }
         }

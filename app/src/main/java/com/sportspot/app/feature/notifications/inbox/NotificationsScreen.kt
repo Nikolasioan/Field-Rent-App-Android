@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.DoneAll
@@ -43,7 +44,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sportspot.app.R
 import com.sportspot.app.core.designsystem.components.state.EmptyState
 import com.sportspot.app.core.designsystem.components.state.ErrorState
-import com.sportspot.app.core.designsystem.components.state.LoadingState
+import com.sportspot.app.core.designsystem.components.state.RowSkeleton
+import com.sportspot.app.core.designsystem.components.state.SkeletonList
 import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.AppNotification
@@ -122,7 +124,7 @@ fun NotificationsContent(
         listState.OnNearEnd(onLoadMore = onLoadMore)
         PullToRefreshBox(isRefreshing = list.isRefreshing, onRefresh = onRefresh, modifier = Modifier.fillMaxSize().padding(padding)) {
             when {
-                list.isInitialLoading || (list.page == 0 && list.error == null) -> LoadingState()
+                list.isInitialLoading || (list.page == 0 && list.error == null) -> SkeletonList(count = 6, spacing = Spacing.sm) { RowSkeleton(CircleShape, 40.dp) }
                 list.error != null && list.items.isEmpty() -> ErrorState(list.error, onRetry = onRefresh)
                 list.items.isEmpty() -> LazyColumn(Modifier.fillMaxSize()) {
                     item { Column(Modifier.padding(top = Spacing.sm)) { invite() } }

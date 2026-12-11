@@ -1,5 +1,8 @@
 package com.sportspot.app.feature.company
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,6 +20,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -30,18 +34,23 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,6 +63,7 @@ import com.sportspot.app.core.designsystem.components.sport.coverIcon
 import com.sportspot.app.core.designsystem.components.state.ErrorState
 import com.sportspot.app.core.designsystem.components.state.LoadingState
 import com.sportspot.app.core.designsystem.layout.Layout
+import com.sportspot.app.core.designsystem.layout.LightStatusBarIcons
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.CompanyDetail
 import com.sportspot.app.core.model.FieldInfo
@@ -88,7 +98,11 @@ fun CompanyScreen(
             onBookField = onBookField,
             onAllReviews = onAllReviews,
         )
-        state.isLoading -> LoadingState()
+        // Back stays reachable while the page loads or after it fails.
+        state.isLoading -> Box(Modifier.fillMaxSize().statusBarsPadding()) {
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
+            LoadingState()
+        }
         state.error != null -> Box(Modifier.fillMaxSize().statusBarsPadding()) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
             ErrorState(state.error!!, onRetry = viewModel::load, modifier = Modifier.align(Alignment.Center))
@@ -110,14 +124,22 @@ private fun CompanyContent(
     val shareText = stringResource(R.string.share_company, company.name, company.address, company.city)
     val fields = company.fields.filter { state.sportFilter == null || it.sport == state.sportFilter }
 
+    // Once the cover has scrolled away, the floating buttons sit on a solid bar with the venue's name,
+    // so they stay readable over the page and the player keeps track of where they are.
+    val listState = rememberLazyListState()
+    val coverPx = with(LocalDensity.current) { (CoverHeight - 96.dp).toPx() }
+    val collapsed by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > coverPx } }
+    LightStatusBarIcons(enabled = !collapsed)
+    val barColor by animateColorAsState(if (collapsed) MaterialTheme.colorScheme.surface else Color.Transparent, label = "bar")
+
     Box(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 32.dp)) {
             item(key = "cover") {
                 Box {
                     RemoteImage(
                         company.coverUrl,
                         contentDescription = null,
-                        modifier = Modifier.fillMaxWidth().height(260.dp),
+                        modifier = Modifier.fillMaxWidth().height(CoverHeight),
                         placeholderIcon = company.sports.coverIcon,
                     )
                     Box(
@@ -254,23 +276,31 @@ private fun CompanyContent(
 
         // Floating top actions over the cover image
         Row(
-            Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp),
+            Modifier
+                .fillMaxWidth()
+                .background(barColor)
+                .statusBarsPadding()
+                .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OverlayIconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
-            Spacer(Modifier.weight(1f))
-            OverlayIconButton(onClick = {
+            OverlayIconButton(collapsed, onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.cd_back)) }
+            Box(Modifier.weight(1f).padding(horizontal = 8.dp)) {
+                androidx.compose.animation.AnimatedVisibility(visible = collapsed, enter = fadeIn(), exit = fadeOut()) {
+                    Text(company.name, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            OverlayIconButton(collapsed, onClick = {
                 val intent = android.content.Intent(android.content.Intent.ACTION_SEND)
                     .setType("text/plain")
                     .putExtra(android.content.Intent.EXTRA_TEXT, shareText)
                 context.startActivity(android.content.Intent.createChooser(intent, null))
             }) { Icon(Icons.Outlined.Share, stringResource(R.string.cd_share)) }
             Spacer(Modifier.width(8.dp))
-            OverlayIconButton(onClick = onToggleFavorite) {
+            OverlayIconButton(collapsed, onClick = onToggleFavorite) {
                 Icon(
                     if (company.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                     stringResource(if (company.isFavorite) R.string.cd_remove_favorite else R.string.cd_add_favorite),
-                    tint = if (company.isFavorite) Color(0xFFFF5A5F) else Color.White,
+                    tint = if (company.isFavorite) Color(0xFFFF5A5F) else LocalContentColor.current,
                 )
             }
         }
@@ -278,10 +308,14 @@ private fun CompanyContent(
 }
 
 @Composable
-private fun OverlayIconButton(onClick: () -> Unit, content: @Composable () -> Unit) {
+private fun OverlayIconButton(onSolidBar: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) {
+    val container by animateColorAsState(if (onSolidBar) Color.Transparent else Color.Black.copy(alpha = 0.35f), label = "button")
+    val contentColor by animateColorAsState(if (onSolidBar) MaterialTheme.colorScheme.onSurface else Color.White, label = "icon")
     IconButton(
         onClick = onClick,
-        colors = IconButtonDefaults.iconButtonColors(containerColor = Color.Black.copy(alpha = 0.35f), contentColor = Color.White),
+        colors = IconButtonDefaults.iconButtonColors(containerColor = container, contentColor = contentColor),
         content = content,
     )
 }
+
+private val CoverHeight = 260.dp

@@ -53,8 +53,9 @@ import com.sportspot.app.core.designsystem.layout.Layout
 import com.sportspot.app.core.designsystem.theme.Spacing
 import com.sportspot.app.core.model.Sport
 import com.sportspot.app.core.model.Surface as FieldSurface
-import com.sportspot.app.feature.owner.fieldeditor.components.PhotoStrip
+import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.owner.components.CloseWithBookingsDialog
+import com.sportspot.app.feature.owner.fieldeditor.components.PhotoStrip
 
 @Composable
 fun FieldEditorScreen(
@@ -229,7 +230,7 @@ fun FieldEditorScreen(
                                 onValueChange = { v -> viewModel.edit { it.copy(basePrice = v) } },
                                 label = stringResource(R.string.owner_field_price),
                                 keyboardType = KeyboardType.Decimal,
-                                suffix = state.currency,
+                                suffix = Formatters.currencySymbol(state.currency),
                                 error = state.errors["price"]?.let { stringResource(it) },
                                 maxLength = 10,
                                 modifier = Modifier.fillMaxWidth(),
