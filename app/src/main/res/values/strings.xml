@@ -1368,6 +1368,22 @@
     <string name="insights_period_month">Month</string>
     <string name="insights_period_quarter">Quarter</string>
     <string name="insights_period_year">Year</string>
+    <string name="insights_period_custom">Custom</string>
+    <string name="insights_custom_title">Custom dates</string>
+    <string name="insights_custom_show">Show</string>
+    <string name="insights_custom_change">Change dates</string>
+    <string name="insights_custom_pick_hint">Tap the first and last day</string>
+    <string name="insights_custom_too_long">Pick at most %1$d days.</string>
+    <string name="insights_custom_compare_with">Compared with the same number of days just before (%1$s).</string>
+    <string name="insights_compare_custom">Arrows compare with the same number of days just before.</string>
+    <plurals name="insights_custom_last_days">
+        <item quantity="one">Last day</item>
+        <item quantity="other">Last %1$d days</item>
+    </plurals>
+    <plurals name="insights_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
     <string name="insights_this_week">This week</string>
     <string name="insights_this_month">This month</string>
     <string name="insights_this_quarter">This quarter</string>

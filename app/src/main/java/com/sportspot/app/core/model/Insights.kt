@@ -25,6 +25,9 @@ enum class InsightsPeriod(val apiValue: String) {
     @SerialName("month") MONTH("month"),
     @SerialName("quarter") QUARTER("quarter"),
     @SerialName("year") YEAR("year"),
+
+    /** Any run of days the owner picks, compared with as many days just before. */
+    @SerialName("custom") CUSTOM("custom"),
 }
 
 @Serializable

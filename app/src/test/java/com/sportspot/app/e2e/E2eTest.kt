@@ -1,5 +1,6 @@
 package com.sportspot.app.e2e
 
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasClickAction
@@ -81,6 +82,8 @@ abstract class E2eTest(private val device: E2eDevice) {
 
     protected fun str(@StringRes id: Int, vararg args: Any): String = compose.activity.getString(id, *args)
 
+    protected fun plural(@PluralsRes id: Int, count: Int): String = compose.activity.resources.getQuantityString(id, count, count)
+
     /** Waits (real network) until [text] is on screen. */
     protected fun waitForText(text: String, substring: Boolean = false, timeoutMs: Long = 15_000) {
         compose.waitUntil(timeoutMs) {
@@ -100,8 +103,11 @@ abstract class E2eTest(private val device: E2eDevice) {
         compose.waitForIdle()
         if (compose.onAllNodes(hasText(text, substring = substring), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) return
         val lists = compose.onAllNodes(hasScrollToNodeAction())
-        repeat(lists.fetchSemanticsNodes().size) { index ->
+        // Innermost lists first (they come later in the tree): a chip in a row that scrolls sideways is
+        // found there, instead of the page scrolling away and taking the row with it.
+        for (index in lists.fetchSemanticsNodes().indices.reversed()) {
             runCatching { lists[index].performScrollToNode(hasText(text, substring = substring)) }
+            if (compose.onAllNodes(hasText(text, substring = substring), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) break
         }
         compose.waitForIdle()
     }

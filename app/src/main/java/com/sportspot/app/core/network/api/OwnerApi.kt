@@ -61,6 +61,8 @@ interface OwnerApi {
         @Query("period") period: String,
         @Query("date") date: String?,
         @Query("field_id") fieldId: String?,
+        // The last day of a custom period (included); `date` is then its first.
+        @Query("end") end: String? = null,
     ): Insights
 
     // Payments (Stripe Connect)
