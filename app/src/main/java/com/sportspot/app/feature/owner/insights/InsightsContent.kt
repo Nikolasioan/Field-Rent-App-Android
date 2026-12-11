@@ -29,6 +29,7 @@ import com.sportspot.app.core.model.InsightsPeriod
 import com.sportspot.app.core.util.Formatters
 import com.sportspot.app.feature.owner.insights.components.BusyHoursHeatmap
 import com.sportspot.app.feature.owner.insights.components.ChannelsView
+import com.sportspot.app.feature.owner.insights.components.CustomRangePicker
 import com.sportspot.app.feature.owner.insights.components.CustomersView
 import com.sportspot.app.feature.owner.insights.components.FieldRanking
 import com.sportspot.app.feature.owner.insights.components.InsightCard
@@ -37,6 +38,7 @@ import com.sportspot.app.feature.owner.insights.components.PaymentsBreakdownView
 import com.sportspot.app.feature.owner.insights.components.PeriodBar
 import com.sportspot.app.feature.owner.insights.components.RevenueChart
 import com.sportspot.app.feature.owner.insights.components.ReviewsView
+import java.time.LocalDate
 import kotlin.math.roundToInt
 
 /**
@@ -64,6 +66,7 @@ fun InsightsContent(
             PeriodBar(
                 period = state.period,
                 insights = insights,
+                custom = state.custom,
                 fields = state.fields,
                 fieldId = state.fieldId,
                 canGoForward = state.canGoForward,
@@ -71,6 +74,7 @@ fun InsightsContent(
                 onPrevious = viewModel::previous,
                 onNext = viewModel::next,
                 onCurrent = viewModel::current,
+                onEditRange = viewModel::openRangePicker,
                 onField = viewModel::selectField,
             )
             if (state.loading && insights != null) {
@@ -82,6 +86,13 @@ fun InsightsContent(
             insights == null -> item { LoadingState() }
             else -> insightsItems(insights, state.companyId, onOpenReviews, onOpenUnpaid, promotionsCard)
         }
+    }
+    if (state.pickingRange) {
+        CustomRangePicker(
+            initial = state.shownRange ?: CustomRange.lastDays(30, LocalDate.now()),
+            onDismiss = viewModel::closeRangePicker,
+            onApply = viewModel::applyRange,
+        )
     }
 }
 
@@ -222,6 +233,7 @@ private fun comparisonNote(period: InsightsPeriod, current: Boolean): Int = when
     InsightsPeriod.MONTH -> if (current) R.string.insights_compare_month_so_far else R.string.insights_compare_month
     InsightsPeriod.QUARTER -> if (current) R.string.insights_compare_quarter_so_far else R.string.insights_compare_quarter
     InsightsPeriod.YEAR -> if (current) R.string.insights_compare_year_so_far else R.string.insights_compare_year
+    InsightsPeriod.CUSTOM -> R.string.insights_compare_custom
 }
 
 @Composable

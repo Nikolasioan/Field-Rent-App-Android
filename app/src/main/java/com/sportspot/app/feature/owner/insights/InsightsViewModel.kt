@@ -26,11 +26,25 @@ data class InsightsUiState(
     /** Any day inside the period shown; null means the current one. */
     val anchor: LocalDate? = null,
     val fieldId: String? = null,
+    /** The days shown when [period] is custom. */
+    val custom: CustomRange? = null,
+    /** The custom dates picker is open. */
+    val pickingRange: Boolean = false,
     val insights: Insights? = null,
     val loading: Boolean = true,
     val error: AppError? = null,
 ) {
-    val canGoForward: Boolean get() = insights?.isCurrent == false
+    /** The days on screen: the custom ones, or those of the calendar period shown. */
+    val shownRange: CustomRange?
+        get() = if (period == InsightsPeriod.CUSTOM) custom else insights?.let(CustomRange::of)
+
+    val canGoForward: Boolean
+        get() = when {
+            insights == null || insights.isCurrent -> false
+            // A custom range only moves forward while it doesn't start after today.
+            period == InsightsPeriod.CUSTOM -> custom != null && custom.last.isBefore(LocalDate.now())
+            else -> true
+        }
 }
 
 /**
@@ -48,7 +62,9 @@ class InsightsViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(
         InsightsUiState(
-            period = savedStateHandle.get<String>("period")?.let { p -> InsightsPeriod.entries.firstOrNull { it.apiValue == p } }
+            // Links only carry calendar periods: a custom one has no dates to go with it.
+            period = savedStateHandle.get<String>("period")
+                ?.let { p -> InsightsPeriod.entries.firstOrNull { it.apiValue == p && it != InsightsPeriod.CUSTOM } }
                 ?: InsightsPeriod.MONTH,
             anchor = savedStateHandle.get<String>("date")?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
         ),
@@ -89,11 +105,25 @@ class InsightsViewModel @Inject constructor(
 
     fun selectPeriod(period: InsightsPeriod) {
         if (period == _state.value.period) return
+        // Custom starts from the days already on screen; the dates box changes them.
+        if (period == InsightsPeriod.CUSTOM) {
+            return applyRange(_state.value.shownRange ?: CustomRange.lastDays(30, LocalDate.now()))
+        }
         // Keep looking at the same moment: switching from a past week to "month" shows that month.
         _state.update {
             val shown = it.insights
             it.copy(period = period, anchor = if (shown == null || shown.isCurrent) null else LocalDate.parse(shown.start))
         }
+        load()
+    }
+
+    fun openRangePicker() = _state.update { it.copy(pickingRange = true) }
+
+    fun closeRangePicker() = _state.update { it.copy(pickingRange = false) }
+
+    fun applyRange(range: CustomRange) {
+        if (range.isTooLong) return
+        _state.update { it.copy(period = InsightsPeriod.CUSTOM, custom = range, anchor = null, pickingRange = false) }
         load()
     }
 
@@ -103,21 +133,33 @@ class InsightsViewModel @Inject constructor(
     }
 
     fun previous() {
+        if (shiftCustom(-1)) return
         val start = _state.value.insights?.start?.let(LocalDate::parse) ?: return
         _state.update { it.copy(anchor = start.minusDays(1)) }
         load()
     }
 
     fun next() {
+        if (!_state.value.canGoForward) return
+        if (shiftCustom(1)) return
         val insights = _state.value.insights ?: return
-        if (insights.isCurrent) return
         _state.update { it.copy(anchor = LocalDate.parse(insights.end)) }
         load()
     }
 
     fun current() {
-        _state.update { it.copy(anchor = null) }
+        // A custom range keeps its length and ends today.
+        _state.update { s -> s.copy(anchor = null, custom = s.custom?.let { CustomRange.lastDays(it.days, LocalDate.now()) }) }
         load()
+    }
+
+    /** Moves a custom range by its own length; false when the period isn't custom. */
+    private fun shiftCustom(steps: Int): Boolean {
+        val s = _state.value
+        val range = s.custom?.takeIf { s.period == InsightsPeriod.CUSTOM } ?: return false
+        _state.update { it.copy(custom = range.shift(steps)) }
+        load()
+        return true
     }
 
     fun refresh() = load()
@@ -128,7 +170,12 @@ class InsightsViewModel @Inject constructor(
         loadJob?.cancel()
         if (!quiet) _state.update { it.copy(loading = true, error = null) }
         loadJob = viewModelScope.launch {
-            val result = repository.insights(companyId, s.period, s.anchor, s.fieldId)
+            val custom = s.custom.takeIf { s.period == InsightsPeriod.CUSTOM }
+            val result = if (custom != null) {
+                repository.insights(companyId, s.period, custom.first, s.fieldId, end = custom.last)
+            } else {
+                repository.insights(companyId, s.period, s.anchor, s.fieldId)
+            }
             _state.update {
                 when (result) {
                     is ApiResult.Success -> it.copy(insights = result.data, loading = false, error = null)

@@ -25,18 +25,19 @@ import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Today
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LeadingIconTab
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -206,25 +207,32 @@ fun OwnerDashboardScreen(
     }
 }
 
+/** Today and Insights as two tabs under the venue's name. */
 @Composable
 private fun ViewSwitcher(view: DashboardView, onSelect: (DashboardView) -> Unit) {
     val views = DashboardView.entries
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = Layout.gutter).padding(bottom = Spacing.xs)) {
-        views.forEachIndexed { index, v ->
-            SegmentedButton(
+    PrimaryTabRow(selectedTabIndex = views.indexOf(view), containerColor = Color.Transparent) {
+        views.forEach { v ->
+            LeadingIconTab(
                 selected = v == view,
                 onClick = { onSelect(v) },
-                shape = SegmentedButtonDefaults.itemShape(index, views.size),
+                text = {
+                    Text(
+                        stringResource(if (v == DashboardView.TODAY) R.string.dashboard_view_today else R.string.dashboard_view_insights),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 icon = {
                     Icon(
                         if (v == DashboardView.TODAY) Icons.Outlined.Today else Icons.Outlined.Insights,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(20.dp),
                     )
                 },
-            ) {
-                Text(stringResource(if (v == DashboardView.TODAY) R.string.dashboard_view_today else R.string.dashboard_view_insights))
-            }
+                selectedContentColor = MaterialTheme.colorScheme.primary,
+                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

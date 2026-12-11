@@ -104,8 +104,14 @@ class OwnerRepository @Inject constructor(
             .onSuccess(::cache)
             .onSuccess { if (cancelBookings) _bookingChanges.tryEmit(Unit) }
     suspend fun today(companyId: String): ApiResult<TodaySummary> = apiCall { api.today(companyId) }
-    suspend fun insights(companyId: String, period: InsightsPeriod, date: LocalDate?, fieldId: String?): ApiResult<Insights> =
-        apiCall { api.insights(companyId, period.apiValue, date?.toString(), fieldId) }
+    /** [date] picks the calendar period around it; for [InsightsPeriod.CUSTOM] it's the first day and [end] the last. */
+    suspend fun insights(
+        companyId: String,
+        period: InsightsPeriod,
+        date: LocalDate?,
+        fieldId: String?,
+        end: LocalDate? = null,
+    ): ApiResult<Insights> = apiCall { api.insights(companyId, period.apiValue, date?.toString(), fieldId, end?.toString()) }
 
     suspend fun uploadCompanyImage(companyId: String, kind: String, uri: Uri): ApiResult<CompanyDetail> {
         val part = imagePart(uri) ?: return ApiResult.Failure(AppError.Api(422, "invalid_image", ""))
