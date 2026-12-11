@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages for the API's error codes (see core/ui/ErrorCodes.kt), so they follow the app's language. -->
+<resources>
+    <string name="error_slot_taken">Sorry, this time was just booked by someone else.</string>
+    <string name="error_slot_in_past">This time has already passed. Pick a later one.</string>
+    <string name="error_slot_not_offered">This time isn\'t offered on this field any more. Pick another one.</string>
+    <string name="error_date_out_of_range">This date can\'t be used: it\'s in the past or too far ahead.</string>
+    <string name="error_too_many_pending_payments">Finish or cancel your unfinished payments first.</string>
+    <string name="error_cancellation_window_passed">Free cancellation has closed for this booking. Please contact the venue.</string>
+    <string name="error_payment_method_unavailable">This venue doesn\'t take this way of paying. Choose the other one.</string>
+    <string name="error_own_company">You can\'t do this at your own venue.</string>
+    <string name="error_not_cancellable">This booking can\'t be cancelled any more.</string>
+    <string name="error_payment_not_pending">This booking is no longer waiting for payment.</string>
+    <string name="error_payment_provider">The payment service didn\'t respond. Please try again.</string>
+    <string name="error_payments_disabled">Card payments aren\'t available right now.</string>
+    <string name="error_retry">Something went wrong. Please try again.</string>
+    <string name="error_review_requires_booking">You can review a venue after you\'ve played there.</string>
+    <string name="error_already_paid">Mark the booking unpaid before changing its price.</string>
+    <string name="error_app_booking">A booking made in the app keeps the details and price the player booked with.</string>
+    <string name="error_not_confirmed">Only confirmed bookings can be changed.</string>
+    <string name="error_online_payment">Card payments are tracked automatically.</string>
+    <string name="error_not_started">You can mark a no-show once the booking has started.</string>
+    <string name="error_series_unavailable">Some of these weeks aren\'t free. Skip them or pick another time.</string>
+    <string name="error_rule_overlap">These hours overlap other opening hours of this field.</string>
+    <string name="error_exception_overlap">This date already has special hours that overlap.</string>
+    <string name="error_invalid_image">This file isn\'t a valid image. Use a JPEG, PNG or WebP picture.</string>
+    <string name="error_image_too_large">The image is too large (8 MB at most).</string>
+    <string name="error_no_payment_method">Keep at least one way to pay: at the venue or by card.</string>
+    <string name="error_invalid_location">Pick the venue\'s location on the map again.</string>
+    <string name="error_invalid_input">Some of the values aren\'t valid. Please check them and try again.</string>
+    <string name="error_invalid_range">Pick a shorter period.</string>
+    <string name="error_required_field">Fill in the required fields.</string>
+    <string name="error_kind_change">A deal can\'t become a code, or the other way round.</string>
+    <string name="error_schedule_exists">The fixtures are already drawn, so the teams can\'t change.</string>
+    <string name="error_settings_locked">These settings can\'t change once there are fixtures or results.</string>
+    <string name="error_below_team_count">The league already has more teams than this limit.</string>
+    <string name="error_league_limit">You\'ve reached the most leagues you can organize.</string>
+    <string name="error_player_limit">This team already has the most players it can have.</string>
+    <string name="error_number_taken">Another player of the team wears this number.</string>
+    <string name="error_player_has_records">This player is in match records. Edit those results first.</string>
+    <string name="error_teams_unknown">Both teams must be known before a result is entered.</string>
+    <string name="error_match_cancelled">This match was cancelled.</string>
+    <string name="error_bracket_locked">The next match of the bracket is already played. Remove its result first.</string>
+    <string name="error_no_result">This match has no result.</string>
+    <string name="error_results_exist">The schedule can\'t be drawn again once results are entered.</string>
+    <string name="error_not_enough_teams">There aren\'t enough teams for this yet.</string>
+    <string name="error_match_limit">This league has the most matches it can have.</string>
+    <string name="error_applicant_gone">The person who sent this request no longer has an account.</string>
+    <string name="error_organizer">You run this league. Add your team directly.</string>
+    <string name="error_knockout_started">The knockout stage has already started.</string>
+    <string name="error_groups_unfinished">Finish every group match first.</string>
+    <string name="error_knockout_needs_winner">A knockout match needs a winner. Record a walkover instead.</string>
+    <string name="error_custom_format">Custom leagues have no generated schedule. Add the matches one by one.</string>
+</resources>

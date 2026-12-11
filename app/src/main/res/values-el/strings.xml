@@ -206,6 +206,7 @@
     <string name="checkout_pay">Πληρωμή %1$s</string>
     <string name="checkout_complete_payment">Ολοκλήρωση πληρωμής</string>
     <string name="checkout_payment_canceled">Η πληρωμή ακυρώθηκε. Η ώρα σου κρατιέται για λίγα λεπτά ακόμα.</string>
+    <string name="checkout_hold_expired">Ο χρόνος πληρωμής γι\' αυτή την ώρα έληξε. Πάτησε ξανά το κουμπί για να την κλείσεις, αν είναι ακόμη ελεύθερη.</string>
     <string name="checkout_payment_failed">Η πληρωμή δεν ολοκληρώθηκε. Δοκίμασε ξανά.</string>
 
     <string name="bookings_title">Οι κρατήσεις μου</string>
